@@ -13,12 +13,22 @@
 </script>
 <style>
 .pv{max-width:900px;margin:0 auto}
-.hero{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:6px 0 26px}
-.hero .skin{width:92px;height:auto;image-rendering:pixelated;flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
-.hero h1{font-size:clamp(2rem,6vw,2.8rem);margin:0;line-height:1.05}
+footer.pv{margin-top:40px}
+.hero{position:relative;display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin:0 0 30px;padding:26px 24px;border-radius:20px;overflow:hidden;
+  background:radial-gradient(90% 140% at 0% 50%,color-mix(in srgb,var(--glow) 30%,transparent),transparent 60%),
+             radial-gradient(60% 120% at 100% 0%,color-mix(in srgb,var(--glow2) 22%,transparent),transparent 60%),var(--card);
+  border:1px solid color-mix(in srgb,var(--glow) 25%,var(--line))}
+.hero .skin{width:120px;height:auto;image-rendering:pixelated;flex:none;filter:drop-shadow(0 0 26px color-mix(in srgb,var(--glow) 70%,transparent)) drop-shadow(0 10px 14px rgba(0,0,0,.4));
+  animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.hero h1{font-size:clamp(2.4rem,7vw,3.6rem);margin:0;line-height:1;letter-spacing:-.03em}
 .hero p{margin:6px 0 0;color:var(--muted)}
-.hero .crumbs{font-size:.9rem;margin:0 0 4px}
+.hero .crumbs{font-size:.88rem;margin:0 0 6px}
 .hero .crumbs a{color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;font-size:.84rem;font-weight:600;
+  background:color-mix(in srgb,var(--ink) 7%,transparent);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.pill i{font-style:normal;color:var(--muted);font-weight:500}
 .tier{display:inline-grid;place-items:center;min-width:46px;height:30px;padding:0 8px;border-radius:8px;font-weight:800;font-size:.95rem;letter-spacing:.02em;
   color:#fff;background:var(--tc,#555);text-shadow:0 1px 0 rgba(0,0,0,.35)}
 .tier.lg{min-width:64px;height:40px;font-size:1.25rem;border-radius:10px}
@@ -53,25 +63,54 @@ table.t td.dim,table.t th.dim{color:var(--muted)}
 .strip{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0 2px}
 .tag{font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 7px;white-space:nowrap}
 .empty{color:var(--muted);border:1.5px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
-.wids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
-.wid{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
-.wid:hover,.wid:focus-visible{border-color:var(--muted);transform:translateY(-2px);outline:none}
-.wid-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.wid-h b{font-size:1.3rem}
-.wid-h .upd{color:var(--muted);font-size:.8rem}
-.wid-main{display:flex;align-items:center;gap:14px}
-.wid-main small{display:block;color:var(--muted);font-size:.82rem}
-.wid-main b{font-size:1.15rem}
+.wids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.wid{--tc:#888;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:20px;color:var(--ink);text-decoration:none;
+  background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--tc) 30%,transparent),transparent 62%),
+             linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--tc) 9%,transparent)),var(--card);
+  border:1.5px solid color-mix(in srgb,var(--tc) 38%,var(--line));transition:transform .2s,box-shadow .2s,border-color .2s}
+a.wid:hover,a.wid:focus-visible{transform:translateY(-4px);outline:none;border-color:color-mix(in srgb,var(--tc) 75%,var(--line));
+  box-shadow:0 18px 50px -18px color-mix(in srgb,var(--tc) 80%,transparent)}
+.wid .wm{position:absolute;right:-10px;bottom:-34px;font-size:9rem;font-weight:900;letter-spacing:-.06em;line-height:1;color:var(--tc);opacity:.07;pointer-events:none}
+.wid-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wid-h b{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--tc) 55%,var(--ink))}
+.wid-h .upd{color:var(--muted);font-size:.78rem}
+.wid-main{display:flex;align-items:center;gap:18px}
+.emb{flex:none;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--tc) 65%,transparent)) drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.emb span{position:relative;display:grid;place-items:center;width:76px;height:86px;font-weight:900;font-size:1.55rem;color:#fff;letter-spacing:.02em;
+  text-shadow:0 2px 0 rgba(0,0,0,.35);clip-path:polygon(50% 0,100% 17%,100% 63%,50% 100%,0 63%,0 17%);
+  background:linear-gradient(155deg,color-mix(in srgb,var(--tc) 55%,#fff) 0%,var(--tc) 42%,color-mix(in srgb,var(--tc) 55%,#000) 100%)}
+.emb span::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.35) 0 22%,transparent 22% 100%);mix-blend-mode:soft-light}
+.emb.un span{background:linear-gradient(155deg,#666,#333);font-size:.9rem}
+.big{display:flex;flex-direction:column;min-width:0}
+.big small{color:var(--muted);font-size:.8rem}
+.big b{font-size:2.5rem;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big b em{font-style:normal;font-size:1rem;color:var(--muted);font-weight:600;letter-spacing:0;margin-left:4px}
+.ring{margin-left:auto;flex:none;text-align:center}
+.ring svg{display:block;width:64px;height:64px}
+.ring .bgc{stroke:color-mix(in srgb,var(--ink) 12%,transparent)}
+.ring .fgc{stroke:var(--tc);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--tc) 70%,transparent))}
+.ring text{fill:var(--ink);font-size:15px;font-weight:800}
+.ring small{display:block;color:var(--muted);font-size:.7rem;margin-top:2px;white-space:nowrap}
 .wid-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.wid-stats div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
-.wid-stats small{display:block;color:var(--muted);font-size:.76rem}
-.wid-stats b{font-size:1.1rem;font-variant-numeric:tabular-nums;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wid-kits{display:flex;flex-wrap:wrap;gap:6px 12px}
-.kchip{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted)}
-.kchip .tier{min-width:0;height:22px;font-size:.75rem;padding:0 6px;border-radius:6px}
-.wid-go{margin-top:auto;font-weight:600;font-size:.92rem;color:var(--accent,var(--ink));text-decoration:underline}
-.back{display:inline-block;margin:0 0 14px;font-weight:600;font-size:.92rem}
-@media (prefers-reduced-motion:reduce){.wid{transition:none}.wid:hover{transform:none}}
+.wid-stats div{border-radius:12px;padding:9px 11px;min-width:0;background:color-mix(in srgb,var(--ink) 5%,transparent);border:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
+.wid-stats small{display:block;color:var(--muted);font-size:.74rem}
+.wid-stats b{font-size:1.15rem;font-variant-numeric:tabular-nums;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.form{display:flex;gap:4px;align-items:center}
+.form small{color:var(--muted);font-size:.74rem;margin-right:6px}
+.form i{width:14px;height:14px;border-radius:4px;background:var(--down);opacity:.9}
+.form i.w{background:var(--up)}
+.wid-kits{display:flex;flex-wrap:wrap;gap:6px}
+.kchip{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;font-weight:600;padding:3px 4px 3px 10px;border-radius:99px;
+  background:color-mix(in srgb,var(--ink) 5%,transparent);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.kchip .tier{min-width:0;height:20px;font-size:.7rem;padding:0 7px;border-radius:99px}
+.wid-go{margin-top:auto;font-weight:700;font-size:.92rem;display:flex;align-items:center;gap:6px;color:color-mix(in srgb,var(--tc) 50%,var(--ink))}
+.wid-go span{transition:transform .2s}
+a.wid:hover .wid-go span{transform:translateX(4px)}
+div.wid{margin-bottom:22px}
+.wid + .src .src-h h2,.wid + .src .src-h .upd{display:none}
+.back{display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;font-weight:600;font-size:.92rem;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.wid,.wid-go span{transition:none}a.wid:hover{transform:none}.hero .skin{animation:none}}
 </style>
 </head>
 <body>
@@ -208,41 +247,68 @@ table.t td.dim,table.t th.dim{color:var(--muted)}
   }
 
   // two widgets, one per platform; clicking one opens its full stats (#pvphq / #mcpvp, so links and Back work)
-  function widget(id, name, upd, main, sub, stats, kits) {
-    return '<a class="wid" href="#' + id + '"><div class="wid-h"><b>' + name + '</b><span class="upd">updated ' + ago(upd) + "</span></div>" +
-      '<div class="wid-main">' + main + "<div>" + sub + "</div></div>" +
-      '<div class="wid-stats">' + stats.map(function (x) { return "<div><small>" + x[0] + "</small><b>" + x[1] + "</b></div>"; }).join("") + "</div>" +
-      (kits ? '<div class="wid-kits">' + kits + "</div>" : "") + '<span class="wid-go">View ' + name + " stats →</span></a>";
-  }
   function rankOf(t) { var m = /^([HML])T(\d)$/.exec(t || ""); return m ? m[2] * 3 + "HML".indexOf(m[1]) : 99; }
+  function ring(val, max, label) {
+    var r = 26, c = 2 * Math.PI * r, f = Math.max(0, Math.min(1, max ? val / max : 0));
+    return '<div class="ring"><svg viewBox="0 0 64 64"><circle class="bgc" cx="32" cy="32" r="' + r + '" fill="none" stroke-width="6"/>' +
+      '<circle class="fgc" cx="32" cy="32" r="' + r + '" fill="none" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + (c * f).toFixed(1) + " " + c.toFixed(1) +
+      '" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle">' + Math.round(100 * f) + "%</text></svg><small>" + label + "</small></div>";
+  }
+  function form(list) {
+    if (!list.length) return "";
+    return '<div class="form"><small>Form</small>' + list.slice(0, 12).reverse().map(function (w) { return '<i class="' + (w ? "w" : "") + '" title="' + (w ? "Win" : "Loss") + '"></i>'; }).join("") + "</div>";
+  }
+  function emb(code, color) {
+    var un = !code || code === "Unranked";
+    return '<div class="emb' + (un ? " un" : "") + '"><span>' + esc(un ? "—" : code) + "</span></div>";
+  }
+  function widget(o, link) {
+    var tag = link ? "a" : "div";
+    return "<" + tag + ' class="wid"' + (link ? ' href="#' + o.id + '"' : "") + ' style="--tc:' + esc(o.color) + '"><span class="wm" aria-hidden="true">' + esc(o.code || "") + "</span>" +
+      '<div class="wid-h"><b>' + o.name + '</b><span class="upd">updated ' + ago(o.upd) + "</span></div>" +
+      '<div class="wid-main">' + emb(o.code, o.color) + '<div class="big"><small>' + o.label + "</small><b>" + o.big + "</b></div>" + (o.ring ? ring.apply(null, o.ring) : "") + "</div>" +
+      '<div class="wid-stats">' + o.stats.map(function (x) { return "<div><small>" + x[0] + "</small><b>" + x[1] + "</b></div>"; }).join("") + "</div>" +
+      form(o.form) + (o.kits ? '<div class="wid-kits">' + o.kits + "</div>" : "") +
+      (link ? '<span class="wid-go">View ' + o.name + " stats <span>→</span></span>" : "") + "</" + tag + ">";
+  }
+  function hqWidget(hq) {
+    var s = hq.stats || {}, b = hq.best || {}, k = (hq.kits || {})[b.gametype] || {};
+    return {id: "pvphq", name: "PVPHQ", upd: D.updated && D.updated.pvphq, code: b.tier, color: b.tierColor || "#888",
+      label: "Best kit · " + esc(b.gametypeName || ""), big: (b.rating || "–") + "<em>rating</em>",
+      ring: k.trTarget ? [k.tierProgress || 0, k.trTarget, (k.tierProgress || 0) + "/" + k.trTarget + " to " + esc(k.nextTier || "")] : null,
+      stats: [["Record", (s.wins || 0) + "-" + (s.losses || 0)], ["Win rate", s.winRate != null ? Math.round(s.winRate) + "%" : "–"], ["K/D", s.kdRatio != null ? s.kdRatio.toFixed(2) : "–"]],
+      form: (hq.matches || []).map(function (m) { return m[3]; }),
+      kits: Object.keys(hq.kits || {}).filter(function (g) { return hq.kits[g].gamesPlayed; }).map(function (g) {
+        var x = hq.kits[g]; return '<span class="kchip">' + esc(x.gametypeName || g) + " " + tier(x.unranked ? "Unranked" : x.tier, x.tierColor) + "</span>"; }).join("")};
+  }
+  function mcWidget(mc) {
+    var ms = mc.matches || [], mw = ms.filter(function (m) { return m[0] === "win"; }).length, ml = ms.filter(function (m) { return m[0] === "loss"; }).length;
+    var best = (mc.kits || []).slice().sort(function (a, c) { return rankOf(a.tier) - rankOf(c.tier); })[0];
+    return {id: "mcpvp", name: "mcpvp", upd: D.updated && D.updated.mcpvp, code: mc.overall, color: MC[mc.overall] || "#888",
+      label: "Overall tier", big: (mc.points ? mc.points[0] + "<em>/ " + mc.points[1] + " pts</em>" : "–"),
+      ring: mc.points ? [mc.points[0], mc.points[1], "points"] : null,
+      stats: [["Last " + ms.length, mw + "-" + ml], ["Win rate", mw + ml ? Math.round(100 * mw / (mw + ml)) + "%" : "–"], ["Best kit", best ? esc(best.label) : "–"]],
+      form: ms.filter(function (m) { return m[0] === "win" || m[0] === "loss"; }).map(function (m) { return m[0] === "win"; }),
+      kits: (mc.kits || []).map(function (k) { return '<span class="kchip">' + esc(k.label) + " " + tier(k.tier) + "</span>"; }).join("")};
+  }
   var D;
   function render() {
     var hq = D.pvphq, mc = D.mcpvp, uuid = (hq && hq.uuid) || "", view = location.hash.slice(1);
     if ((view === "pvphq" && !hq) || (view === "mcpvp" && !mc)) view = "";
-    var hero = '<div class="hero">' + (uuid ? '<img class="skin" src="https://mc-heads.net/body/' + esc(uuid) + '/120" width="92" alt="">' : "") +
+    var glow = view === "mcpvp" ? MC[mc.overall] : view === "pvphq" ? hq.best && hq.best.tierColor : (mc && MC[mc.overall]) || "#888";
+    var glow2 = view ? glow : (hq && hq.best && hq.best.tierColor) || glow;
+    var hqm = hq ? (hq.stats || {}).gamesPlayed || 0 : 0, mcm = mc ? (mc.matches || []).length : 0;
+    var pills = view ? "" : '<div class="pills">' + (hqm + mcm ? '<span class="pill">' + (hqm + mcm) + " <i>matches tracked</i></span>" : "") +
+      (mc && mc.kits && mc.kits.length ? '<span class="pill">' + (mc.kits.length + (hq ? Object.keys(hq.kits || {}).filter(function (g) { return hq.kits[g].gamesPlayed; }).length : 0)) + " <i>kits played</i></span>" : "") +
+      '<span class="pill">2 <i>platforms</i></span></div>';
+    var hero = '<div class="hero" style="--glow:' + esc(glow) + ";--glow2:" + esc(glow2) + '">' + (uuid ? '<img class="skin" src="https://mc-heads.net/body/' + esc(uuid) + '/160" width="120" alt="">' : "") +
       '<div><p class="crumbs"><a href="../">Techrul</a> / ' + (view ? '<a href="#">Minecraft PvP</a> / ' + (view === "pvphq" ? "PVPHQ" : "mcpvp") : "Minecraft PvP") + "</p><h1>" + esc(D.player) + "</h1>" +
-      "<p>Minecraft PvP" + (hq && hq.region ? " · plays on " + esc(hq.region.charAt(0) + hq.region.slice(1).toLowerCase()) + " servers" : "") + "</p></div></div>";
+      "<p>Minecraft PvP" + (hq && hq.region ? " · plays on " + esc(hq.region.charAt(0) + hq.region.slice(1).toLowerCase()) + " servers" : "") + "</p>" + pills + "</div></div>";
     var body;
-    if (view === "pvphq") body = '<a class="back" href="#">← Both platforms</a>' + pvphq(hq, D.updated && D.updated.pvphq);
-    else if (view === "mcpvp") body = '<a class="back" href="#">← Both platforms</a>' + mcpvp(mc, D.updated && D.updated.mcpvp, D.mcpvp_history);
+    if (view === "pvphq") body = '<a class="back" href="#">← Both platforms</a>' + widget(hqWidget(hq), false) + pvphq(hq, D.updated && D.updated.pvphq);
+    else if (view === "mcpvp") body = '<a class="back" href="#">← Both platforms</a>' + widget(mcWidget(mc), false) + mcpvp(mc, D.updated && D.updated.mcpvp, D.mcpvp_history);
     else {
-      var w = "";
-      if (hq) {
-        var s = hq.stats || {}, b = hq.best || {};
-        var hk = Object.keys(hq.kits || {}).filter(function (k) { return hq.kits[k].gamesPlayed; }).map(function (k) {
-          var x = hq.kits[k]; return '<span class="kchip">' + esc(x.gametypeName || k) + " " + tier(x.unranked ? "Unranked" : x.tier, x.tierColor) + "</span>"; }).join("");
-        w += widget("pvphq", "PVPHQ", D.updated && D.updated.pvphq, tier(b.tier, b.tierColor, true),
-          "<small>Best kit · " + esc(b.gametypeName || "") + "</small><b>" + (b.rating || "–") + " rating</b>",
-          [["Record", (s.wins || 0) + "-" + (s.losses || 0)], ["Win rate", s.winRate != null ? Math.round(s.winRate) + "%" : "–"], ["K/D", s.kdRatio != null ? s.kdRatio.toFixed(2) : "–"]], hk);
-      }
-      if (mc) {
-        var ms = mc.matches || [], mw = ms.filter(function (m) { return m[0] === "win"; }).length, ml = ms.filter(function (m) { return m[0] === "loss"; }).length;
-        var best = (mc.kits || []).slice().sort(function (a, c) { return rankOf(a.tier) - rankOf(c.tier); })[0];
-        var mk = (mc.kits || []).map(function (k) { return '<span class="kchip">' + esc(k.label) + " " + tier(k.tier) + "</span>"; }).join("");
-        w += widget("mcpvp", "mcpvp", D.updated && D.updated.mcpvp, tier(mc.overall, null, true),
-          "<small>Overall tier</small><b>" + (mc.points ? mc.points[0] + "/" + mc.points[1] + " points" : "") + "</b>",
-          [["Last " + ms.length, mw + "-" + ml], ["Win rate", mw + ml ? Math.round(100 * mw / (mw + ml)) + "%" : "–"], ["Best kit", best ? esc(best.label) : "–"]], mk);
-      }
+      var w = (hq ? widget(hqWidget(hq), true) : "") + (mc ? widget(mcWidget(mc), true) : "");
       body = w ? '<div class="wids">' + w + "</div>" : '<div class="empty">No stats yet.</div>';
     }
     document.getElementById("app").innerHTML = hero + body;
