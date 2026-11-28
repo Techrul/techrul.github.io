@@ -19,11 +19,6 @@
 .hero p{margin:6px 0 0;color:var(--muted)}
 .hero .crumbs{font-size:.9rem;margin:0 0 4px}
 .hero .crumbs a{color:var(--muted)}
-.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.bdg{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink)}
-a.bdg:hover{border-color:var(--muted)}
-.bdg small{display:block;color:var(--muted);font-size:.78rem}
-.bdg b{font-size:1rem}
 .tier{display:inline-grid;place-items:center;min-width:46px;height:30px;padding:0 8px;border-radius:8px;font-weight:800;font-size:.95rem;letter-spacing:.02em;
   color:#fff;background:var(--tc,#555);text-shadow:0 1px 0 rgba(0,0,0,.35)}
 .tier.lg{min-width:64px;height:40px;font-size:1.25rem;border-radius:10px}
@@ -58,6 +53,25 @@ table.t td.dim,table.t th.dim{color:var(--muted)}
 .strip{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0 2px}
 .tag{font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 7px;white-space:nowrap}
 .empty{color:var(--muted);border:1.5px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
+.wids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.wid{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+.wid:hover,.wid:focus-visible{border-color:var(--muted);transform:translateY(-2px);outline:none}
+.wid-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.wid-h b{font-size:1.3rem}
+.wid-h .upd{color:var(--muted);font-size:.8rem}
+.wid-main{display:flex;align-items:center;gap:14px}
+.wid-main small{display:block;color:var(--muted);font-size:.82rem}
+.wid-main b{font-size:1.15rem}
+.wid-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wid-stats div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.wid-stats small{display:block;color:var(--muted);font-size:.76rem}
+.wid-stats b{font-size:1.1rem;font-variant-numeric:tabular-nums;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wid-kits{display:flex;flex-wrap:wrap;gap:6px 12px}
+.kchip{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted)}
+.kchip .tier{min-width:0;height:22px;font-size:.75rem;padding:0 6px;border-radius:6px}
+.wid-go{margin-top:auto;font-weight:600;font-size:.92rem;color:var(--accent,var(--ink));text-decoration:underline}
+.back{display:inline-block;margin:0 0 14px;font-weight:600;font-size:.92rem}
+@media (prefers-reduced-motion:reduce){.wid{transition:none}.wid:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -193,19 +207,48 @@ table.t td.dim,table.t th.dim{color:var(--muted)}
       '<h3 class="sub-h">Recent matches</h3>' + (recent ? '<table class="t"><tbody>' + recent + "</tbody></table>" : '<div class="empty">No matches yet.</div>') + changes + "</section>";
   }
 
-  fetch("data.json", {cache: "no-cache"}).then(function (r) { return r.json(); }).then(function (D) {
-    var hq = D.pvphq, mc = D.mcpvp, uuid = (hq && hq.uuid) || "";
-    var badges = "";
-    if (hq && hq.best) badges += '<a class="bdg" href="#pvphq">' + tier(hq.best.tier, hq.best.tierColor) + "<span><small>PVPHQ · " + esc(hq.best.gametypeName) + "</small><b>" + hq.best.rating + "</b></span></a>";
-    if (mc && mc.overall) badges += '<a class="bdg" href="#mcpvp">' + tier(mc.overall) + "<span><small>mcpvp overall</small><b>" + (mc.points ? mc.points[0] + "/" + mc.points[1] + " pts" : "") + "</b></span></a>";
-    document.getElementById("app").innerHTML =
-      '<div class="hero">' + (uuid ? '<img class="skin" src="https://mc-heads.net/body/' + esc(uuid) + '/120" width="92" alt="">' : "") +
-      '<div><p class="crumbs"><a href="../">Techrul</a> / Minecraft PvP</p><h1>' + esc(D.player) + "</h1><p>Minecraft PvP" + (hq && hq.region ? " · plays on " + esc(hq.region.charAt(0) + hq.region.slice(1).toLowerCase()) + " servers" : "") + "</p>" +
-      '<div class="badges">' + badges + "</div></div></div>" +
-      (hq ? '<div id="pvphq">' + pvphq(hq, D.updated && D.updated.pvphq) + "</div>" : "") +
-      (mc ? '<div id="mcpvp">' + mcpvp(mc, D.updated && D.updated.mcpvp, D.mcpvp_history) + "</div>" : "") +
-      (!hq && !mc ? '<div class="empty">No stats yet.</div>' : "");
-  }).catch(function () {
+  // two widgets, one per platform; clicking one opens its full stats (#pvphq / #mcpvp, so links and Back work)
+  function widget(id, name, upd, main, sub, stats, kits) {
+    return '<a class="wid" href="#' + id + '"><div class="wid-h"><b>' + name + '</b><span class="upd">updated ' + ago(upd) + "</span></div>" +
+      '<div class="wid-main">' + main + "<div>" + sub + "</div></div>" +
+      '<div class="wid-stats">' + stats.map(function (x) { return "<div><small>" + x[0] + "</small><b>" + x[1] + "</b></div>"; }).join("") + "</div>" +
+      (kits ? '<div class="wid-kits">' + kits + "</div>" : "") + '<span class="wid-go">View ' + name + " stats →</span></a>";
+  }
+  function rankOf(t) { var m = /^([HML])T(\d)$/.exec(t || ""); return m ? m[2] * 3 + "HML".indexOf(m[1]) : 99; }
+  var D;
+  function render() {
+    var hq = D.pvphq, mc = D.mcpvp, uuid = (hq && hq.uuid) || "", view = location.hash.slice(1);
+    if ((view === "pvphq" && !hq) || (view === "mcpvp" && !mc)) view = "";
+    var hero = '<div class="hero">' + (uuid ? '<img class="skin" src="https://mc-heads.net/body/' + esc(uuid) + '/120" width="92" alt="">' : "") +
+      '<div><p class="crumbs"><a href="../">Techrul</a> / ' + (view ? '<a href="#">Minecraft PvP</a> / ' + (view === "pvphq" ? "PVPHQ" : "mcpvp") : "Minecraft PvP") + "</p><h1>" + esc(D.player) + "</h1>" +
+      "<p>Minecraft PvP" + (hq && hq.region ? " · plays on " + esc(hq.region.charAt(0) + hq.region.slice(1).toLowerCase()) + " servers" : "") + "</p></div></div>";
+    var body;
+    if (view === "pvphq") body = '<a class="back" href="#">← Both platforms</a>' + pvphq(hq, D.updated && D.updated.pvphq);
+    else if (view === "mcpvp") body = '<a class="back" href="#">← Both platforms</a>' + mcpvp(mc, D.updated && D.updated.mcpvp, D.mcpvp_history);
+    else {
+      var w = "";
+      if (hq) {
+        var s = hq.stats || {}, b = hq.best || {};
+        var hk = Object.keys(hq.kits || {}).filter(function (k) { return hq.kits[k].gamesPlayed; }).map(function (k) {
+          var x = hq.kits[k]; return '<span class="kchip">' + esc(x.gametypeName || k) + " " + tier(x.unranked ? "Unranked" : x.tier, x.tierColor) + "</span>"; }).join("");
+        w += widget("pvphq", "PVPHQ", D.updated && D.updated.pvphq, tier(b.tier, b.tierColor, true),
+          "<small>Best kit · " + esc(b.gametypeName || "") + "</small><b>" + (b.rating || "–") + " rating</b>",
+          [["Record", (s.wins || 0) + "-" + (s.losses || 0)], ["Win rate", s.winRate != null ? Math.round(s.winRate) + "%" : "–"], ["K/D", s.kdRatio != null ? s.kdRatio.toFixed(2) : "–"]], hk);
+      }
+      if (mc) {
+        var ms = mc.matches || [], mw = ms.filter(function (m) { return m[0] === "win"; }).length, ml = ms.filter(function (m) { return m[0] === "loss"; }).length;
+        var best = (mc.kits || []).slice().sort(function (a, c) { return rankOf(a.tier) - rankOf(c.tier); })[0];
+        var mk = (mc.kits || []).map(function (k) { return '<span class="kchip">' + esc(k.label) + " " + tier(k.tier) + "</span>"; }).join("");
+        w += widget("mcpvp", "mcpvp", D.updated && D.updated.mcpvp, tier(mc.overall, null, true),
+          "<small>Overall tier</small><b>" + (mc.points ? mc.points[0] + "/" + mc.points[1] + " points" : "") + "</b>",
+          [["Last " + ms.length, mw + "-" + ml], ["Win rate", mw + ml ? Math.round(100 * mw / (mw + ml)) + "%" : "–"], ["Best kit", best ? esc(best.label) : "–"]], mk);
+      }
+      body = w ? '<div class="wids">' + w + "</div>" : '<div class="empty">No stats yet.</div>';
+    }
+    document.getElementById("app").innerHTML = hero + body;
+  }
+  window.addEventListener("hashchange", function () { if (D) { render(); window.scrollTo(0, 0); } });
+  fetch("data.json", {cache: "no-cache"}).then(function (r) { return r.json(); }).then(function (d) { D = d; render(); }).catch(function () {
     document.getElementById("app").innerHTML = '<div class="empty">Couldn’t load the stats right now.</div>';
   });
 })();
