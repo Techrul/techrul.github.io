@@ -15,4 +15,5 @@ jobs:
           curl -sSL -m 20 -A "$UA" https://www.mcpvp.com/apple-touch-icon.png -o mcpvp-icon.png
           curl -sSL -m 20 -A "$UA" https://pvphq.com/assets/pvphq-logo.png -o pvphq-logo.png
           file *; ls -la
-          echo "B64START"; tar cz . | base64 -w 0; echo; echo "B64END"
+          convert mcpvp-logo.png -resize x160 mcpvp-logo.png; convert pvphq-logo.png -resize 256x mcpvp-tmp.png && mv mcpvp-tmp.png pvphq-logo.png; ls -la
+          echo "B64START"; tar cz . | base64 -w 200; echo "B64END"
