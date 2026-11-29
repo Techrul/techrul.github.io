@@ -11,8 +11,8 @@ jobs:
         run: |
           UA="techrul.github.io (personal stats page; github.com/Techrul)"
           mkdir s && cd s
-          curl -sSL -m 20 -A "$UA" https://www.mcpvp.com/ -o mc.html
-          curl -sSL -m 20 -A "$UA" https://pvphq.com/ -o hq.html
-          for f in mc.html hq.html; do echo "== $f"; grep -oiE '<link[^>]+(icon|apple-touch)[^>]*>|<meta[^>]+(og:image|theme-color)[^>]*>|<img[^>]+(logo|brand)[^>]*>' $f | head -12; done
-          grep -oE '"[^"]*(logo|brand)[^"]*\.(svg|png|webp)"' mc.html | sort -u | head
-          JS=$(grep -oE 'src="[^"]+\.js"' hq.html | head -1 | sed 's/src="//;s/"$//'); curl -sSL -m 20 -A "$UA" "https://pvphq.com$JS" | grep -oE '"[^"]*(logo|brand|icon)[^"]*\.(svg|png|webp)"' | sort -u | head
+          curl -sSL -m 20 -A "$UA" https://www.mcpvp.com/LOGONEW.png -o mcpvp-logo.png
+          curl -sSL -m 20 -A "$UA" https://www.mcpvp.com/apple-touch-icon.png -o mcpvp-icon.png
+          curl -sSL -m 20 -A "$UA" https://pvphq.com/assets/pvphq-logo.png -o pvphq-logo.png
+          file *; ls -la
+          echo "B64START"; tar cz . | base64 -w 0; echo; echo "B64END"
