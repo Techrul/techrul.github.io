@@ -1,42 +1,6 @@
 [
 {
-"date": "2026-11-29 06:00",
-"event": "PGL/2026/Singapore",
-"event_name": "PGL Major Singapore 2026: Stage 2",
-"tier": "1",
-"tiertype": "",
-"bestof": 1,
-"teams": [
-{
-"name": "Ninjas in Pyjamas",
-"template": "ninjas in pyjamas 2021"
-},
-{
-"name": "MIBR",
-"template": "mibr"
-}
-]
-},
-{
-"date": "2026-11-29 06:00",
-"event": "PGL/2026/Singapore",
-"event_name": "PGL Major Singapore 2026: Stage 2",
-"tier": "1",
-"tiertype": "",
-"bestof": 1,
-"teams": [
-{
-"name": "100 Thieves",
-"template": "100 thieves 2026"
-},
-{
-"name": "Nemiga Gaming",
-"template": "nemiga gaming 2021"
-}
-]
-},
-{
-"date": "2026-11-29 07:00",
+"date": "2026-11-29 07:10",
 "event": "PGL/2026/Singapore",
 "event_name": "PGL Major Singapore 2026: Stage 2",
 "tier": "1",
@@ -54,7 +18,7 @@
 ]
 },
 {
-"date": "2026-11-29 07:00",
+"date": "2026-11-29 07:10",
 "event": "PGL/2026/Singapore",
 "event_name": "PGL Major Singapore 2026: Stage 2",
 "tier": "1",

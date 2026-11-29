@@ -1130,6 +1130,10 @@
 "src_dark": "https://liquipedia.net/commons/images/0/00/Change_The_Game_darkmode.png"
 },
 "chaos_esports_club": {
+"checked": "2026-11-29",
+"dark": "chaos_esports_club-dark.png",
+"got": "https://liquipedia.net/commons/images/thumb/d/da/Chaos_Esports_Club_2019_acid_lightmode.png/400px-Chaos_Esports_Club_2019_acid_lightmode.png|https://liquipedia.net/commons/images/thumb/2/20/Chaos_Esports_Club_2019_acid_darkmode.png/400px-Chaos_Esports_Club_2019_acid_darkmode.png",
+"light": "chaos_esports_club.png",
 "name": "Chaos Esports Club",
 "src": "https://liquipedia.net/commons/images/thumb/d/da/Chaos_Esports_Club_2019_acid_lightmode.png/400px-Chaos_Esports_Club_2019_acid_lightmode.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/2/20/Chaos_Esports_Club_2019_acid_darkmode.png/400px-Chaos_Esports_Club_2019_acid_darkmode.png"
@@ -1274,6 +1278,10 @@
 "src_dark": "https://liquipedia.net/commons/images/thumb/3/3a/Corinthians_Esports_allmode.png/320px-Corinthians_Esports_allmode.png"
 },
 "corvidae": {
+"checked": "2026-11-29",
+"dark": "corvidae-dark.png",
+"got": "https://liquipedia.net/commons/images/thumb/3/33/Corvidae_lightmode.png/390px-Corvidae_lightmode.png|https://liquipedia.net/commons/images/thumb/e/e7/Corvidae_darkmode.png/390px-Corvidae_darkmode.png",
+"light": "corvidae.png",
 "name": "Corvidae",
 "src": "https://liquipedia.net/commons/images/thumb/3/33/Corvidae_lightmode.png/390px-Corvidae_lightmode.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/e/e7/Corvidae_darkmode.png/390px-Corvidae_darkmode.png"
@@ -2570,6 +2578,10 @@
 "src_dark": "https://liquipedia.net/commons/images/thumb/c/c5/Galaxy_Racer_alt_allmode.png/400px-Galaxy_Racer_alt_allmode.png"
 },
 "gale_force_esports": {
+"checked": "2026-11-29",
+"dark": null,
+"got": "https://liquipedia.net/commons/images/thumb/c/c5/Gale_Force_eSports_2017_allmode.png/400px-Gale_Force_eSports_2017_allmode.png|https://liquipedia.net/commons/images/thumb/c/c5/Gale_Force_eSports_2017_allmode.png/400px-Gale_Force_eSports_2017_allmode.png",
+"light": "gale_force_esports.png",
 "name": "Gale Force Esports",
 "src": "https://liquipedia.net/commons/images/thumb/c/c5/Gale_Force_eSports_2017_allmode.png/400px-Gale_Force_eSports_2017_allmode.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/c/c5/Gale_Force_eSports_2017_allmode.png/400px-Gale_Force_eSports_2017_allmode.png"
@@ -3863,6 +3875,10 @@
 "src_dark": "https://liquipedia.net/commons/images/thumb/6/6f/Meta_Gaming_2020_allmode.png/323px-Meta_Gaming_2020_allmode.png"
 },
 "method": {
+"checked": "2026-11-29",
+"dark": "method-dark.png",
+"got": "https://liquipedia.net/commons/images/thumb/2/27/Method_2018_full_lightmode.png/400px-Method_2018_full_lightmode.png|https://liquipedia.net/commons/images/thumb/d/d0/Method_2018_full_darkmode.png/400px-Method_2018_full_darkmode.png",
+"light": "method.png",
 "name": "Method",
 "src": "https://liquipedia.net/commons/images/thumb/2/27/Method_2018_full_lightmode.png/400px-Method_2018_full_lightmode.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/d/d0/Method_2018_full_darkmode.png/400px-Method_2018_full_darkmode.png"
