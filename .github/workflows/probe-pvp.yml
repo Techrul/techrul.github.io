@@ -15,5 +15,9 @@ jobs:
           curl -sSL -m 20 -A "$UA" https://www.mcpvp.com/apple-touch-icon.png -o mcpvp-icon.png
           curl -sSL -m 20 -A "$UA" https://pvphq.com/assets/pvphq-logo.png -o pvphq-logo.png
           file *; ls -la
-          convert mcpvp-logo.png -resize x160 mcpvp-logo.png; convert pvphq-logo.png -resize 256x mcpvp-tmp.png && mv mcpvp-tmp.png pvphq-logo.png; ls -la
+          pip install -q pillow && python3 -c "
+          from PIL import Image
+          a=Image.open('mcpvp-logo.png'); a.resize((round(a.width*160/a.height),160),Image.LANCZOS).save('mcpvp-logo.png',optimize=True)
+          b=Image.open('pvphq-logo.png'); b.resize((256,round(b.height*256/b.width)),Image.LANCZOS).save('pvphq-logo.png',optimize=True)
+          "; ls -la
           echo "B64START"; tar cz . | base64 -w 200; echo "B64END"
