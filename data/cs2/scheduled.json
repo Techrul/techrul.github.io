@@ -1,78 +1,42 @@
 [
 {
-"date": "2026-11-29 07:10",
+"date": "2026-11-30 06:00",
 "event": "PGL/2026/Singapore",
 "event_name": "PGL Major Singapore 2026: Stage 2",
 "tier": "1",
 "tiertype": "",
-"bestof": 1,
+"bestof": 3,
 "teams": [
-{
-"name": "Natus Vincere",
-"template": "natus vincere 2021"
-},
 {
 "name": "Team Liquid",
 "template": "team liquid 2024"
+},
+{
+"name": "MIBR",
+"template": "mibr"
 }
 ]
 },
 {
-"date": "2026-11-29 07:10",
-"event": "PGL/2026/Singapore",
-"event_name": "PGL Major Singapore 2026: Stage 2",
-"tier": "1",
-"tiertype": "",
-"bestof": 1,
-"teams": [
-{
-"name": "The MongolZ",
-"template": "the mongolz 2024 03"
-},
-{
-"name": "FlyQuest",
-"template": "flyquest 2021"
-}
-]
-},
-{
-"date": "2026-11-29 08:00",
+"date": "2026-11-30 06:00",
 "event": "PGL/2026/Singapore",
 "event_name": "PGL Major Singapore 2026: Stage 2",
 "tier": "1",
 "tiertype": "",
 "bestof": 3,
 "teams": [
-{
-"name": "Eternal Fire",
-"template": "eternal fire 2023"
-},
-{
-"name": "Lynn Vision Gaming",
-"template": "lynn vision gaming 2024"
-}
-]
-},
-{
-"date": "2026-11-29 08:00",
-"event": "PGL/2026/Singapore",
-"event_name": "PGL Major Singapore 2026: Stage 2",
-"tier": "1",
-"tiertype": "",
-"bestof": 3,
-"teams": [
-{
-"name": "G2 Esports",
-"template": "g2 esports 2019"
-},
 {
 "name": "1w Team",
 "template": "the one 2026"
+},
+{
+"name": "Nemiga Gaming",
+"template": "nemiga gaming 2021"
 }
 ]
 },
 {
-"date": "2026-11-29 10:30",
+"date": "2026-11-30 08:30",
 "event": "PGL/2026/Singapore",
 "event_name": "PGL Major Singapore 2026: Stage 2",
 "tier": "1",
@@ -80,8 +44,44 @@
 "bestof": 3,
 "teams": [
 {
-"name": "Imperial Esports",
-"template": "imperial esports 2022"
+"name": "FlyQuest",
+"template": "flyquest 2021"
+},
+{
+"name": "Eternal Fire",
+"template": "eternal fire 2023"
+}
+]
+},
+{
+"date": "2026-11-30 08:30",
+"event": "PGL/2026/Singapore",
+"event_name": "PGL Major Singapore 2026: Stage 2",
+"tier": "1",
+"tiertype": "",
+"bestof": 3,
+"teams": [
+{
+"name": "Astralis",
+"template": "astralis 2020"
+},
+{
+"name": "The MongolZ",
+"template": "the mongolz 2024 03"
+}
+]
+},
+{
+"date": "2026-11-30 11:00",
+"event": "PGL/2026/Singapore",
+"event_name": "PGL Major Singapore 2026: Stage 2",
+"tier": "1",
+"tiertype": "",
+"bestof": 3,
+"teams": [
+{
+"name": "100 Thieves",
+"template": "100 thieves 2026"
 },
 {
 "name": "PARIVISION",
@@ -90,7 +90,7 @@
 ]
 },
 {
-"date": "2026-11-29 10:30",
+"date": "2026-11-30 11:00",
 "event": "PGL/2026/Singapore",
 "event_name": "PGL Major Singapore 2026: Stage 2",
 "tier": "1",
@@ -98,12 +98,12 @@
 "bestof": 3,
 "teams": [
 {
-"name": "FUT Esports",
-"template": "fut esports"
+"name": "Ninjas in Pyjamas",
+"template": "ninjas in pyjamas 2021"
 },
 {
-"name": "Astralis",
-"template": "astralis 2020"
+"name": "Natus Vincere",
+"template": "natus vincere 2021"
 }
 ]
 }
