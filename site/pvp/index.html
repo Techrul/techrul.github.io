@@ -62,25 +62,25 @@ footer.pv{margin-top:40px}
 table.t td.dim,table.t th.dim{color:var(--muted)}
 .strip{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0 2px}
 .tag{font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 7px;white-space:nowrap}
+.mt{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:700;border-radius:99px;padding:3px 9px;white-space:nowrap;
+  color:color-mix(in srgb,var(--c) 70%,var(--ink));background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.mt.ch{--c:#f59e0b} .mt.rk{--c:#6366f1} .mt.cs{--c:#8a8f98}
 .empty{color:var(--muted);border:1.5px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
 .wids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
-.wid{--tc:#888;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:20px;color:var(--ink);text-decoration:none;
-  background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--tc) 30%,transparent),transparent 62%),
-             linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--tc) 9%,transparent)),var(--card);
-  border:1.5px solid color-mix(in srgb,var(--tc) 38%,var(--line));transition:transform .2s,box-shadow .2s,border-color .2s}
-a.wid:hover,a.wid:focus-visible{transform:translateY(-4px);outline:none;border-color:color-mix(in srgb,var(--tc) 75%,var(--line));
-  box-shadow:0 18px 50px -18px color-mix(in srgb,var(--tc) 80%,transparent)}
-.wid .wm{position:absolute;right:-10px;bottom:-34px;font-size:9rem;font-weight:900;letter-spacing:-.06em;line-height:1;color:var(--tc);opacity:.07;pointer-events:none}
-.wid-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.wid-h b{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--tc) 55%,var(--ink))}
-.wid-h .upd{color:var(--muted);font-size:.78rem}
+.wid{--tc:#888;position:relative;display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:20px;color:var(--ink);text-decoration:none;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 5%,transparent),transparent 45%),var(--card);
+  border:1.5px solid var(--line);transition:transform .2s,box-shadow .2s,border-color .2s}
+a.wid:hover,a.wid:focus-visible{transform:translateY(-4px);outline:none;border-color:color-mix(in srgb,var(--ink) 35%,var(--line));
+  box-shadow:0 20px 44px -22px rgba(0,0,0,.65)}
+.wid-h{display:flex;align-items:center;gap:10px}
+.wid-h img{width:34px;height:34px;object-fit:contain;flex:none}
+.wid-h b{font-size:1.2rem;letter-spacing:-.01em}
+.wid-h .upd{color:var(--muted);font-size:.78rem;margin-left:auto}
 .wid-main{display:flex;align-items:center;gap:18px}
-.emb{flex:none;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--tc) 65%,transparent)) drop-shadow(0 6px 8px rgba(0,0,0,.35))}
-.emb span{position:relative;display:grid;place-items:center;width:76px;height:86px;font-weight:900;font-size:1.55rem;color:#fff;letter-spacing:.02em;
-  text-shadow:0 2px 0 rgba(0,0,0,.35);clip-path:polygon(50% 0,100% 17%,100% 63%,50% 100%,0 63%,0 17%);
-  background:linear-gradient(155deg,color-mix(in srgb,var(--tc) 55%,#fff) 0%,var(--tc) 42%,color-mix(in srgb,var(--tc) 55%,#000) 100%)}
-.emb span::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.35) 0 22%,transparent 22% 100%);mix-blend-mode:soft-light}
-.emb.un span{background:linear-gradient(155deg,#666,#333);font-size:.9rem}
+.emb{flex:none;display:grid;place-items:center;width:74px;height:74px;border-radius:20px;font-weight:900;font-size:1.5rem;letter-spacing:.01em;color:#fff;
+  text-shadow:0 2px 0 rgba(0,0,0,.3);background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 72%,#fff),var(--tc) 55%,color-mix(in srgb,var(--tc) 80%,#000));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -4px 0 rgba(0,0,0,.18),0 10px 24px -10px var(--tc)}
+.emb.un{--tc:#5a5a5a;font-size:1.3rem}
 .big{display:flex;flex-direction:column;min-width:0}
 .big small{color:var(--muted);font-size:.8rem}
 .big b{font-size:2.5rem;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
@@ -103,7 +103,7 @@ a.wid:hover,a.wid:focus-visible{transform:translateY(-4px);outline:none;border-c
 .kchip{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;font-weight:600;padding:3px 4px 3px 10px;border-radius:99px;
   background:color-mix(in srgb,var(--ink) 5%,transparent);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
 .kchip .tier{min-width:0;height:20px;font-size:.7rem;padding:0 7px;border-radius:99px}
-.wid-go{margin-top:auto;font-weight:700;font-size:.92rem;display:flex;align-items:center;gap:6px;color:color-mix(in srgb,var(--tc) 50%,var(--ink))}
+.wid-go{margin-top:auto;font-weight:700;font-size:.92rem;display:flex;align-items:center;gap:6px;color:var(--ink)}
 .wid-go span{transition:transform .2s}
 a.wid:hover .wid-go span{transform:translateX(4px)}
 div.wid{margin-bottom:22px}
@@ -128,7 +128,7 @@ div.wid{margin-bottom:22px}
   <footer class="foot pv">
     <p>Stats from <a href="https://pvphq.com" target="_blank" rel="noopener">PVPHQ</a> and <a href="https://www.mcpvp.com" target="_blank" rel="noopener">mcpvp.com</a>,
       fetched a few times a day (neither publishes an API, so this reads what their own sites show). Not affiliated with either.
-      Skin render by <a href="https://mc-heads.net" target="_blank" rel="noopener">mc-heads.net</a>.</p>
+      Logos belong to PVPHQ and mcpvp. Skin render by <a href="https://mc-heads.net" target="_blank" rel="noopener">mc-heads.net</a>.</p>
     <p><a href="../links/">← All my links</a></p>
   </footer>
 </div>
@@ -207,7 +207,7 @@ div.wid{margin-bottom:22px}
       "</b></div><div><small>Win rate</small><b>" + (s.winRate != null ? Math.round(s.winRate) + "%" : "–") + "</b></div><div><small>K/D</small><b>" + (s.kdRatio != null ? s.kdRatio.toFixed(2) : "–") +
       "</b></div><div><small>Kills</small><b>" + (s.kills || 0) + "</b></div><div><small>Points</small><b>" + (d.points || 0) + "</b></div></div>";
     var recent = (d.matches || []).slice(0, 12).map(function (m) {
-      return "<tr><td>" + res(m[3]) + '</td><td class="dim">' + esc(day(m[0])) + "</td><td>" + esc(m[1]) + "</td><td>" + esc(m[2]) + "</td><td>" + (m[4] ? "" : '<span class="tag">casual</span>') + "</td></tr>";
+      return "<tr><td>" + res(m[3]) + '</td><td class="dim">' + esc(day(m[0])) + "</td><td>" + esc(m[1]) + "</td><td>" + esc(m[2]) + "</td><td>" + (m[4] ? '<span class="mt rk">Ranked</span>' : '<span class="mt cs">Casual</span>') + "</td></tr>";
     }).join("");
     var rivals = (d.rivals || []).slice(0, 8).map(function (r) {
       return "<tr><td>" + esc(r.name) + '</td><td class="num">' + r.wins + "-" + r.losses + "</td></tr>";
@@ -235,14 +235,14 @@ div.wid{margin-bottom:22px}
     head += "<div><small>Last " + ms.length + "</small><b>" + w + "-" + l + "</b></div></div>";
     var recent = ms.slice(0, 12).map(function (m) {
       return "<tr><td>" + res(m[0] === "win" ? true : m[0] === "loss" ? false : "draw") + "</td><td>" + esc(m[1]) + '</td><td class="num">' + esc(m[3]) + "</td><td>" + esc(m[4]) + '</td><td class="dim">' + esc(m[2]) +
-        "</td><td>" + (m[5] && m[5] !== "ranked" ? '<span class="tag">' + esc(m[5] === "challenges" ? "challenge" : m[5]) + "</span>" : "") + "</td></tr>";
+        "</td><td>" + (m[5] === "challenges" ? '<span class="mt ch">⚔ Challenge</span>' : m[5] === "ranked" || !m[5] ? '<span class="mt rk">Ranked</span>' : '<span class="mt cs">' + esc(m[5]) + "</span>") + "</td></tr>";
     }).join("");
     var changes = (hist || []).length > 1 ? '<h3 class="sub-h">Tier changes</h3><table class="t"><tbody>' + hist.slice().reverse().map(function (h) {
       return '<tr><td class="dim">' + esc(day(h.t * 1000)) + "</td><td>" + tier(h.overall) + "</td><td>" + Object.keys(h.kits).map(function (k) { return esc(k) + " " + esc(h.kits[k]); }).join(" · ") + "</td></tr>";
     }).join("") + "</tbody></table>" : "";
     return '<section class="src"><div class="src-h"><h2>mcpvp</h2><a href="' + esc(d.url) + '" target="_blank" rel="noopener">Profile ↗</a><span class="upd">updated ' + ago(upd) + "</span></div>" +
       '<p class="note">Tier list: kit tiers from tests and ranked play; the best kits add up to overall points.</p>' +
-      head + '<div class="kits">' + kits + "</div>" +
+      '<div class="kits">' + kits + "</div>" +
       '<h3 class="sub-h">Recent matches</h3>' + (recent ? '<table class="t"><tbody>' + recent + "</tbody></table>" : '<div class="empty">No matches yet.</div>') + changes + "</section>";
   }
 
@@ -258,15 +258,15 @@ div.wid{margin-bottom:22px}
     if (!list.length) return "";
     return '<div class="form"><small>Form</small>' + list.slice(0, 12).reverse().map(function (w) { return '<i class="' + (w ? "w" : "") + '" title="' + (w ? "Win" : "Loss") + '"></i>'; }).join("") + "</div>";
   }
-  function emb(code, color) {
+  function emb(code) {
     var un = !code || code === "Unranked";
-    return '<div class="emb' + (un ? " un" : "") + '"><span>' + esc(un ? "—" : code) + "</span></div>";
+    return '<div class="emb' + (un ? " un" : "") + '">' + esc(un ? "—" : code) + "</div>";
   }
   function widget(o, link) {
     var tag = link ? "a" : "div";
-    return "<" + tag + ' class="wid"' + (link ? ' href="#' + o.id + '"' : "") + ' style="--tc:' + esc(o.color) + '"><span class="wm" aria-hidden="true">' + esc(o.code || "") + "</span>" +
-      '<div class="wid-h"><b>' + o.name + '</b><span class="upd">updated ' + ago(o.upd) + "</span></div>" +
-      '<div class="wid-main">' + emb(o.code, o.color) + '<div class="big"><small>' + o.label + "</small><b>" + o.big + "</b></div>" + (o.ring ? ring.apply(null, o.ring) : "") + "</div>" +
+    return "<" + tag + ' class="wid"' + (link ? ' href="#' + o.id + '"' : "") + ' style="--tc:' + esc(o.color) + '">' +
+      '<div class="wid-h"><img src="logos/' + o.id + '.webp" alt=""><b>' + o.name + '</b><span class="upd">updated ' + ago(o.upd) + "</span></div>" +
+      '<div class="wid-main">' + emb(o.code) + '<div class="big"><small>' + o.label + "</small><b>" + o.big + "</b></div>" + (o.ring ? ring.apply(null, o.ring) : "") + "</div>" +
       '<div class="wid-stats">' + o.stats.map(function (x) { return "<div><small>" + x[0] + "</small><b>" + x[1] + "</b></div>"; }).join("") + "</div>" +
       form(o.form) + (o.kits ? '<div class="wid-kits">' + o.kits + "</div>" : "") +
       (link ? '<span class="wid-go">View ' + o.name + " stats <span>→</span></span>" : "") + "</" + tag + ">";
@@ -274,9 +274,9 @@ div.wid{margin-bottom:22px}
   function hqWidget(hq) {
     var s = hq.stats || {}, b = hq.best || {}, k = (hq.kits || {})[b.gametype] || {};
     return {id: "pvphq", name: "PVPHQ", upd: D.updated && D.updated.pvphq, code: b.tier, color: b.tierColor || "#888",
-      label: "Best kit · " + esc(b.gametypeName || ""), big: (b.rating || "–") + "<em>rating</em>",
-      ring: k.trTarget ? [k.tierProgress || 0, k.trTarget, (k.tierProgress || 0) + "/" + k.trTarget + " to " + esc(k.nextTier || "")] : null,
-      stats: [["Record", (s.wins || 0) + "-" + (s.losses || 0)], ["Win rate", s.winRate != null ? Math.round(s.winRate) + "%" : "–"], ["K/D", s.kdRatio != null ? s.kdRatio.toFixed(2) : "–"]],
+      label: "Rating · " + esc(b.gametypeName || ""), big: (b.rating || "–") + "<em>TR</em>",
+      ring: k.trTarget ? [k.tierProgress || 0, k.trTarget, (k.tierProgress || 0) + "/" + k.trTarget + " TR"] : null,
+      stats: [["Record · all", (s.wins || 0) + "-" + (s.losses || 0)], ["Win rate", s.winRate != null ? Math.round(s.winRate) + "%" : "–"], ["Best kit", esc(b.gametypeName || "–")]],
       form: (hq.matches || []).map(function (m) { return m[3]; }),
       kits: Object.keys(hq.kits || {}).filter(function (g) { return hq.kits[g].gamesPlayed; }).map(function (g) {
         var x = hq.kits[g]; return '<span class="kchip">' + esc(x.gametypeName || g) + " " + tier(x.unranked ? "Unranked" : x.tier, x.tierColor) + "</span>"; }).join("")};
@@ -285,9 +285,9 @@ div.wid{margin-bottom:22px}
     var ms = mc.matches || [], mw = ms.filter(function (m) { return m[0] === "win"; }).length, ml = ms.filter(function (m) { return m[0] === "loss"; }).length;
     var best = (mc.kits || []).slice().sort(function (a, c) { return rankOf(a.tier) - rankOf(c.tier); })[0];
     return {id: "mcpvp", name: "mcpvp", upd: D.updated && D.updated.mcpvp, code: mc.overall, color: MC[mc.overall] || "#888",
-      label: "Overall tier", big: (mc.points ? mc.points[0] + "<em>/ " + mc.points[1] + " pts</em>" : "–"),
-      ring: mc.points ? [mc.points[0], mc.points[1], "points"] : null,
-      stats: [["Last " + ms.length, mw + "-" + ml], ["Win rate", mw + ml ? Math.round(100 * mw / (mw + ml)) + "%" : "–"], ["Best kit", best ? esc(best.label) : "–"]],
+      label: "Points · overall", big: (mc.points ? mc.points[0] + "<em>/ " + mc.points[1] + "</em>" : "–"),
+      ring: mc.points ? [mc.points[0], mc.points[1], mc.points[0] + "/" + mc.points[1] + " pts"] : null,
+      stats: [["Record · last " + ms.length, mw + "-" + ml], ["Win rate", mw + ml ? Math.round(100 * mw / (mw + ml)) + "%" : "–"], ["Best kit", best ? esc(best.label) : "–"]],
       form: ms.filter(function (m) { return m[0] === "win" || m[0] === "loss"; }).map(function (m) { return m[0] === "win"; }),
       kits: (mc.kits || []).map(function (k) { return '<span class="kchip">' + esc(k.label) + " " + tier(k.tier) + "</span>"; }).join("")};
   }
@@ -295,8 +295,7 @@ div.wid{margin-bottom:22px}
   function render() {
     var hq = D.pvphq, mc = D.mcpvp, uuid = (hq && hq.uuid) || "", view = location.hash.slice(1);
     if ((view === "pvphq" && !hq) || (view === "mcpvp" && !mc)) view = "";
-    var glow = view === "mcpvp" ? MC[mc.overall] : view === "pvphq" ? hq.best && hq.best.tierColor : (mc && MC[mc.overall]) || "#888";
-    var glow2 = view ? glow : (hq && hq.best && hq.best.tierColor) || glow;
+    var glow = "#E8BE3C", glow2 = "#6366f1";
     var hqm = hq ? (hq.stats || {}).gamesPlayed || 0 : 0, mcm = mc ? (mc.matches || []).length : 0;
     var pills = view ? "" : '<div class="pills">' + (hqm + mcm ? '<span class="pill">' + (hqm + mcm) + " <i>matches tracked</i></span>" : "") +
       (mc && mc.kits && mc.kits.length ? '<span class="pill">' + (mc.kits.length + (hq ? Object.keys(hq.kits || {}).filter(function (g) { return hq.kits[g].gamesPlayed; }).length : 0)) + " <i>kits played</i></span>" : "") +
