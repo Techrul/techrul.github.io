@@ -1,12 +1,15 @@
-refresh: matches since 2026-11-08, events since 2026-09-30
-  request 1: match [[finished::1]] AND [[liquipediatiertype::!Showmatch]] AND [[date::>2026-11-07]] AND [[date::<2026-11-30]] offset 0
-  request 2: match [[finished::1]] AND [[liquipediatiertype::!Showmatch]] AND [[date::>2026-11-07]] AND [[date::<2026-11-30]] offset 1000
-  request 3: tournament [[enddate::>2026-09-29]] AND [[enddate::<2029-01-01]] AND [[startdate::<2026-11-30]] offset 0
-  request 4: placement [[prizemoney::>0]] AND [[date::>2026-09-29]] AND [[date::<2026-11-30]] offset 0
-  1219 matches, 289 tournaments, 848 prize rows
-  request 5: match [[finished::0]] AND [[liquipediatiertype::!Showmatch]] AND [[date::>2026-11-27]] AND [[date::<2026-12-07]] AND offset 0
+refresh: matches since 2026-11-09, events since 2026-10-01
+  request 1: match [[finished::1]] AND [[liquipediatiertype::!Showmatch]] AND [[date::>2026-11-08]] AND [[date::<2026-12-01]] offset 0
+  request 2: match [[finished::1]] AND [[liquipediatiertype::!Showmatch]] AND [[date::>2026-11-08]] AND [[date::<2026-12-01]] offset 1000
+  request 3: tournament [[enddate::>2026-09-30]] AND [[enddate::<2029-01-01]] AND [[startdate::<2026-12-01]] offset 0
+  request 4: placement [[prizemoney::>0]] AND [[date::>2026-09-30]] AND [[date::<2026-12-01]] offset 0
+  1161 matches, 286 tournaments, 833 prize rows
+  request 5: match [[finished::0]] AND [[liquipediatiertype::!Showmatch]] AND [[date::>2026-11-28]] AND [[date::<2026-12-08]] AND offset 0
   scheduled S- and A-tier matches (next week): 6
+  request 6: tournament [[startdate::>2026-11-30]] AND [[liquipediatier::1]] offset 0
+  request 7: tournament [[startdate::>2026-11-30]] AND [[liquipediatier::2]] offset 0
+  upcoming S- and A-tier tournaments: 40
 finished: everything up to date
-requests used: 5
-228421 matches stored, 16475 tournaments, 9777 events with prize money, 74259 players; 131 of 131 months fetched (2016-01 to 2026-11)
-::notice title=CS2 fetch::finished: everything up to date; 5 requests; 228421 matches stored, 16475 tournaments, 9777 events with prize money, 74259 players; 131 of 131 months fetched (2016-01 to 2026-11)
+requests used: 7
+228439 matches stored, 16478 tournaments, 9778 events with prize money, 74260 players; 131 of 131 months fetched (2016-01 to 2026-11)
+::notice title=CS2 fetch::finished: everything up to date; 7 requests; 228439 matches stored, 16478 tournaments, 9778 events with prize money, 74260 players; 131 of 131 months fetched (2016-01 to 2026-11)
