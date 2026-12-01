@@ -1,6 +1,24 @@
 [
 {
-"date": "2026-11-30 11:50",
+"date": "2026-12-01 06:00",
+"event": "PGL/2026/Singapore",
+"event_name": "PGL Major Singapore 2026: Stage 2",
+"tier": "1",
+"tiertype": "",
+"bestof": 3,
+"teams": [
+{
+"name": "Nemiga Gaming",
+"template": "nemiga gaming 2021"
+},
+{
+"name": "MIBR",
+"template": "mibr"
+}
+]
+},
+{
+"date": "2026-12-01 08:30",
 "event": "PGL/2026/Singapore",
 "event_name": "PGL Major Singapore 2026: Stage 2",
 "tier": "1",
@@ -12,13 +30,13 @@
 "template": "100 thieves 2026"
 },
 {
-"name": "PARIVISION",
-"template": "pvision 2026"
+"name": "FlyQuest",
+"template": "flyquest 2021"
 }
 ]
 },
 {
-"date": "2026-11-30 12:35",
+"date": "2026-12-01 11:00",
 "event": "PGL/2026/Singapore",
 "event_name": "PGL Major Singapore 2026: Stage 2",
 "tier": "1",
@@ -26,8 +44,8 @@
 "bestof": 3,
 "teams": [
 {
-"name": "Ninjas in Pyjamas",
-"template": "ninjas in pyjamas 2021"
+"name": "The MongolZ",
+"template": "the mongolz 2024 03"
 },
 {
 "name": "Natus Vincere",

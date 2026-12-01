@@ -1,12 +1,21 @@
-refresh: matches since 2026-11-09, events since 2026-10-01
-  request 1: match [[finished::1]] AND [[liquipediatiertype::!Showmatch]] AND [[date::>2026-11-08]] AND [[date::<2026-12-01]] offset 0
-  request 2: match [[finished::1]] AND [[liquipediatiertype::!Showmatch]] AND [[date::>2026-11-08]] AND [[date::<2026-12-01]] offset 1000
-  request 3: tournament [[enddate::>2026-09-30]] AND [[enddate::<2029-01-01]] AND [[startdate::<2026-12-01]] offset 0
-  request 4: placement [[prizemoney::>0]] AND [[date::>2026-09-30]] AND [[date::<2026-12-01]] offset 0
-  1178 matches, 287 tournaments, 835 prize rows
-  request 5: match [[finished::0]] AND [[liquipediatiertype::!Showmatch]] AND [[date::>2026-11-28]] AND [[date::<2026-12-08]] AND offset 0
-  scheduled S- and A-tier matches (next week): 2
+refresh: matches since 2026-11-10, events since 2026-10-02
+  request 1: match [[finished::1]] AND [[liquipediatiertype::!Showmatch]] AND [[date::>2026-11-09]] AND [[date::<2026-12-02]] offset 0
+  request 2: match [[finished::1]] AND [[liquipediatiertype::!Showmatch]] AND [[date::>2026-11-09]] AND [[date::<2026-12-02]] offset 1000
+  request 3: tournament [[enddate::>2026-10-01]] AND [[enddate::<2029-01-01]] AND [[startdate::<2026-12-02]] offset 0
+  request 4: placement [[prizemoney::>0]] AND [[date::>2026-10-01]] AND [[date::<2026-12-02]] offset 0
+  1157 matches, 289 tournaments, 816 prize rows
+  request 5: match [[finished::0]] AND [[liquipediatiertype::!Showmatch]] AND [[date::>2026-11-29]] AND [[date::<2026-12-09]] AND offset 0
+  scheduled S- and A-tier matches (next week): 3
+  request 6: tournament [[startdate::>2026-12-01]] AND [[liquipediatier::1]] offset 0
+  request 7: tournament [[startdate::>2026-12-01]] AND [[liquipediatier::2]] offset 0
+  upcoming S- and A-tier tournaments: 40
+  request 8: match [[finished::1]] AND [[liquipediatiertype::!Showmatch]] AND [[date::>2026-11-30]] AND [[date::<2027-01-01]] offset 0
+  2026-12 matches: 50
+  request 9: tournament [[enddate::>2026-11-30]] AND [[enddate::<2027-01-01]] offset 0
+  2026-12 tournaments: 69
+  request 10: placement [[prizemoney::>0]] AND [[date::>2026-11-30]] AND [[date::<2027-01-01]] offset 0
+  2026-12 placements: 208
 finished: everything up to date
-requests used: 5
-228453 matches stored, 16478 tournaments, 9778 events with prize money, 74261 players; 131 of 131 months fetched (2016-01 to 2026-11)
-::notice title=CS2 fetch::finished: everything up to date; 5 requests; 228453 matches stored, 16478 tournaments, 9778 events with prize money, 74261 players; 131 of 131 months fetched (2016-01 to 2026-11)
+requests used: 10
+228492 matches stored, 16522 tournaments, 9817 events with prize money, 74264 players; 132 of 132 months fetched (2016-01 to 2026-12)
+::notice title=CS2 fetch::finished: everything up to date; 10 requests; 228492 matches stored, 16522 tournaments, 9817 events with prize money, 74264 players; 132 of 132 months fetched (2016-01 to 2026-12)
