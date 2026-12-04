@@ -49,8 +49,19 @@ Other projects will show up here.
 
 A: Cause [Catppuccin Mocha](https://catppuccin.com/) is my favorite theme.
 
+## How this site is made (AI disclosure)
+
+The code on this site is written with [Claude](https://www.anthropic.com/claude), Anthropic's AI, and checked by me: every
+change goes to the `dev` branch first, gets built as a preview at
+[techrul.github.io/preview](https://techrul.github.io/preview/), and only reaches the live site after I've looked at it
+and said "merge". Most fixes so far came from bugs I found using the site myself.
+
+The rankings themselves aren't made up by an AI: they're computed by code from real match data (sources in each page's
+footer), and VRS runs Valve's own code unchanged. AI writes the code; it doesn't decide the results. Every page says this
+in its footer too. If you spot a mistake, [open an issue](https://github.com/Techrul/techrul.github.io/issues).
+
 ## License
 
 Code: [MIT](LICENSE). Rankings and stats shown on the site: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), like the match data they're built from.
 
-Not affiliated with the ATP, TennisMyLife or Valve. Built with help from Claude.
+Not affiliated with the ATP, TennisMyLife or Valve. Built with Claude (see above).

@@ -474,9 +474,16 @@
     return { redraw: draw };
   };
 
+  // the same AI note sits in every footer on the site (rankings pages get it here, other pages carry it inline)
+  S.AI_NOTE = '<p class="ai-note">Made with AI: the code is written with Claude (Anthropic\u2019s AI) and checked by Techrul, who tests every change on a preview before it goes live. Spotted a mistake? <a href="https://github.com/Techrul/techrul.github.io/issues" rel="noopener">Report it on GitHub</a>.</p>';
   S.footer = function () {
     var el = document.querySelector("footer.foot[data-auto]");
     if (!el) return;
+    el.innerHTML = "";
+    S.footerBody(el);
+    el.insertAdjacentHTML("beforeend", S.AI_NOTE);
+  };
+  S.footerBody = function (el) {
     var sport = S.sport();
     var cs2 = '<p>CS2 match data: <a href="https://liquipedia.net/counterstrike/" rel="noopener">Liquipedia</a>, licensed <a href="https://liquipedia.net/commons/Liquipedia:Copyrights" rel="noopener license">CC BY-SA 3.0</a>; ' +
       "the CS2 rankings and records derived from it are shared under the same licence. Team logos: the teams\u2019 trademarks, from Liquipedia, shown small to identify the teams. VRS: Valve\u2019s public counter-strike_regional_standings code, run unchanged; Valve\u2019s official standings from the same repository.</p>";
