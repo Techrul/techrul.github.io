@@ -1,6 +1,24 @@
 [
 {
-"date": "2026-12-03 04:00",
+"date": "2026-12-04 04:00",
+"event": "PGL/2026/Singapore",
+"event_name": "PGL Major Singapore 2026: Stage 3",
+"tier": "1",
+"tiertype": "",
+"bestof": 3,
+"teams": [
+{
+"name": "G2 Esports",
+"template": "g2 esports 2019"
+},
+{
+"name": "Legacy",
+"template": "legacy 2023"
+}
+]
+},
+{
+"date": "2026-12-04 04:00",
 "event": "PGL/2026/Singapore",
 "event_name": "PGL Major Singapore 2026: Stage 3",
 "tier": "1",
@@ -12,31 +30,13 @@
 "template": "mouz 2021"
 },
 {
-"name": "100 Thieves",
-"template": "100 thieves 2026"
-}
-]
-},
-{
-"date": "2026-12-03 04:00",
-"event": "PGL/2026/Singapore",
-"event_name": "PGL Major Singapore 2026: Stage 3",
-"tier": "1",
-"tiertype": "",
-"bestof": 3,
-"teams": [
-{
-"name": "Team Spirit",
-"template": "team spirit 2022"
-},
-{
 "name": "Nemiga Gaming",
 "template": "nemiga gaming 2021"
 }
 ]
 },
 {
-"date": "2026-12-03 06:30",
+"date": "2026-12-04 06:30",
 "event": "PGL/2026/Singapore",
 "event_name": "PGL Major Singapore 2026: Stage 3",
 "tier": "1",
@@ -44,53 +44,17 @@
 "bestof": 3,
 "teams": [
 {
-"name": "BetBoom Team",
-"template": "bb team 2026"
+"name": "Natus Vincere",
+"template": "natus vincere 2021"
 },
-{
-"name": "Legacy",
-"template": "legacy 2023"
-}
-]
-},
-{
-"date": "2026-12-03 06:30",
-"event": "PGL/2026/Singapore",
-"event_name": "PGL Major Singapore 2026: Stage 3",
-"tier": "1",
-"tiertype": "",
-"bestof": 3,
-"teams": [
-{
-"name": "FUT Esports",
-"template": "fut esports"
-},
-{
-"name": "G2 Esports",
-"template": "g2 esports 2019"
-}
-]
-},
-{
-"date": "2026-12-03 09:00",
-"event": "PGL/2026/Singapore",
-"event_name": "PGL Major Singapore 2026: Stage 3",
-"tier": "1",
-"tiertype": "",
-"bestof": 3,
-"teams": [
 {
 "name": "Team Vitality",
 "template": "team vitality 2023"
-},
-{
-"name": "Astralis",
-"template": "astralis 2020"
 }
 ]
 },
 {
-"date": "2026-12-03 09:00",
+"date": "2026-12-04 06:30",
 "event": "PGL/2026/Singapore",
 "event_name": "PGL Major Singapore 2026: Stage 3",
 "tier": "1",
@@ -102,13 +66,49 @@
 "template": "team falcons 2022"
 },
 {
-"name": "1w Team",
-"template": "the one 2026"
+"name": "Ninjas in Pyjamas",
+"template": "ninjas in pyjamas 2021"
 }
 ]
 },
 {
-"date": "2026-12-03 11:30",
+"date": "2026-12-04 09:00",
+"event": "PGL/2026/Singapore",
+"event_name": "PGL Major Singapore 2026: Stage 3",
+"tier": "1",
+"tiertype": "",
+"bestof": 3,
+"teams": [
+{
+"name": "Astralis",
+"template": "astralis 2020"
+},
+{
+"name": "BetBoom Team",
+"template": "bb team 2026"
+}
+]
+},
+{
+"date": "2026-12-04 09:00",
+"event": "PGL/2026/Singapore",
+"event_name": "PGL Major Singapore 2026: Stage 3",
+"tier": "1",
+"tiertype": "",
+"bestof": 3,
+"teams": [
+{
+"name": "FUT Esports",
+"template": "fut esports"
+},
+{
+"name": "Team Spirit",
+"template": "team spirit 2022"
+}
+]
+},
+{
+"date": "2026-12-04 11:30",
 "event": "PGL/2026/Singapore",
 "event_name": "PGL Major Singapore 2026: Stage 3",
 "tier": "1",
@@ -120,13 +120,13 @@
 "template": "aurora gaming 2025"
 },
 {
-"name": "Ninjas in Pyjamas",
-"template": "ninjas in pyjamas 2021"
+"name": "100 Thieves",
+"template": "100 thieves 2026"
 }
 ]
 },
 {
-"date": "2026-12-03 11:30",
+"date": "2026-12-04 11:30",
 "event": "PGL/2026/Singapore",
 "event_name": "PGL Major Singapore 2026: Stage 3",
 "tier": "1",
@@ -138,8 +138,8 @@
 "template": "furia 2025"
 },
 {
-"name": "Natus Vincere",
-"template": "natus vincere 2021"
+"name": "1w Team",
+"template": "the one 2026"
 }
 ]
 }
