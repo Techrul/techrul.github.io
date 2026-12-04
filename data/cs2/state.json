@@ -655,8 +655,13 @@
    "matches": "2026-11-14",
    "placements": "2026-11-05",
    "tournaments": "2026-11-01"
+  },
+  "2026-12": {
+   "matches": "2026-12-01",
+   "placements": "2026-12-01",
+   "tournaments": "2026-12-01"
   }
  },
  "placements_merged": "2026-11-05",
- "upcoming": "2026-11-27"
+ "upcoming": "2026-12-04"
 }
