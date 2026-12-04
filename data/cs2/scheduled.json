@@ -1,114 +1,6 @@
 [
 {
-"date": "2026-12-04 04:00",
-"event": "PGL/2026/Singapore",
-"event_name": "PGL Major Singapore 2026: Stage 3",
-"tier": "1",
-"tiertype": "",
-"bestof": 3,
-"teams": [
-{
-"name": "G2 Esports",
-"template": "g2 esports 2019"
-},
-{
-"name": "Legacy",
-"template": "legacy 2023"
-}
-]
-},
-{
-"date": "2026-12-04 04:00",
-"event": "PGL/2026/Singapore",
-"event_name": "PGL Major Singapore 2026: Stage 3",
-"tier": "1",
-"tiertype": "",
-"bestof": 3,
-"teams": [
-{
-"name": "MOUZ",
-"template": "mouz 2021"
-},
-{
-"name": "Nemiga Gaming",
-"template": "nemiga gaming 2021"
-}
-]
-},
-{
-"date": "2026-12-04 06:30",
-"event": "PGL/2026/Singapore",
-"event_name": "PGL Major Singapore 2026: Stage 3",
-"tier": "1",
-"tiertype": "",
-"bestof": 3,
-"teams": [
-{
-"name": "Natus Vincere",
-"template": "natus vincere 2021"
-},
-{
-"name": "Team Vitality",
-"template": "team vitality 2023"
-}
-]
-},
-{
-"date": "2026-12-04 06:30",
-"event": "PGL/2026/Singapore",
-"event_name": "PGL Major Singapore 2026: Stage 3",
-"tier": "1",
-"tiertype": "",
-"bestof": 3,
-"teams": [
-{
-"name": "Team Falcons",
-"template": "team falcons 2022"
-},
-{
-"name": "Ninjas in Pyjamas",
-"template": "ninjas in pyjamas 2021"
-}
-]
-},
-{
-"date": "2026-12-04 09:00",
-"event": "PGL/2026/Singapore",
-"event_name": "PGL Major Singapore 2026: Stage 3",
-"tier": "1",
-"tiertype": "",
-"bestof": 3,
-"teams": [
-{
-"name": "Astralis",
-"template": "astralis 2020"
-},
-{
-"name": "BetBoom Team",
-"template": "bb team 2026"
-}
-]
-},
-{
-"date": "2026-12-04 09:00",
-"event": "PGL/2026/Singapore",
-"event_name": "PGL Major Singapore 2026: Stage 3",
-"tier": "1",
-"tiertype": "",
-"bestof": 3,
-"teams": [
-{
-"name": "FUT Esports",
-"template": "fut esports"
-},
-{
-"name": "Team Spirit",
-"template": "team spirit 2022"
-}
-]
-},
-{
-"date": "2026-12-04 11:30",
+"date": "2026-12-04 13:00",
 "event": "PGL/2026/Singapore",
 "event_name": "PGL Major Singapore 2026: Stage 3",
 "tier": "1",
@@ -126,7 +18,7 @@
 ]
 },
 {
-"date": "2026-12-04 11:30",
+"date": "2026-12-04 14:20",
 "event": "PGL/2026/Singapore",
 "event_name": "PGL Major Singapore 2026: Stage 3",
 "tier": "1",
