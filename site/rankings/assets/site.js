@@ -475,7 +475,7 @@
   };
 
   // the same AI note sits in every footer on the site (rankings pages get it here, other pages carry it inline)
-  S.AI_NOTE = '<p class="ai-note">Made with AI: the code is written with Claude (Anthropic\u2019s AI) and checked by Techrul, who tests every change on a preview before it goes live. Spotted a mistake? <a href="https://github.com/Techrul/techrul.github.io/issues" rel="noopener">Report it on GitHub</a>.</p>';
+  S.AI_NOTE = '<p class="ai-note">Made with AI: the code is written with Claude (Anthropic\u2019s AI) and checked by Techrul, who tests code changes on a preview before they go live (new match data publishes automatically). Spotted a mistake? <a href="https://github.com/Techrul/techrul.github.io/issues" rel="noopener">Report it on GitHub</a>.</p>';
   S.footer = function () {
     var el = document.querySelector("footer.foot[data-auto]");
     if (!el) return;
