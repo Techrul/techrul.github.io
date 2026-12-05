@@ -1,4 +1,4 @@
-name: Probe PvP sites (temporary)
+name: Probe live site (temporary)
 on:
   push:
     branches: [probe-pvp]
@@ -7,17 +7,12 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Logos
+      - name: Check live site
         run: |
-          UA="techrul.github.io (personal stats page; github.com/Techrul)"
-          mkdir s && cd s
-          curl -sSL -m 20 -A "$UA" https://www.mcpvp.com/LOGONEW.png -o mcpvp-logo.png
-          curl -sSL -m 20 -A "$UA" https://www.mcpvp.com/apple-touch-icon.png -o mcpvp-icon.png
-          curl -sSL -m 20 -A "$UA" https://pvphq.com/assets/pvphq-logo.png -o pvphq-logo.png
-          file *; ls -la
-          pip install -q pillow && python3 -c "
-          from PIL import Image
-          a=Image.open('mcpvp-logo.png'); a.resize((round(a.width*160/a.height),160),Image.LANCZOS).save('mcpvp-logo.png',optimize=True)
-          b=Image.open('pvphq-logo.png'); b.resize((256,round(b.height*256/b.width)),Image.LANCZOS).save('pvphq-logo.png',optimize=True)
-          "; ls -la
-          echo "B64START"; tar cz . | base64 -w 200; echo "B64END"
+          B="https://techrul.github.io"
+          for p in / /links/ /pvp/ /slopware/; do printf "%-12s ai-note: %s\n" "$p" "$(curl -s "$B$p?nocache=$RANDOM" | grep -c 'class="ai-note"')"; done
+          echo "site.js AI_NOTE: $(curl -s "$B/rankings/assets/site.js?n=$RANDOM" | grep -c 'S.AI_NOTE')"
+          curl -sI "$B/" | grep -i 'last-modified\|age:\|cache-control'
+          curl -s "$B/pvp/data.json?n=$RANDOM" | python3 -c 'import json,sys; d=json.load(sys.stdin); print("pvp data ok:", d["player"], sorted(d), d["updated"])'
+          curl -s -o /dev/null -w "pvp page %{http_code}\n" "$B/pvp/"
+          curl -s "$B/" | grep -o 'snackutils</h2>\|slopware</h2>\|Different sports' | sort -u
