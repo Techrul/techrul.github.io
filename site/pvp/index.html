@@ -77,10 +77,9 @@ a.wid:hover,a.wid:focus-visible{transform:translateY(-4px);outline:none;border-c
 .wid-h b{font-size:1.2rem;letter-spacing:-.01em}
 .wid-h .upd{color:var(--muted);font-size:.78rem;margin-left:auto}
 .wid-main{display:flex;align-items:center;gap:18px}
-.emb{flex:none;display:grid;place-items:center;width:74px;height:74px;border-radius:20px;font-weight:900;font-size:1.5rem;letter-spacing:.01em;color:#fff;
-  text-shadow:0 2px 0 rgba(0,0,0,.3);background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 72%,#fff),var(--tc) 55%,color-mix(in srgb,var(--tc) 80%,#000));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -4px 0 rgba(0,0,0,.18),0 10px 24px -10px var(--tc)}
-.emb.un{--tc:#5a5a5a;font-size:1.3rem}
+.emb{flex:none;display:inline-grid;place-items:center;height:46px;padding:0 18px;border-radius:99px;background:var(--tc);color:#fff;
+  font-weight:800;font-size:1.35rem;letter-spacing:.02em;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.emb.un{background:transparent;color:var(--muted);border:1.5px dashed var(--line);text-shadow:none;font-size:1.1rem}
 .big{display:flex;flex-direction:column;min-width:0}
 .big small{color:var(--muted);font-size:.8rem}
 .big b{font-size:2.5rem;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
@@ -88,7 +87,7 @@ a.wid:hover,a.wid:focus-visible{transform:translateY(-4px);outline:none;border-c
 .ring{margin-left:auto;flex:none;text-align:center}
 .ring svg{display:block;width:64px;height:64px}
 .ring .bgc{stroke:color-mix(in srgb,var(--ink) 12%,transparent)}
-.ring .fgc{stroke:var(--tc);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--tc) 70%,transparent))}
+.ring .fgc{stroke:var(--tc)}
 .ring text{fill:var(--ink);font-size:15px;font-weight:800}
 .ring small{display:block;color:var(--muted);font-size:.7rem;margin-top:2px;white-space:nowrap}
 .wid-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -97,8 +96,10 @@ a.wid:hover,a.wid:focus-visible{transform:translateY(-4px);outline:none;border-c
 .wid-stats b{font-size:1.15rem;font-variant-numeric:tabular-nums;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .form{display:flex;gap:4px;align-items:center}
 .form small{color:var(--muted);font-size:.74rem;margin-right:6px}
-.form i{width:14px;height:14px;border-radius:4px;background:var(--down);opacity:.9}
-.form i.w{background:var(--up)}
+.form small.fwl{margin:0 0 0 8px;font-weight:700;font-variant-numeric:tabular-nums}
+/* wins solid, losses hollow: readable without telling the two colours apart */
+.form i{width:14px;height:14px;border-radius:4px;box-sizing:border-box;border:2px solid var(--down);background:transparent}
+.form i.w{border-color:var(--up);background:var(--up)}
 .wid-kits{display:flex;flex-wrap:wrap;gap:6px}
 .kchip{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;font-weight:600;padding:3px 4px 3px 10px;border-radius:99px;
   background:color-mix(in srgb,var(--ink) 5%,transparent);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
@@ -257,7 +258,10 @@ div.wid{margin-bottom:22px}
   }
   function form(list) {
     if (!list.length) return "";
-    return '<div class="form"><small>Form</small>' + list.slice(0, 12).reverse().map(function (w) { return '<i class="' + (w ? "w" : "") + '" title="' + (w ? "Win" : "Loss") + '"></i>'; }).join("") + "</div>";
+    var last = list.slice(0, 12), w = last.filter(Boolean).length;
+    return '<div class="form" role="img" aria-label="Last ' + last.length + " matches: " + w + " wins, " + (last.length - w) + ' losses"><small>Form</small>' +
+      last.slice().reverse().map(function (x) { return '<i class="' + (x ? "w" : "") + '" title="' + (x ? "Win" : "Loss") + '"></i>'; }).join("") +
+      '<small class="fwl">' + w + "-" + (last.length - w) + "</small></div>";
   }
   function emb(code) {
     var un = !code || code === "Unranked";
