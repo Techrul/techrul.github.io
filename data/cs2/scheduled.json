@@ -1,41 +1,5 @@
 [
 {
-"date": "2026-12-10 09:00",
-"event": "PGL/2026/Singapore",
-"event_name": "PGL Major Singapore 2026",
-"tier": "1",
-"tiertype": "",
-"bestof": 3,
-"teams": [
-{
-"name": "G2 Esports",
-"template": "g2 esports 2019"
-},
-{
-"name": "Ninjas in Pyjamas",
-"template": "ninjas in pyjamas 2021"
-}
-]
-},
-{
-"date": "2026-12-10 12:00",
-"event": "PGL/2026/Singapore",
-"event_name": "PGL Major Singapore 2026",
-"tier": "1",
-"tiertype": "",
-"bestof": 3,
-"teams": [
-{
-"name": "Natus Vincere",
-"template": "natus vincere 2021"
-},
-{
-"name": "FUT Esports",
-"template": "fut esports"
-}
-]
-},
-{
 "date": "2026-12-11 09:00",
 "event": "PGL/2026/Singapore",
 "event_name": "PGL Major Singapore 2026",
@@ -68,6 +32,24 @@
 {
 "name": "Team Spirit",
 "template": "team spirit 2022"
+}
+]
+},
+{
+"date": "2026-12-12 09:00",
+"event": "PGL/2026/Singapore",
+"event_name": "PGL Major Singapore 2026",
+"tier": "1",
+"tiertype": "",
+"bestof": 3,
+"teams": [
+{
+"name": "G2 Esports",
+"template": "g2 esports 2019"
+},
+{
+"name": "Natus Vincere",
+"template": "natus vincere 2021"
 }
 ]
 }
