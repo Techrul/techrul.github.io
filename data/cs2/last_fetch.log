@@ -1,15 +1,7 @@
 refresh: matches since 2026-11-20, events since 2026-10-12
   request 1: match [[finished::1]] AND [[liquipediatiertype::!Showmatch]] AND [[date::>2026-11-19]] AND [[date::<2026-12-12]] offset 0
-  request 2: match [[finished::1]] AND [[liquipediatiertype::!Showmatch]] AND [[date::>2026-11-19]] AND [[date::<2026-12-12]] offset 1000
-  request 3: tournament [[enddate::>2026-10-11]] AND [[enddate::<2029-01-01]] AND [[startdate::<2026-12-12]] offset 0
-  request 4: placement [[prizemoney::>0]] AND [[date::>2026-10-11]] AND [[date::<2026-12-12]] offset 0
-  1179 matches, 263 tournaments, 785 prize rows
-  request 5: match [[finished::0]] AND [[liquipediatiertype::!Showmatch]] AND [[date::>2026-12-09]] AND [[date::<2026-12-19]] AND offset 0
-  scheduled S- and A-tier matches (next week): 3
-  request 6: tournament [[startdate::>2026-12-11]] AND [[liquipediatier::1]] offset 0
-  request 7: tournament [[startdate::>2026-12-11]] AND [[liquipediatier::2]] offset 0
-  upcoming S- and A-tier tournaments: 44
-finished: everything up to date
-requests used: 7
+  HTTP 429 (rate limited), waiting 15 min before retrying
+stopped early (time limit for this run reached); the next run continues from here
+requests used: 1
 229018 matches stored, 16537 tournaments, 9826 events with prize money, 74353 players; 132 of 132 months fetched (2016-01 to 2026-12)
-::notice title=CS2 fetch::finished: everything up to date; 7 requests; 229018 matches stored, 16537 tournaments, 9826 events with prize money, 74353 players; 132 of 132 months fetched (2016-01 to 2026-12)
+::notice title=CS2 fetch::stopped early (time limit for this run reached); the next run continues from here; 1 requests; 229018 matches stored, 16537 tournaments, 9826 events with prize money, 74353 players; 132 of 132 months fetched (2016-01 to 2026-12)
