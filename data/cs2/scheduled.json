@@ -1,6 +1,6 @@
 [
 {
-"date": "2026-12-11 09:00",
+"date": "2026-12-13 06:30",
 "event": "PGL/2026/Singapore",
 "event_name": "PGL Major Singapore 2026",
 "tier": "1",
@@ -12,40 +12,22 @@
 "template": "the one 2026"
 },
 {
-"name": "Team Vitality",
-"template": "team vitality 2023"
+"name": "G2 Esports",
+"template": "g2 esports 2019"
 }
 ]
 },
 {
-"date": "2026-12-11 12:00",
+"date": "2026-12-13 10:00",
 "event": "PGL/2026/Singapore",
 "event_name": "PGL Major Singapore 2026",
 "tier": "1",
 "tiertype": "",
-"bestof": 3,
+"bestof": 5,
 "teams": [
 {
 "name": "FURIA",
 "template": "furia 2025"
-},
-{
-"name": "Team Spirit",
-"template": "team spirit 2022"
-}
-]
-},
-{
-"date": "2026-12-12 09:00",
-"event": "PGL/2026/Singapore",
-"event_name": "PGL Major Singapore 2026",
-"tier": "1",
-"tiertype": "",
-"bestof": 3,
-"teams": [
-{
-"name": "G2 Esports",
-"template": "g2 esports 2019"
 },
 {
 "name": "Natus Vincere",
