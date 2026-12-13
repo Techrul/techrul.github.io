@@ -3006,6 +3006,15 @@
 "src": "https://liquipedia.net/commons/images/thumb/b/bf/Iberian_Soul_allmode.png/296px-Iberian_Soul_allmode.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/b/bf/Iberian_Soul_allmode.png/296px-Iberian_Soul_allmode.png"
 },
+"ic_academy": {
+"checked": "2026-12-13",
+"dark": null,
+"got": "https://liquipedia.net/commons/images/thumb/c/c6/Inner_Circle_2025_allmode.png/344px-Inner_Circle_2025_allmode.png|https://liquipedia.net/commons/images/thumb/c/c6/Inner_Circle_2025_allmode.png/344px-Inner_Circle_2025_allmode.png",
+"light": "ic_academy.png",
+"name": "IC Academy",
+"src": "https://liquipedia.net/commons/images/thumb/c/c6/Inner_Circle_2025_allmode.png/344px-Inner_Circle_2025_allmode.png",
+"src_dark": "https://liquipedia.net/commons/images/thumb/c/c6/Inner_Circle_2025_allmode.png/344px-Inner_Circle_2025_allmode.png"
+},
 "ic_esports": {
 "checked": "2026-11-12",
 "dark": null,
@@ -5298,13 +5307,13 @@
 "src_dark": "https://liquipedia.net/commons/images/thumb/e/e3/Sashi_Esport_2023_allmode.png/298px-Sashi_Esport_2023_allmode.png"
 },
 "saw": {
-"checked": "2026-11-12",
-"dark": null,
-"got": "https://liquipedia.net/commons/images/thumb/f/fa/SAW_2021_allmode.png/400px-SAW_2021_allmode.png|https://liquipedia.net/commons/images/thumb/f/fa/SAW_2021_allmode.png/400px-SAW_2021_allmode.png",
+"checked": "2026-12-13",
+"dark": "saw-dark.png",
+"got": "https://liquipedia.net/commons/images/thumb/c/c9/SAW_2023_lightmode.png/400px-SAW_2023_lightmode.png|https://liquipedia.net/commons/images/thumb/b/b4/SAW_2023_darkmode.png/400px-SAW_2023_darkmode.png",
 "light": "saw.png",
 "name": "SAW",
-"src": "https://liquipedia.net/commons/images/thumb/f/fa/SAW_2021_allmode.png/400px-SAW_2021_allmode.png",
-"src_dark": "https://liquipedia.net/commons/images/thumb/f/fa/SAW_2021_allmode.png/400px-SAW_2021_allmode.png"
+"src": "https://liquipedia.net/commons/images/thumb/c/c9/SAW_2023_lightmode.png/400px-SAW_2023_lightmode.png",
+"src_dark": "https://liquipedia.net/commons/images/thumb/b/b4/SAW_2023_darkmode.png/400px-SAW_2023_darkmode.png"
 },
 "sc_e_sports": {
 "checked": "2026-11-13",
@@ -5676,6 +5685,24 @@
 "name": "TDK",
 "src": "https://liquipedia.net/commons/images/thumb/0/0c/TDK_allmode.png/396px-TDK_allmode.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/0/0c/TDK_allmode.png/396px-TDK_allmode.png"
+},
+"team_abyssal": {
+"checked": "2026-12-13",
+"dark": "team_abyssal-dark.png",
+"got": "https://liquipedia.net/commons/images/thumb/e/ed/Team_Abyssal_lightmode.png/400px-Team_Abyssal_lightmode.png|https://liquipedia.net/commons/images/thumb/0/01/Team_Abyssal_darkmode.png/400px-Team_Abyssal_darkmode.png",
+"light": "team_abyssal.png",
+"name": "Team Abyssal",
+"src": "https://liquipedia.net/commons/images/thumb/e/ed/Team_Abyssal_lightmode.png/400px-Team_Abyssal_lightmode.png",
+"src_dark": "https://liquipedia.net/commons/images/thumb/0/01/Team_Abyssal_darkmode.png/400px-Team_Abyssal_darkmode.png"
+},
+"team_aces": {
+"checked": "2026-12-13",
+"dark": "team_aces-dark.png",
+"got": "https://liquipedia.net/commons/images/thumb/8/80/Team_ACES_lightmode.png/400px-Team_ACES_lightmode.png|https://liquipedia.net/commons/images/thumb/6/61/Team_ACES_darkmode.png/400px-Team_ACES_darkmode.png",
+"light": "team_aces.png",
+"name": "Team ACES",
+"src": "https://liquipedia.net/commons/images/thumb/8/80/Team_ACES_lightmode.png/400px-Team_ACES_lightmode.png",
+"src_dark": "https://liquipedia.net/commons/images/thumb/6/61/Team_ACES_darkmode.png/400px-Team_ACES_darkmode.png"
 },
 "team_agg": {
 "name": "Team AGG",
@@ -6513,6 +6540,15 @@
 "name": "Tectonic",
 "src": "https://liquipedia.net/commons/images/thumb/3/31/Tectonic_allmode.png/400px-Tectonic_allmode.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/3/31/Tectonic_allmode.png/400px-Tectonic_allmode.png"
+},
+"teletubisie": {
+"checked": "2026-12-13",
+"dark": "teletubisie-dark.png",
+"got": "https://liquipedia.net/commons/images/thumb/5/57/Counter-Strike_2_default_lightmode.png/373px-Counter-Strike_2_default_lightmode.png|https://liquipedia.net/commons/images/thumb/d/da/Counter-Strike_2_default_darkmode.png/373px-Counter-Strike_2_default_darkmode.png",
+"light": "teletubisie.png",
+"name": "Teletubisie",
+"src": "https://liquipedia.net/commons/images/thumb/5/57/Counter-Strike_2_default_lightmode.png/373px-Counter-Strike_2_default_lightmode.png",
+"src_dark": "https://liquipedia.net/commons/images/thumb/d/da/Counter-Strike_2_default_darkmode.png/373px-Counter-Strike_2_default_darkmode.png"
 },
 "tempo_storm": {
 "checked": "2026-11-13",
