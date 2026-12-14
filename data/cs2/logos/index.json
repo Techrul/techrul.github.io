@@ -3764,6 +3764,11 @@
 "src": "https://liquipedia.net/commons/images/thumb/9/9a/Made_in_Thailand_2021_lightmode_full.png/400px-Made_in_Thailand_2021_lightmode_full.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/6/64/Made_in_Thailand_2021_darkmode_full.png/400px-Made_in_Thailand_2021_darkmode_full.png"
 },
+"magic_cape": {
+"name": "Magic Cape",
+"src": "https://liquipedia.net/commons/images/thumb/7/72/Magic_Cape_2025_allmode.png/396px-Magic_Cape_2025_allmode.png",
+"src_dark": "https://liquipedia.net/commons/images/thumb/7/72/Magic_Cape_2025_allmode.png/396px-Magic_Cape_2025_allmode.png"
+},
 "magistra": {
 "name": "Magistra",
 "src": "https://liquipedia.net/commons/images/thumb/5/57/Magistra_allmode.png/400px-Magistra_allmode.png",
@@ -7229,6 +7234,15 @@
 "name": "White Rabbit Gaming",
 "src": "https://liquipedia.net/commons/images/thumb/5/56/White_Rabbit_Gaming_2022_lightmode.png/264px-White_Rabbit_Gaming_2022_lightmode.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/8/84/White_Rabbit_Gaming_2022_darkmode.png/264px-White_Rabbit_Gaming_2022_darkmode.png"
+},
+"whitebit_team": {
+"checked": "2026-12-14",
+"dark": null,
+"got": "https://liquipedia.net/commons/images/thumb/0/0d/WBT_allmode.png/400px-WBT_allmode.png|https://liquipedia.net/commons/images/thumb/0/0d/WBT_allmode.png/400px-WBT_allmode.png",
+"light": "whitebit_team.png",
+"name": "WhiteBIT Team",
+"src": "https://liquipedia.net/commons/images/thumb/0/0d/WBT_allmode.png/400px-WBT_allmode.png",
+"src_dark": "https://liquipedia.net/commons/images/thumb/0/0d/WBT_allmode.png/400px-WBT_allmode.png"
 },
 "wildcard": {
 "checked": "2026-11-12",
