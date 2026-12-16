@@ -5765,6 +5765,15 @@
 "src": "https://liquipedia.net/commons/images/thumb/e/e7/Team_Aster_allmode.png/400px-Team_Aster_allmode.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/e/e7/Team_Aster_allmode.png/400px-Team_Aster_allmode.png"
 },
+"team_australia": {
+"checked": "2026-12-16",
+"dark": null,
+"got": "https://liquipedia.net/commons/images/thumb/2/2a/Flag_of_Australia_4_by_3.png/400px-Flag_of_Australia_4_by_3.png|https://liquipedia.net/commons/images/thumb/2/2a/Flag_of_Australia_4_by_3.png/400px-Flag_of_Australia_4_by_3.png",
+"light": "team_australia.png",
+"name": "Team Australia",
+"src": "https://liquipedia.net/commons/images/thumb/2/2a/Flag_of_Australia_4_by_3.png/400px-Flag_of_Australia_4_by_3.png",
+"src_dark": "https://liquipedia.net/commons/images/thumb/2/2a/Flag_of_Australia_4_by_3.png/400px-Flag_of_Australia_4_by_3.png"
+},
 "team_austria": {
 "name": "Team Austria",
 "src": "https://liquipedia.net/commons/images/thumb/0/07/Flag_of_Austria_4_by_3.png/400px-Flag_of_Austria_4_by_3.png",
@@ -5865,6 +5874,10 @@
 "src_dark": "https://liquipedia.net/commons/images/thumb/9/94/Flag_of_Ecuador_4_by_3.png/400px-Flag_of_Ecuador_4_by_3.png"
 },
 "team_egypt": {
+"checked": "2026-12-16",
+"dark": null,
+"got": "https://liquipedia.net/commons/images/thumb/b/b3/Flag_of_Egypt_4_by_3.png/400px-Flag_of_Egypt_4_by_3.png|https://liquipedia.net/commons/images/thumb/b/b3/Flag_of_Egypt_4_by_3.png/400px-Flag_of_Egypt_4_by_3.png",
+"light": "team_egypt.png",
 "name": "Team Egypt",
 "src": "https://liquipedia.net/commons/images/thumb/b/b3/Flag_of_Egypt_4_by_3.png/400px-Flag_of_Egypt_4_by_3.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/b/b3/Flag_of_Egypt_4_by_3.png/400px-Flag_of_Egypt_4_by_3.png"
@@ -6021,6 +6034,10 @@
 "src_dark": "https://liquipedia.net/commons/images/thumb/0/02/Flag_of_Iran_4_by_3.png/400px-Flag_of_Iran_4_by_3.png"
 },
 "team_iraq": {
+"checked": "2026-12-16",
+"dark": null,
+"got": "https://liquipedia.net/commons/images/thumb/3/3a/Flag_of_Iraq_4_by_3.png/400px-Flag_of_Iraq_4_by_3.png|https://liquipedia.net/commons/images/thumb/3/3a/Flag_of_Iraq_4_by_3.png/400px-Flag_of_Iraq_4_by_3.png",
+"light": "team_iraq.png",
 "name": "Team Iraq",
 "src": "https://liquipedia.net/commons/images/thumb/3/3a/Flag_of_Iraq_4_by_3.png/400px-Flag_of_Iraq_4_by_3.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/3/3a/Flag_of_Iraq_4_by_3.png/400px-Flag_of_Iraq_4_by_3.png"
@@ -6064,6 +6081,10 @@
 "src_dark": "https://liquipedia.net/commons/images/thumb/c/c2/Flag_of_Kazakhstan_4_by_3.png/400px-Flag_of_Kazakhstan_4_by_3.png"
 },
 "team_kyrgyzstan": {
+"checked": "2026-12-16",
+"dark": null,
+"got": "https://liquipedia.net/commons/images/thumb/e/e7/Flag_of_Kyrgyzstan_4_by_3.png/400px-Flag_of_Kyrgyzstan_4_by_3.png|https://liquipedia.net/commons/images/thumb/e/e7/Flag_of_Kyrgyzstan_4_by_3.png/400px-Flag_of_Kyrgyzstan_4_by_3.png",
+"light": "team_kyrgyzstan.png",
 "name": "Team Kyrgyzstan",
 "src": "https://liquipedia.net/commons/images/thumb/e/e7/Flag_of_Kyrgyzstan_4_by_3.png/400px-Flag_of_Kyrgyzstan_4_by_3.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/e/e7/Flag_of_Kyrgyzstan_4_by_3.png/400px-Flag_of_Kyrgyzstan_4_by_3.png"
@@ -6128,6 +6149,10 @@
 "src_dark": "https://liquipedia.net/commons/images/thumb/5/59/Team_Liquid_2024_darkmode.png/351px-Team_Liquid_2024_darkmode.png"
 },
 "team_lithuania": {
+"checked": "2026-12-16",
+"dark": null,
+"got": "https://liquipedia.net/commons/images/thumb/d/df/Flag_of_Lithuania_4_by_3.png/400px-Flag_of_Lithuania_4_by_3.png|https://liquipedia.net/commons/images/thumb/d/df/Flag_of_Lithuania_4_by_3.png/400px-Flag_of_Lithuania_4_by_3.png",
+"light": "team_lithuania.png",
 "name": "Team Lithuania",
 "src": "https://liquipedia.net/commons/images/thumb/d/df/Flag_of_Lithuania_4_by_3.png/400px-Flag_of_Lithuania_4_by_3.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/d/df/Flag_of_Lithuania_4_by_3.png/400px-Flag_of_Lithuania_4_by_3.png"
@@ -6148,6 +6173,10 @@
 "src_dark": "https://liquipedia.net/commons/images/thumb/f/fb/Team_MOB_darkmode.png/400px-Team_MOB_darkmode.png"
 },
 "team_mongolia": {
+"checked": "2026-12-16",
+"dark": null,
+"got": "https://liquipedia.net/commons/images/thumb/d/de/Flag_of_Mongolia_4_by_3.png/400px-Flag_of_Mongolia_4_by_3.png|https://liquipedia.net/commons/images/thumb/d/de/Flag_of_Mongolia_4_by_3.png/400px-Flag_of_Mongolia_4_by_3.png",
+"light": "team_mongolia.png",
 "name": "Team Mongolia",
 "src": "https://liquipedia.net/commons/images/thumb/d/de/Flag_of_Mongolia_4_by_3.png/400px-Flag_of_Mongolia_4_by_3.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/d/de/Flag_of_Mongolia_4_by_3.png/400px-Flag_of_Mongolia_4_by_3.png"
@@ -6158,6 +6187,10 @@
 "src_dark": "https://liquipedia.net/commons/images/thumb/6/67/Flag_of_Montenegro_4_by_3.png/400px-Flag_of_Montenegro_4_by_3.png"
 },
 "team_morocco": {
+"checked": "2026-12-16",
+"dark": null,
+"got": "https://liquipedia.net/commons/images/thumb/2/22/Flag_of_Morocco_4_by_3.png/400px-Flag_of_Morocco_4_by_3.png|https://liquipedia.net/commons/images/thumb/2/22/Flag_of_Morocco_4_by_3.png/400px-Flag_of_Morocco_4_by_3.png",
+"light": "team_morocco.png",
 "name": "Team Morocco",
 "src": "https://liquipedia.net/commons/images/thumb/2/22/Flag_of_Morocco_4_by_3.png/400px-Flag_of_Morocco_4_by_3.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/2/22/Flag_of_Morocco_4_by_3.png/400px-Flag_of_Morocco_4_by_3.png"
@@ -6172,6 +6205,10 @@
 "src_dark": "https://liquipedia.net/commons/images/thumb/5/5a/Team_Nem_darkmode.png/400px-Team_Nem_darkmode.png"
 },
 "team_netherlands": {
+"checked": "2026-12-16",
+"dark": null,
+"got": "https://liquipedia.net/commons/images/thumb/9/9b/Flag_of_Netherlands_4_by_3.png/400px-Flag_of_Netherlands_4_by_3.png|https://liquipedia.net/commons/images/thumb/9/9b/Flag_of_Netherlands_4_by_3.png/400px-Flag_of_Netherlands_4_by_3.png",
+"light": "team_netherlands.png",
 "name": "Team Netherlands",
 "src": "https://liquipedia.net/commons/images/thumb/9/9b/Flag_of_Netherlands_4_by_3.png/400px-Flag_of_Netherlands_4_by_3.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/9/9b/Flag_of_Netherlands_4_by_3.png/400px-Flag_of_Netherlands_4_by_3.png"
@@ -6333,6 +6370,10 @@
 "src_dark": "https://liquipedia.net/commons/images/thumb/5/58/Team_Renewal.png/400px-Team_Renewal.png"
 },
 "team_romania": {
+"checked": "2026-12-16",
+"dark": null,
+"got": "https://liquipedia.net/commons/images/thumb/5/5b/Flag_of_Romania_4_by_3.png/400px-Flag_of_Romania_4_by_3.png|https://liquipedia.net/commons/images/thumb/5/5b/Flag_of_Romania_4_by_3.png/400px-Flag_of_Romania_4_by_3.png",
+"light": "team_romania.png",
 "name": "Team Romania",
 "src": "https://liquipedia.net/commons/images/thumb/5/5b/Flag_of_Romania_4_by_3.png/400px-Flag_of_Romania_4_by_3.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/5/5b/Flag_of_Romania_4_by_3.png/400px-Flag_of_Romania_4_by_3.png"
