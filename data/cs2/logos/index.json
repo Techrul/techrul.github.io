@@ -127,6 +127,10 @@
 "src_dark": "https://liquipedia.net/commons/images/thumb/d/d1/5Power_Gaming_allmode.png/399px-5Power_Gaming_allmode.png"
 },
 "5star_esports": {
+"checked": "2026-12-16",
+"dark": "5star_esports-dark.png",
+"got": "https://liquipedia.net/commons/images/thumb/d/d1/5star_eSports_lightmode.png/400px-5star_eSports_lightmode.png|https://liquipedia.net/commons/images/thumb/7/71/5star_eSports_darkmode.png/400px-5star_eSports_darkmode.png",
+"light": "5star_esports.png",
 "name": "5star eSports",
 "src": "https://liquipedia.net/commons/images/thumb/d/d1/5star_eSports_lightmode.png/400px-5star_eSports_lightmode.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/7/71/5star_eSports_darkmode.png/400px-5star_eSports_darkmode.png"
@@ -4703,6 +4707,10 @@
 "src_dark": "https://liquipedia.net/commons/images/thumb/c/ca/Permitta_Esports_darkmode.png/400px-Permitta_Esports_darkmode.png"
 },
 "phantom_esports": {
+"checked": "2026-12-16",
+"dark": "phantom_esports-dark.png",
+"got": "https://liquipedia.net/commons/images/thumb/c/cd/Phantom_Esports_lightmode.png/333px-Phantom_Esports_lightmode.png|https://liquipedia.net/commons/images/thumb/c/c6/Phantom_Esports_darkmode.png/333px-Phantom_Esports_darkmode.png",
+"light": "phantom_esports.png",
 "name": "Phantom Esports",
 "src": "https://liquipedia.net/commons/images/thumb/c/cd/Phantom_Esports_lightmode.png/333px-Phantom_Esports_lightmode.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/c/c6/Phantom_Esports_darkmode.png/333px-Phantom_Esports_darkmode.png"
@@ -6481,6 +6489,15 @@
 "name": "Team Unique",
 "src": "https://liquipedia.net/commons/images/thumb/5/58/Team_Unique_2019_lightmode.png/400px-Team_Unique_2019_lightmode.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/6/6b/Team_Unique_2019_darkmode.png/400px-Team_Unique_2019_darkmode.png"
+},
+"team_usa": {
+"checked": "2026-12-16",
+"dark": null,
+"got": "https://liquipedia.net/commons/images/thumb/6/62/Flag_of_United_States_4_by_3.png/400px-Flag_of_United_States_4_by_3.png|https://liquipedia.net/commons/images/thumb/6/62/Flag_of_United_States_4_by_3.png/400px-Flag_of_United_States_4_by_3.png",
+"light": "team_usa.png",
+"name": "Team USA",
+"src": "https://liquipedia.net/commons/images/thumb/6/62/Flag_of_United_States_4_by_3.png/400px-Flag_of_United_States_4_by_3.png",
+"src_dark": "https://liquipedia.net/commons/images/thumb/6/62/Flag_of_United_States_4_by_3.png/400px-Flag_of_United_States_4_by_3.png"
 },
 "team_uzbekistan": {
 "name": "Team Uzbekistan",
