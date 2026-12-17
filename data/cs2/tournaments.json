@@ -889,6 +889,7 @@
 "BLAST/Open/2027/Singapore": {"name":"BLAST Open Singapore 2027","start":"2027-03-19","end":"2027-03-28","pool":1100000,"lan":true,"type":"Offline","valve":"Tier 1","tier":"1","tiertype":"","status":"","teams":16},
 "BLAST/Open/2027/Spring": {"name":"BLAST Open Spring 2027","start":"2027-03-19","end":"2027-03-28","pool":1100000,"lan":true,"type":"Offline","valve":"Tier 1","tier":"1","tiertype":"","status":"","teams":16},
 "BLAST/Open/2027/Summer": {"name":"BLAST Open Summer 2027","start":"2027-05-10","end":"2027-05-23","pool":1100000,"lan":true,"type":"Offline","valve":"Tier 1","tier":"1","tiertype":"","status":"","teams":16},
+"BLAST/Open/2027/USA": {"name":"BLAST Open USA 2027","start":"2027-09-03","end":"2027-09-12","pool":1250000,"lan":true,"type":"Offline","valve":"Tier 1","tier":"1","tiertype":"","status":"","teams":16},
 "BLAST/Open/2027/Ulaanbaatar": {"name":"BLAST Open Ulaanbaatar 2027","start":"2027-05-10","end":"2027-05-23","pool":1100000,"lan":true,"type":"Offline","valve":"Tier 1","tier":"1","tiertype":"","status":"","teams":16},
 "BLAST/Premier/2020/Circuit": {"name":"BLAST Premier Circuit 2020","start":"2020-01-31","end":"2020-12-20","pool":0,"lan":false,"type":"Online/Offline","valve":"","tier":"1","tiertype":"Points","status":"","teams":-1},
 "BLAST/Premier/2020/Fall": {"name":"BLAST Premier: Fall 2020","start":"2020-12-08","end":"2020-12-13","pool":425000,"lan":false,"type":"Online","valve":"","tier":"1","tiertype":"","status":"","teams":8},
