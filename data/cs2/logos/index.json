@@ -6029,6 +6029,10 @@
 "src_dark": "https://liquipedia.net/commons/images/d/da/Invictus_new.png"
 },
 "team_iran": {
+"checked": "2026-12-18",
+"dark": null,
+"got": "https://liquipedia.net/commons/images/thumb/0/02/Flag_of_Iran_4_by_3.png/400px-Flag_of_Iran_4_by_3.png|https://liquipedia.net/commons/images/thumb/0/02/Flag_of_Iran_4_by_3.png/400px-Flag_of_Iran_4_by_3.png",
+"light": "team_iran.png",
 "name": "Team Iran",
 "src": "https://liquipedia.net/commons/images/thumb/0/02/Flag_of_Iran_4_by_3.png/400px-Flag_of_Iran_4_by_3.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/0/02/Flag_of_Iran_4_by_3.png/400px-Flag_of_Iran_4_by_3.png"
