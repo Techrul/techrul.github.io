@@ -1136,6 +1136,7 @@
 "BetBoom/Streamers_Battle/4": {"name":"BetBoom Streamers Battle #4","start":"2025-12-18","end":"2025-12-28","pool":67715,"lan":false,"type":"Online/Offline","valve":"","tier":"3","tiertype":"Showmatch","status":"","teams":10},
 "BetBoom/Streamers_Battle/5": {"name":"BetBoom Streamers Battle #5","start":"2026-06-29","end":"2026-07-04","pool":51849,"lan":false,"type":"Online/Offline","valve":"","tier":"3","tiertype":"Showmatch","status":"","teams":8},
 "BetBoom/Streamers_Battle/6": {"name":"BetBoom Streamers Battle #6","start":"2026-10-13","end":"2026-10-17","pool":48407,"lan":false,"type":"Online","valve":"","tier":"3","tiertype":"Showmatch","status":"","teams":8},
+"BetBoom/Streamers_Battle/7": {"name":"BETBOOM Streamers Battle CS #7","start":"2026-12-18","end":"2026-12-27","pool":48163,"lan":false,"type":"Online/Offline","valve":"Tier 2","tier":"3","tiertype":"Showmatch","status":"","teams":8},
 "BetBoom/Women_Cup/1": {"name":"BetBoom Woman Cup","start":"2025-01-10","end":"2025-01-11","pool":9838,"lan":false,"type":"Online","valve":"","tier":"4","tiertype":"Showmatch","status":"","teams":4},
 "BetBoom/Women_Cup/2": {"name":"BetBoom W Cup #2","start":"2025-09-22","end":"2025-09-23","pool":14350,"lan":false,"type":"Online","valve":"","tier":"4","tiertype":"Showmatch","status":"","teams":4},
 "BetBoom/ct0m_Cup": {"name":"BetBoom ct0m Cup","start":"2025-08-05","end":"2025-08-06","pool":12500,"lan":false,"type":"Online","valve":"","tier":"4","tiertype":"Showmatch","status":"","teams":8},
