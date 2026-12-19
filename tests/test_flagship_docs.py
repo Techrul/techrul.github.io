@@ -63,3 +63,12 @@ def test_index_order_and_skip(tmp_path):
     # no docs on this branch: quiet skip, nothing written
     sys.argv = ["x", "--src", str(tmp_path / "missing"), "--out", str(tmp_path / "out")]
     assert fd.main() == 0 and not (tmp_path / "out").exists()
+
+
+def test_last_updated(tmp_path):
+    assert fd.when_html("2026-12-19T04:22:47+02:00") == '<time datetime="2026-12-19T02:22:47Z" data-local>19 Dec 2026, 02:22 UTC</time>'
+    assert fd.last_change("", "docs/x.md") is None and fd.last_change(str(tmp_path), "docs/x.md") is None
+    nav = [("README.md", "Overview"), ("settings.md", "Settings")]
+    page = fd.render_page("settings.md", "# Settings\n\nText.\n", nav, fd.make_md(), "main", "", "now", ("abc123", "2026-12-19T02:22:47Z"))
+    assert '<h1 id="settings">Settings</h1>\n<p class="updated">Last updated <time datetime="2026-12-19T02:22:47Z"' in page
+    assert "/commit/abc123" in page and "/commits/main/docs/settings.md" in page

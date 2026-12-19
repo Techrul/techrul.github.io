@@ -201,8 +201,9 @@ jobs:
           FLAGSHIP_BRANCH: ${{ github.ref == 'refs/heads/main' && 'main' || 'beta' }}
         run: |
           rm -rf /tmp/flagship
-          if git clone -q --depth 1 --branch "$FLAGSHIP_BRANCH" https://github.com/Techrul/flagship.git /tmp/flagship; then
-            python scripts/build_flagship_docs.py --src /tmp/flagship/docs --out docs/flagship/docs --branch "$FLAGSHIP_BRANCH"
+          # blobless clone: full history (for each page's "last updated") without downloading old file contents
+          if git clone -q --filter=blob:none --branch "$FLAGSHIP_BRANCH" https://github.com/Techrul/flagship.git /tmp/flagship; then
+            python scripts/build_flagship_docs.py --src /tmp/flagship/docs --out docs/flagship/docs --branch "$FLAGSHIP_BRANCH" --repo /tmp/flagship
           else
             echo "::notice::Couldn't fetch Flagship's $FLAGSHIP_BRANCH branch; skipping the docs pages."
           fi

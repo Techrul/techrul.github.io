@@ -13,11 +13,13 @@ raw HTML (everything else is escaped); links to other docs pages, to the Flagshi
 Everything is built ahead of time: the pages load nothing from other sites and fetch nothing.
 """
 import argparse
+import datetime
 import hashlib
 import html
 import os
 import posixpath
 import re
+import subprocess
 import sys
 import time
 import urllib.parse
@@ -214,6 +216,25 @@ def title_of(md_text, fallback):
     return m.group(1).strip() if m else fallback
 
 
+def last_change(repo, path):
+    """(commit sha, ISO time) of the last commit that changed this file, or None (no git history to ask)."""
+    if not repo:
+        return None
+    try:
+        out = subprocess.run(["git", "-C", repo, "log", "-1", "--format=%H%x09%cI", "--", path],
+                             capture_output=True, text=True, timeout=30).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return tuple(out.split("\t", 1)) if "\t" in out else None
+
+
+def when_html(iso):
+    """A <time> shown in UTC, which the page's script switches to the visitor's own time zone."""
+    utc = datetime.datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(datetime.timezone.utc)
+    return (f'<time datetime="{utc:%Y-%m-%dT%H:%M:%SZ}" data-local>'
+            f'{utc.day} {utc:%b %Y, %H:%M} UTC</time>')
+
+
 def css_version(site_dir):
     try:
         with open(os.path.join(site_dir, "rankings", "assets", "site.css"), "rb") as fh:
@@ -222,12 +243,17 @@ def css_version(site_dir):
         return ""
 
 
-def render_page(fname, src, nav, md, branch, css_v, built):
+def render_page(fname, src, nav, md, branch, css_v, built, changed=None):
     slug = page_slug(fname)
     root = "../../" if not slug else "../../../"  # from the page's folder to the site root
     here = "" if not slug else "../"              # from the page's folder to /flagship/docs/
     env = {"slug": slug, "pages": {f for f, _ in nav} | {"README.md"}}
     body = md.render(src, env)
+    if changed:  # "Last updated" under the page title, from the last commit that changed this file
+        sha, iso = changed
+        line = (f'<p class="updated">Last updated {when_html(iso)} · <a href="{REPO}/commit/{sha}" rel="noopener">'
+                f'what changed</a> · <a href="{REPO}/commits/{html.escape(branch)}/docs/{html.escape(fname)}" rel="noopener">history</a></p>\n')
+        body = body.replace("</h1>\n", "</h1>\n" + line, 1) if "</h1>" in body else line + body
     title = title_of(src, slug or "Flagship docs")
     toc = env.get("toc", [])
     items = []
@@ -319,6 +345,8 @@ TEMPLATE = """<!doctype html>
 .callout-tip{{--c:#22c55e}} .callout-important{{--c:#a855f7}} .callout-warning{{--c:#f59e0b}} .callout-caution{{--c:#ef4444}}
 .dfoot-links{{display:flex;flex-wrap:wrap;gap:8px 18px;margin:30px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:.92rem}}
 .dfoot-links a{{font-weight:600}}
+.updated{{color:var(--muted);font-size:.88rem;margin:-6px 0 18px!important}}
+.updated a{{color:var(--muted)}}
 .pv-note{{font-size:.84rem;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:6px 10px;margin:0 0 16px}}
 .penny .p-pole{{fill:var(--ink);opacity:.85}} .penny .p-knob,.penny .p-flag{{fill:var(--penny)}} .penny .p-flag{{stroke:var(--penny);stroke-width:2;stroke-linejoin:round}}
 .penny .p-eye{{fill:var(--penny-ink)}} .penny .p-cheek{{fill:#ff6f91;opacity:.55}} .penny .p-line{{fill:none;stroke:var(--penny-ink);stroke-width:2.4;stroke-linecap:round}}
@@ -369,6 +397,13 @@ TEMPLATE = """<!doctype html>
   document.querySelectorAll(".theme").forEach(function (b) {{
     b.addEventListener("click", function () {{ set(b.dataset.theme); try {{ localStorage.setItem("theme", b.dataset.theme); }} catch (e) {{}} }});
   }});
+  // dates and times in the visitor's own time zone (the page is built with UTC ones)
+  document.querySelectorAll("time[data-local]").forEach(function (t) {{
+    var d = new Date(t.getAttribute("datetime"));
+    if (isNaN(d)) return;
+    t.title = t.textContent;
+    try {{ t.textContent = d.toLocaleString(undefined, {{ dateStyle: "medium", timeStyle: "short" }}); }} catch (e) {{}}
+  }});
   // on phones the page list is a sideways-scrolling bar: start it at the current page
   var bar = document.querySelector(".dnav > ul"), cur = document.querySelector(".dnav li.cur");
   if (bar && cur && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = cur.offsetLeft - bar.offsetLeft - 16;
@@ -395,6 +430,7 @@ def main():
     ap.add_argument("--out", required=True, help="where /flagship/docs/ goes in the built site")
     ap.add_argument("--branch", default="main", help="which Flagship branch the docs came from")
     ap.add_argument("--site", default="site", help="the site source (for the stylesheet's version stamp)")
+    ap.add_argument("--repo", default="", help="the Flagship checkout, for each page's last-updated time (git history)")
     args = ap.parse_args()
     index = os.path.join(args.src, "README.md")
     if not os.path.isfile(index):
@@ -413,13 +449,14 @@ def main():
             sources[f] = fh.read()
     nav = [("README.md", "Overview")] + [(f, labels.get(f) or title_of(sources[f], f[:-3])) for f in order]
     md, css_v = make_md(), css_version(args.site)
-    built = time.strftime("%-d %b %Y", time.gmtime())
+    built = when_html(datetime.datetime.now(datetime.timezone.utc).isoformat())
     for f, _ in nav:
         slug = page_slug(f)
         out_dir = os.path.join(args.out, slug) if slug else args.out
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as fh:
-            fh.write(render_page(f, sources[f], nav, md, args.branch, css_v, built))
+            changed = last_change(args.repo, "docs/" + f)
+            fh.write(render_page(f, sources[f], nav, md, args.branch, css_v, built, changed))
     print(f"::notice::Flagship docs: {len(nav)} pages from the {args.branch} branch")
     return 0
 
