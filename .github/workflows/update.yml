@@ -191,6 +191,31 @@ jobs:
       - name: Copy pages
         run: python scripts/build_site.py --site site --out docs
 
+      # Flagship's docs are written in the Flagship repo (docs/*.md) and rendered here at build time, so the pages
+      # follow the repo: the live site reads Flagship's main branch, dev and other test builds read its beta branch
+      # (to preview docs that aren't released). A branch without docs, or any failure here, just means no docs pages.
+      - name: Flagship docs
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          FLAGSHIP_BRANCH: ${{ github.ref == 'refs/heads/main' && 'main' || 'beta' }}
+        run: |
+          rm -rf /tmp/flagship
+          # blobless clone: full history (for each page's "last updated") without downloading old file contents
+          if git clone -q --filter=blob:none --branch "$FLAGSHIP_BRANCH" https://github.com/Techrul/flagship.git /tmp/flagship; then
+            python scripts/build_flagship_docs.py --src /tmp/flagship/docs --out docs/flagship/docs --branch "$FLAGSHIP_BRANCH" --repo /tmp/flagship
+          else
+            echo "::notice::Couldn't fetch Flagship's $FLAGSHIP_BRANCH branch; skipping the docs pages."
+          fi
+
+      # no docs pages built: take the Docs links off the Flagship page instead of leaving dead links
+      - name: Hide Docs links when there are no docs
+        run: |
+          if [ ! -f docs/flagship/docs/index.html ] && [ -f docs/flagship/index.html ]; then
+            python3 -c "import re,sys; p=sys.argv[1]; s=open(p).read(); open(p,'w').write(re.sub(r'[ \t]*<!--docs-->.*?<!--/docs-->\n?', '', s, flags=re.S))" docs/flagship/index.html
+            echo "::notice::No Flagship docs in this build, so the Flagship page has no Docs links."
+          fi
+
       # ---- the preview of dev at /preview/ (see preview.yml)
       # dev: keep this build as the preview and have main publish it (deploying straight from dev isn't allowed)
       - name: Publish this build as the preview

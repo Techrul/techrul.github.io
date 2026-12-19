@@ -919,15 +919,22 @@ def main():
     print(f"h2h: {len(pairs)} pairs, {sum(len(v) for v in pairs.values())} meetings")
 
     # the head-to-head widget's default match-up: the best-ranked scheduled match still to come at an S-tier event (then
-    # an A-tier one between two top-20 teams), else #1 against #2. "Best-ranked": both teams' Valve ranks added up
-    # (Vitality #3 v Falcons #4 beats Spirit #1 v FUT #13); on a tie, the match with the highest-ranked team in it
+    # an A-tier one between two top-20 teams), else #1 against #2. "Best-ranked": both teams' ranks added up
+    # (#3 v #4 beats #1 v #13); on a tie, the match with the highest-ranked team in it. Ranks come from whichever system
+    # predicted the last 12 months best (lowest log loss in the prediction table), not Valve's official standings,
+    # which only change about once a month; Valve's ranking is the fallback if there's no prediction table.
+    SYSTEM_LABEL = {"elo": "Elo", "glicko": "Glicko-2", "glicko_pure": "Glicko-2", "openskill": "OpenSkill",
+                    "openskill_pure": "OpenSkill", "vrs": "VRS"}
+    scored = [(v["log_loss"], m_) for m_, v in backtest["methods"].items() if v.get("log_loss") is not None and m_ in SYSTEM_LABEL]
+    pick_by = min(scored)[1] if scored else None
     latest_of = {}
     for rid in current:
         r = roster.get(rid)
         if r and (r.name.lower() not in latest_of or (last_played.get(rid) or "") > (last_played.get(latest_of[r.name.lower()]) or "")):
             latest_of[r.name.lower()] = rid
     def vrank(rid):
-        return current.get(rid, {}).get("official_rank") or 999
+        cur_ = current.get(rid, {})
+        return ((cur_.get("ranks") or {}).get(pick_by) if pick_by else cur_.get("official_rank")) or 999
     try:
         with open(os.path.join(args.data, "scheduled.json"), encoding="utf-8") as fh:
             scheduled = json.load(fh)
@@ -950,8 +957,10 @@ def main():
         featured = {"a": ids[0], "b": ids[1], "event": sm["event_name"], "page": sm["event"], "tier": sm["tier"],
                     "date": sm["date"], "bestof": sm.get("bestof")}
     else:
-        top = sorted((r for r in current if current[r].get("official_rank")), key=vrank)[:2]
+        top = sorted((r for r in current if vrank(r) < 999), key=vrank)[:2]
         featured = {"a": top[0], "b": top[1], "event": None} if len(top) == 2 else None
+    if featured:
+        featured["by"] = SYSTEM_LABEL.get(pick_by, "Valve")
     dump("featured.json", featured)
     print(f"featured match-up: {featured}")
 

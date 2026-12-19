@@ -2,6 +2,10 @@
 
 My personal site and a home for my projects. Live at **[techrul.github.io](https://techrul.github.io/)**.
 
+> **Made with AI.** The code here is written with [Claude](https://www.anthropic.com/claude), Anthropic's AI, and
+> checked by me. [How this site is made](#how-this-site-is-made-ai-disclosure) says exactly what that means and where
+> it stops.
+
 ## Projects
 
 ### Different sports, different rankings
@@ -10,7 +14,8 @@ My personal site and a home for my projects. Live at **[techrul.github.io](https
 
 I wanted to see what would happen if I ranked the same matches with different ranking systems. Same results, very different number ones. It covers tennis and CS2.
 
-> This is in fact vibe-coded, but that doesn't affect the accuracy of the rating systems.
+> This is in fact vibe-coded, but that doesn't affect the accuracy of the rating systems: the maths is standard and the
+> results come from real match data (see [Data and methods](#data-and-methods)).
 
 | System | What it is |
 |---|---|
@@ -22,17 +27,75 @@ I wanted to see what would happen if I ranked the same matches with different ra
 All of them sit next to the [official ATP rankings](https://www.atptour.com/en/rankings/singles) for tennis and [Valve's own standings](https://github.com/ValveSoftware/counter-strike_regional_standings) for CS2, where a team is a roster under Valve's three-of-five rule. Glicko-2 and OpenSkill also have a toggle for players who aren't playing: the textbook versions barely move someone who's out injured, so by default they slowly sink instead.
 
 On the site:
-- **Rankings:** each system's top players, with a strip showing where every system puts them.
-- **Predict:** pick two players and see who each system thinks wins, plus their head-to-head.
-- **Tournaments:** the season calendar, plus stats for every event under every system.
-- **Records:** weeks at #1, biggest upsets, biggest rises and more, for any time period.
-- **Player and tournament pages:** rank history charts, titles and results.
+- **Rankings:** each system's top players and teams, with a strip showing where every system puts them, plus a head-to-head widget for the next big match.
+- **Predict:** pick two players or teams and see who each system thinks wins, plus their head-to-head.
+- **Tournaments and events:** the season calendar, plus stats for every event under every system.
+- **Records:** weeks at #1, most dominant #1s, highest peaks, biggest upsets and more, for any time period.
+- **Player and team pages:** rank history charts, titles, season stats and results.
 
-It updates itself every morning. Data: match results from [TennisMyLife](https://stats.tennismylife.org/), built on [Jeff Sackmann's tennis data](https://github.com/JeffSackmann/tennis_atp); prize money from Wikipedia; trophy photos from Wikimedia Commons; CS2 results from [Liquipedia](https://liquipedia.net/counterstrike/) (CC BY-SA 3.0). Technical details are in [HOW_IT_WORKS.md](HOW_IT_WORKS.md).
+It updates itself every 3 hours. Technical details are in [HOW_IT_WORKS.md](HOW_IT_WORKS.md).
 
-### More soon
+### Minecraft PvP stats
 
-Other projects will show up here.
+**[techrul.github.io/pvp](https://techrul.github.io/pvp/)**
+
+My own Minecraft PvP tiers, ratings and recent matches from [PVPHQ](https://pvphq.com) and [mcpvp](https://www.mcpvp.com), one widget per platform. Neither site has a public API, so the update job reads the same data their own pages show (about ten requests per update) and keeps the last good copy if either site is down.
+
+### Links
+
+**[techrul.github.io/links](https://techrul.github.io/links/)**: all my accounts in one place, with search.
+
+### Elsewhere
+
+- **[snackutils](https://github.com/Techrul/snackutils)**: a tiny Python utilities library on PyPI. Written by hand, not with AI.
+- **[slopware](https://github.com/Techrul/slopware)**: everyday apps vibe-coded with Claude, on purpose. Their pages live at [techrul.github.io/slopware](https://techrul.github.io/slopware/).
+
+## Data and methods
+
+The short version of where the numbers come from and the choices behind them. The details are in [HOW_IT_WORKS.md](HOW_IT_WORKS.md).
+
+**Sources**
+
+| Data | Where it comes from | Updated |
+|---|---|---|
+| Tennis match results | [TennisMyLife](https://stats.tennismylife.org/), built on [Jeff Sackmann's tennis data](https://github.com/JeffSackmann/tennis_atp) | every 3 hours |
+| Official ATP ranking, upcoming tennis matches | ESPN's public feeds | every 3 hours |
+| Tennis prize money | Wikipedia | new events only |
+| Trophy photos | Wikimedia Commons, credited on each tournament page | when chosen |
+| CS2 matches, events, placings, team logos | [Liquipedia](https://liquipedia.net/counterstrike/) API (back to 2016) | every 3 hours, within Liquipedia's request limit |
+| VRS code and Valve's CS2 standings | [Valve's public repository](https://github.com/ValveSoftware/counter-strike_regional_standings) | every update |
+| Minecraft PvP stats (my own) | PVPHQ and mcpvp | every 3 hours |
+
+**How the rankings are made**
+
+- Every system is fed the same matches in date order. Elo, Glicko-2 and OpenSkill use their standard formulas; VRS runs Valve's own code unchanged (for tennis, tennis results are passed in the shape Valve's code expects).
+- No rating or result is adjusted by hand. When a result looks odd, the fix goes into the code as a rule that applies to everyone, and the rule is written on the page that uses it. The only hand-kept lists match names between sources (for example prize money tables) and pick trophy photos.
+- **Inactive players:** by default Glicko-2 and OpenSkill let players who stop playing slowly sink; a toggle shows the textbook version.
+- **Official ATP ranking:** ESPN sometimes skips a week, so the last official ranking is kept for up to 21 days before a gap is estimated from match results. Estimated weeks are marked.
+- **CS2 teams** are rosters under Valve's three-of-five rule, named as they were at the time.
+- **CS2 points** follow an ATP-style table (Majors and S-tier events count most, online events 75%, best 10 results in a year), with a live version that counts results from events still running.
+
+**Records, and their limits**
+
+- **Weeks at #1, most dominant #1s and highest peaks** only count teams with 15+ matches at S- or A-tier events in the year before. Without this, teams that beat up their own region's small events could top Elo without meeting the best.
+- **Highest peaks** are ranked by how far a team stood above that week's #5 to #20, because ratings drift upward as the scene gets deeper; the raw rating is shown too.
+- Elo can still overrate a team on a hot streak against weaker opponents, and older CS2 data (2016 to 2017) is thinner than recent years. Ratings only compare within one system.
+
+## Privacy
+
+- No analytics, ads, cookies, accounts or tracking. The site doesn't collect anything about you.
+- A few settings (theme, chosen systems, the inactivity toggle) are saved in your own browser's local storage and never leave it.
+- Two pages load something from another site: the homepage asks PyPI for the latest snackutils version, and the PvP page loads my skin picture from mc-heads.net. Those sites see your IP address like any website would. Everything else (fonts, logos, photos, data) is served from this site.
+- The site is hosted on GitHub Pages, which keeps its own server logs ([GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)).
+
+## How this site is made (AI disclosure)
+
+- **Who writes the code:** Claude, Anthropic's AI, writes the code from my requests. I decide what gets built, test it, report the bugs and decide what goes live. Most fixes so far came from bugs I found using the site myself.
+- **How changes go live:** code changes go to the `dev` branch first, get built as a preview at [techrul.github.io/preview](https://techrul.github.io/preview/), and only reach the live site after I've looked at the preview and said "merge".
+- **The exceptions:** the automatic data updates (new match results every 3 hours) publish straight to the live site, since they're new data rather than new code. A few changes to the preview setup itself also had to go straight to `main`, because the preview is deployed from there.
+- **What AI doesn't do:** it doesn't make up the rankings. They're computed by code from real match data, and VRS runs Valve's own code unchanged.
+- **Commits:** I'm listed as the author and Claude as the committer, with a "Co-Authored-By: Claude" line, so every AI-written change is labelled in the history.
+- **Mistakes:** every page says this in its footer too. If you spot one, [open an issue](https://github.com/Techrul/techrul.github.io/issues).
 
 ## What's in this repo
 
@@ -40,28 +103,29 @@ Other projects will show up here.
 |---|---|
 | `site/index.html` | The homepage |
 | `site/rankings/` | The rankings site's pages |
-| `scripts/` | The data pipeline that fetches results and builds the rankings |
+| `site/pvp/`, `site/links/`, `site/slopware/` | The PvP stats page, the links page and the slopware pages |
+| `scripts/` | The data pipeline that fetches results and builds the rankings and stats |
+| `data/` | Saved data: CS2 matches from Liquipedia, ATP rankings from ESPN, my PvP stats |
+| `tests/` | Tests for the pipeline and a check that every page's script runs |
 | `.github/workflows/update.yml` | Rebuilds and deploys the whole site every 3 hours with GitHub Actions |
+| `.github/workflows/preview.yml` | Publishes the `dev` build at /preview/ |
 
-# FAQ:
+## License
+
+| What | License |
+|---|---|
+| Code | [MIT](LICENSE) |
+| Tennis rankings, records and stats | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), like the TennisMyLife and Jeff Sackmann data they're built from |
+| CS2 rankings, records and stats | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), like the Liquipedia data they're built from (credited on every CS2 page) |
+| Prize money (Wikipedia) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), credited on the pages that show it |
+| Trophy photos (Wikimedia Commons) | Each photo's own license, credited on its tournament page |
+| Team logos, PVPHQ and mcpvp logos | Their owners' trademarks, shown small to identify them. Not licensed by me |
+| Official ATP ranking (ESPN), my PvP stats (PVPHQ, mcpvp) | Shown for reference with credit. Not licensed by me |
+
+Not affiliated with the ATP, TennisMyLife, ESPN, Valve, Liquipedia, HLTV, PVPHQ or mcpvp.
+
+# FAQ
 
 ## Q: Why is there a Mocha theme?
 
 A: Cause [Catppuccin Mocha](https://catppuccin.com/) is my favorite theme.
-
-## How this site is made (AI disclosure)
-
-The code on this site is written with [Claude](https://www.anthropic.com/claude), Anthropic's AI, and checked by me: every
-change goes to the `dev` branch first, gets built as a preview at
-[techrul.github.io/preview](https://techrul.github.io/preview/), and only reaches the live site after I've looked at it
-and said "merge". Most fixes so far came from bugs I found using the site myself.
-
-The rankings themselves aren't made up by an AI: they're computed by code from real match data (sources in each page's
-footer), and VRS runs Valve's own code unchanged. AI writes the code; it doesn't decide the results. Every page says this
-in its footer too. If you spot a mistake, [open an issue](https://github.com/Techrul/techrul.github.io/issues).
-
-## License
-
-Code: [MIT](LICENSE). Rankings and stats shown on the site: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), like the match data they're built from.
-
-Not affiliated with the ATP, TennisMyLife or Valve. Built with Claude (see above).

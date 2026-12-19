@@ -475,7 +475,7 @@
   };
 
   // the same AI note sits in every footer on the site (rankings pages get it here, other pages carry it inline)
-  S.AI_NOTE = '<p class="ai-note">Made with AI: the code is written with Claude (Anthropic\u2019s AI) and checked by Techrul, who tests every change on a preview before it goes live. Spotted a mistake? <a href="https://github.com/Techrul/techrul.github.io/issues" rel="noopener">Report it on GitHub</a>.</p>';
+  S.AI_NOTE = '<p class="ai-note">Made with AI: the code is written with Claude (Anthropic\u2019s AI) and checked by Techrul, who tests code changes on a preview before they go live (new match data publishes automatically). Spotted a mistake? <a href="https://github.com/Techrul/techrul.github.io/issues" rel="noopener">Report it on GitHub</a>.</p>';
   S.footer = function () {
     var el = document.querySelector("footer.foot[data-auto]");
     if (!el) return;
@@ -709,7 +709,9 @@
       var why = el.querySelector("#h2hw-why");
       why.innerHTML = A.id + "|" + B.id !== featuredPair ? "" : f.event ?
         (cs2 ? S.cs2tier(f.tier, "") + " " : "") + "Up next: " + S.esc(f.event) + (f.date ? " · " + S.date(f.date.slice(0, 10)) : "") :
-        OFF + " #1 against #2";
+        S.esc(f.by || OFF) + " #1 against #2";
+      // the default match-up is picked by the system that predicted the last year best (see the Predict page)
+      why.title = A.id + "|" + B.id === featuredPair && f.by && f.by !== OFF ? "Picked using " + f.by + " ranks: the system that predicted the last 12 months best" : "";
       el.querySelector("#h2hw-more").href = "predict.html?a=" + encodeURIComponent(A.id) + "&b=" + encodeURIComponent(B.id);
       var a0 = A, b0 = B;
       Promise.all([load(A), load(B)]).then(function (res) {

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en" data-theme="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flagship · a game launcher for Scratch games</title>
+<meta name="description" content="Flagship is a desktop game launcher for Scratch games: paste a Scratch link and it downloads the game, keeps a local copy and plays it with TurboWarp's fast player. Free and MIT licensed, for Windows, macOS and Linux. Early beta, vibe-coded with AI.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Techrul">
+<meta property="og:title" content="Flagship · a game launcher for Scratch games">
+<meta property="og:description" content="Paste a Scratch link and Flagship downloads the game, keeps a local copy and plays it with TurboWarp's fast player. No browser needed. Windows, macOS and Linux. Early beta, vibe-coded with AI.">
+<meta property="og:url" content="https://techrul.github.io/flagship/">
+<link rel="stylesheet" href="../rankings/assets/site.css">
+<script>
+  // same theme choice as the rest of the site (stored per browser)
+  (function () { var t; try { t = localStorage.getItem("theme"); } catch (e) {}
+    document.documentElement.setAttribute("data-theme", ["black", "light", "mocha"].indexOf(t) >= 0 ? t : "black"); })();
+</script>
+<style>
+/* Penny's colours are Flagship's default theme: sea-breeze teal on near-black ink */
+:root{--penny:#2ee6c8;--penny-ink:#001a16;--penny-cheek:#ff6f91}
+section{margin:0 0 34px}
+.crumbs{color:var(--muted);font-size:.9rem;margin:0 0 6px}
+.crumbs a{color:var(--muted)}
+
+/* hero */
+.fhero{display:flex;align-items:center;gap:28px;margin:12px 0 26px}
+.fhero .penny{width:128px;height:auto;flex:none}
+.fhero h1{font-size:clamp(2.4rem,7vw,3.6rem);margin:0 0 4px;line-height:1.05}
+.fhero .lede{font-size:1.08rem;color:var(--ink);max-width:56ch}
+.fhero .sub{color:var(--muted);margin:6px 0 0;max-width:60ch}
+.statusline{margin:0}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;border-radius:99px;padding:2px 10px;margin:0 0 10px;
+  color:color-mix(in srgb,#f59e0b 70%,var(--ink));background:color-mix(in srgb,#f59e0b 14%,transparent);border:1px solid color-mix(in srgb,#f59e0b 45%,transparent)}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:16px 0 0}
+.btn-dl{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;text-decoration:none;padding:12px 22px;border-radius:12px;
+  background:var(--penny);color:var(--penny-ink);border:1.5px solid var(--penny)}
+.btn-dl:hover{filter:brightness(1.07)}
+.btn-dl small{font-weight:500;font-size:.8rem;opacity:.75}
+.btn-2{display:inline-flex;align-items:center;gap:7px;font-weight:600;text-decoration:none;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn-2:hover{border-color:var(--muted)}
+.plat{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+@media (max-width:640px){.fhero{flex-direction:column;align-items:flex-start;gap:12px}.fhero .penny{width:92px}}
+
+/* the vibe-coded warning: as loud as the README's */
+.vibe{border:1.5px solid color-mix(in srgb,#f59e0b 60%,var(--line));background:color-mix(in srgb,#f59e0b 9%,var(--card));border-radius:14px;padding:18px 20px}
+.vibe h2{margin:0 0 8px;font-size:1.2rem}
+.vibe p{margin:0 0 8px}
+.vibe ul{margin:6px 0 0;padding-left:1.2em}
+.vibe li{margin:4px 0}
+
+/* screenshots slot (to be filled with Techrul's own screenshots of Flagship) */
+.shots{border:1.5px dashed var(--line);border-radius:14px;padding:34px 18px;text-align:center;color:var(--muted)}
+.shots b{display:block;color:var(--ink);margin-bottom:4px}
+
+/* highlights */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.feat h3{margin:0 0 6px;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.feat h3 .ic{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:8px;color:var(--penny);background:color-mix(in srgb,var(--penny) 14%,transparent)}
+:root[data-theme="light"] .feat h3 .ic{color:#0f8c78}
+.feat p{margin:0;color:var(--muted)}
+.feat p + p{margin-top:6px}
+
+/* docs */
+.docsband{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:start}
+.docsband h2{margin:0 0 4px}
+.docsband p{margin:0;color:var(--muted)}
+.docslinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.docslinks a{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink)}
+.docslinks a:hover{border-color:var(--muted)}
+.docslinks span{color:var(--muted);font-size:.86rem}
+.docslinks a.all{border-style:dashed}
+@media (max-width:640px){.docsband{grid-template-columns:1fr}}
+
+/* install */
+.itip{color:var(--muted);margin:0 0 14px;max-width:72ch}
+.oses{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start}
+.os{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.os h3{margin:0 0 10px;font-size:1.15rem}
+.ways{list-style:none;margin:0;padding:0}
+.ways li{padding:8px 0;border-top:1px solid var(--line)}
+.ways li:first-child{border-top:0;padding-top:0}
+.ways b{display:block}
+.ways .d{color:var(--muted);font-size:.9rem}
+.ways .rec{font-size:.72rem;font-weight:700;margin-left:6px;border-radius:99px;padding:1px 7px;color:var(--penny-ink);background:var(--penny)}
+.ways .wait{font-size:.72rem;font-weight:700;margin-left:6px;border-radius:99px;padding:1px 7px;color:var(--muted);border:1px dashed var(--line)}
+.os .note{margin:10px 0 0;font-size:.86rem;color:var(--muted)}
+code,.cmdline code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem}
+.ways code.f{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:0 5px}
+.cmdline{display:flex;align-items:flex-start;gap:8px;margin:6px 0 0}
+.cmdline code{flex:1;min-width:0;display:block;white-space:normal;overflow-wrap:anywhere;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+.copy{font:inherit;font-size:.78rem;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:6px;padding:5px 8px;cursor:pointer;flex:none}
+.copy:hover{color:var(--ink);border-color:var(--muted)}
+.copy.done{color:var(--up);border-color:var(--up)}
+.caution{border-left:3px solid #f59e0b;padding:6px 0 6px 12px;margin:0 0 10px;font-size:.9rem}
+.sums{margin:14px 0 0;color:var(--muted);font-size:.9rem}
+
+/* Penny */
+.meet{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.meet h2{margin:0 0 6px}
+.meet p{margin:0 0 6px;color:var(--muted)}
+.moods{display:flex;gap:14px;align-items:flex-end}
+.moods figure{margin:0;text-align:center}
+.moods .penny{width:52px;height:auto}
+.moods figcaption{font-size:.72rem;color:var(--muted);margin-top:2px}
+@media (max-width:640px){.meet{grid-template-columns:1fr}.moods{flex-wrap:wrap}}
+
+.legal{color:var(--muted);font-size:.92rem}
+.legal p{margin:0 0 6px}
+
+/* Penny's drawing classes and animations, as in Flagship's themes.css */
+.penny{display:block;overflow:visible}
+.p-pole{fill:var(--ink);opacity:.85}
+.p-knob,.p-shine,.p-spark{fill:var(--penny)}
+.p-shadow{fill:var(--ink);opacity:.16}
+.p-flag{fill:var(--penny);stroke:var(--penny);stroke-width:2;stroke-linejoin:round}
+.p-eye,.p-mouth{fill:var(--penny-ink)}
+.p-line{fill:none;stroke:var(--penny-ink);stroke-width:2.4;stroke-linecap:round}
+.p-brow{stroke-width:1.8}
+.p-cheek{fill:var(--penny-cheek);opacity:.55}
+.p-z{fill:var(--muted);font:700 13px system-ui,sans-serif;animation:p-z 3.2s ease-in-out infinite}
+.p-z2{font-size:10px;animation-delay:1.1s}
+.p-spark{transform-box:fill-box;transform-origin:center;animation:p-spark 1.4s ease-in-out infinite}
+.p-cloth{transform-box:view-box;transform-origin:18px 29px;animation:p-ripple 2.6s ease-in-out infinite}
+.penny-wave .p-cloth{animation:p-wave 1.5s ease-in-out infinite}
+.penny-sleepy .p-cloth,.penny-sad .p-cloth{transform-origin:18px 11px;animation:p-droop 4.5s ease-in-out infinite}
+.penny-cheer{animation:p-hop .9s ease-in-out infinite}
+.penny-cheer .p-cloth{animation-duration:.9s}
+.penny-wave .p-eyes,.penny-curious .p-eyes{transform-box:fill-box;transform-origin:center;animation:p-blink 4.6s infinite}
+@keyframes p-ripple{0%,100%{transform:none}50%{transform:skewY(-3deg) scaleX(.97)}}
+@keyframes p-wave{0%,100%{transform:skewY(2deg)}50%{transform:skewY(-7deg) scaleX(.94)}}
+@keyframes p-droop{0%,100%{transform:skewY(8deg) scaleX(.96)}50%{transform:skewY(11deg) scaleX(.94)}}
+@keyframes p-hop{0%,100%{transform:none}45%{transform:translateY(-5px)}}
+@keyframes p-blink{0%,93%,100%{transform:none}96%{transform:scaleY(.1)}}
+@keyframes p-z{0%{opacity:0;transform:translateY(4px)}40%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+@keyframes p-spark{0%,100%{transform:scale(.5);opacity:.3}50%{transform:scale(1.15);opacity:1}}
+@media (prefers-reduced-motion:reduce){.penny,.penny *{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="../">Techrul</a>
+    <span class="spacer"></span>
+    <div class="themes" role="group" aria-label="Theme">
+      <button class="theme" type="button" data-theme="black">Black</button><button class="theme" type="button" data-theme="light">Light</button><button class="theme" type="button" data-theme="mocha">Mocha</button>
+    </div>
+    <a class="ghlink" href="https://github.com/Techrul/flagship" target="_blank" rel="noopener" title="Flagship on GitHub" aria-label="Flagship on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg></a>
+  </header>
+  <main>
+    <section class="fhero">
+      <svg class="penny penny-wave" viewBox="0 0 80 92" aria-hidden="true" focusable="false"><ellipse class="p-shadow" cx="15" cy="86" rx="11" ry="3.6"/><rect class="p-pole" x="12" y="7" width="6" height="79" rx="3"/><circle class="p-knob" cx="15" cy="6.5" r="4.2"/><g class="p-cloth"><path class="p-flag" d="M18 11 C30 5 44 17 68 10 Q71 9.3 71 12.5 L71 43 Q71 45.8 68 46.5 C44 53 30 41 18 47 Z"/><g class="p-face"><ellipse class="p-cheek" cx="33.5" cy="31.5" rx="2.6" ry="1.6"/><ellipse class="p-cheek" cx="56.5" cy="30" rx="2.6" ry="1.6"/><g class="p-eyes"><ellipse class="p-eye" cx="37.5" cy="25.5" rx="2.7" ry="3.7"/><ellipse class="p-eye" cx="51.5" cy="24.5" rx="2.7" ry="3.7"/><circle class="p-shine" cx="38.4" cy="24.2" r="0.95"/><circle class="p-shine" cx="52.4" cy="23.2" r="0.95"/></g><path class="p-line" d="M40.5 31 Q45 35.5 49.5 30.3"/></g></g></svg>
+      <div>
+        <p class="crumbs"><a href="../">Techrul</a> /</p>
+        <p class="statusline"><span class="status">⚠ Early beta: expect things to break</span></p>
+        <h1>Flagship</h1>
+        <p class="lede">A game launcher for Scratch games. Paste a Scratch link, and Flagship downloads the game, keeps a local copy and plays it with <a href="https://turbowarp.org/" target="_blank" rel="noopener">TurboWarp</a>’s fast player. No browser tab needed.</p>
+        <div class="ctas">
+          <a class="btn-dl" href="https://github.com/Techrul/flagship/releases/latest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download<small>latest release</small></a>
+          <a class="btn-2" href="https://github.com/Techrul/flagship" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>GitHub</a>
+          <!--docs-->
+          <a class="btn-2" href="docs/"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7.5h6"/></g></svg>Docs</a>
+          <!--/docs-->
+          <a class="btn-2" href="https://github.com/Techrul/flagship-store" target="_blank" rel="noopener">Store list</a>
+        </div>
+        <div class="plat"><span class="badge">Windows</span><span class="badge">macOS</span><span class="badge">Linux</span><span class="badge">x64 and ARM</span><span class="badge">Free, MIT license</span></div>
+      </div>
+    </section>
+
+    <section class="vibe" aria-labelledby="vibe-h">
+      <h2 id="vibe-h">🤖 Flagship is vibe-coded</h2>
+      <p><b>Almost all of Flagship’s code is written by an AI (<a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>).</b> I decide what to build, test it, report bugs and make the calls, but <b>I don’t review the code line by line.</b></p>
+      <ul>
+        <li>It works and has automated tests, but it hasn’t had the careful human review a normal project gets. <b>There will be bugs.</b></li>
+        <li><b>Don’t use it for anything important.</b> It’s provided as-is under the MIT license, with no warranty.</li>
+        <li>Found a problem? <a href="https://github.com/Techrul/flagship/issues" target="_blank" rel="noopener">Open an issue</a>. Code from actual humans is very welcome.</li>
+      </ul>
+    </section>
+
+    <!-- SCREENSHOTS: Techrul's own screenshots of Flagship go here (no Scratch games by other people).
+         Replace this <section> with e.g. <img src="shots/library.webp" alt="…" width="…" height="…"> per screenshot. -->
+    <section class="shots" aria-label="Screenshots">
+      <b>Screenshots coming soon</b>
+      Pictures of Flagship itself will go here.
+    </section>
+
+    <section aria-labelledby="feat-h">
+      <h2 id="feat-h">What it does</h2>
+      <div class="feats">
+        <div class="feat"><h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1 11H5L4 9Z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></g></svg></span>Store</h3>
+          <p>Hand-picked games, every one tested in Flagship. One click adds a game with settings tuned for it.</p>
+          <p>Staff picks, a Recommended shelf, a Works with touch row, search, and a “Try something new” dice roll. The list lives in <a href="https://github.com/Techrul/flagship-store" target="_blank" rel="noopener">flagship-store</a>.</p></div>
+        <div class="feat"><h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></g></svg></span>Downloads page</h3>
+          <p>Games download one at a time in a queue, with pause, resume, cancel, retry, speed and time left.</p>
+          <p>Games are saved on your computer, so they keep working even if they get unshared.</p></div>
+        <div class="feat"><h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g></svg></span>Library</h3>
+          <p>Thumbnails, a favorites shelf, playtime tracking and how much space each game takes.</p>
+          <p>Sort by recently added or played, A–Z, most played or size, or drag games into your own order.</p></div>
+        <div class="feat"><h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></g></svg></span>Pause button</h3>
+          <p>Freezes scripts, timers and sound, then resumes exactly where you left off.</p></div>
+        <div class="feat"><h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></g></svg></span>Setting profiles</h3>
+          <p>Every TurboWarp option explained in plain English. <b>Enhanced</b> (the default) is smoother and faster than vanilla and almost never breaks a game; <b>Vanilla</b> plays exactly like Scratch.</p>
+          <p>Make your own profiles, and tweak settings per game.</p></div>
+        <div class="feat"><h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-5 0-9 3.7-9 8.3 0 4.5 3.8 8.2 8.4 8.2 1.3 0 2.1-.7 2.1-1.7 0-.5-.2-.9-.5-1.3s-.5-.8-.5-1.3c0-.9.8-1.6 1.8-1.6H16.2c2.7 0 4.8-2 4.8-4.6 0-3.4-4-6-9-6Z"/><g fill="currentColor" stroke="none"><circle cx="7.6" cy="11.6" r="1.5"/><circle cx="9.9" cy="7.8" r="1.5"/><circle cx="14.3" cy="7.7" r="1.5"/><circle cx="17" cy="11" r="1.5"/></g></g></svg></span>Themes</h3>
+          <p>Built-in themes (true-black OLED by default), a custom accent color, your own custom themes, and an app icon that matches.</p></div>
+        <div class="feat"><h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></g></svg></span>Updates itself</h3>
+          <p>Shows a banner when an update is out. Nothing downloads until you click Update, unless you turn on automatic downloads.</p>
+          <p>Want changes early? Switch to the beta channel in Settings.</p></div>
+      </div>
+    </section>
+
+    <!--docs-->
+    <section aria-labelledby="docs-h">
+      <div class="docsband">
+        <div><h2 id="docs-h">Docs</h2><p>How to use Flagship, beyond the basics.</p></div>
+        <div class="docslinks">
+          <a href="docs/shortcuts/"><b>Keyboard shortcuts</b><span>Every key and mouse trick</span></a>
+          <a href="docs/themes/"><b>Custom themes</b><span>Make your own theme</span></a>
+          <a href="docs/privacy/"><b>Privacy</b><span>What Flagship connects to and keeps</span></a>
+          <a href="docs/" class="all"><b>All docs →</b><span>Settings, troubleshooting, safety and more</span></a>
+        </div>
+      </div>
+    </section>
+    <!--/docs-->
+
+    <section aria-labelledby="inst-h" id="install">
+      <h2 id="inst-h">Install</h2>
+      <p class="itip">Grab the file for your system from the <a href="https://github.com/Techrul/flagship/releases/latest" target="_blank" rel="noopener">latest release</a>, or use a package manager. <b>Which file?</b> <code>x64</code>, <code>x86_64</code> and <code>amd64</code> all mean the same thing: almost every PC. Only pick <code>arm64</code> / <code>aarch64</code> for ARM devices like a Raspberry Pi or a Snapdragon laptop.</p>
+      <div class="oses">
+        <div class="os">
+          <h3>Windows</h3>
+          <ul class="ways">
+            <li><b>Installer</b><span class="d">The <code class="f">-win-x64.exe</code> file. Run it; it updates itself.</span></li>
+            <li><b>Portable</b><span class="d">The <code class="f">-win-x64.zip</code> file. Unzip anywhere and run <code class="f">Flagship.exe</code>.</span></li>
+            <li><b>Scoop</b>
+              <div class="cmdline"><code>scoop bucket add flagship https://github.com/Techrul/flagship</code><button class="copy" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Copy</span></button></div>
+              <div class="cmdline"><code>scoop install flagship/flagship</code><button class="copy" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Copy</span></button></div></li>
+            <li><b>winget<span class="wait">coming soon</span></b><span class="d">Submitted and waiting for Microsoft’s approval.</span></li>
+          </ul>
+          <p class="note"><b>“Windows protected your PC”?</b> Flagship isn’t signed with a paid certificate. Click <b>More info → Run anyway</b>.</p>
+        </div>
+        <div class="os">
+          <h3>Linux</h3>
+          <ul class="ways">
+            <li><b>AppImage<span class="rec">recommended</span></b><span class="d">Any distro, including Steam Deck. Make it executable, then double-click. Updates itself without a password.</span></li>
+            <li><b>.deb</b><span class="d">Debian, Ubuntu, Mint</span>
+              <div class="cmdline"><code>sudo apt install ./Flagship-*.deb</code><button class="copy" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Copy</span></button></div></li>
+            <li><b>.rpm</b><span class="d">Fedora, openSUSE</span>
+              <div class="cmdline"><code>sudo dnf install ./Flagship-*.rpm</code><button class="copy" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Copy</span></button></div></li>
+            <li><b>.pacman</b><span class="d">Arch, CachyOS, Manjaro and friends</span>
+              <div class="cmdline"><code>sudo pacman -U ./Flagship-*-linux-x64.pacman</code><button class="copy" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Copy</span></button></div></li>
+            <li><b>.tar.gz</b><span class="d">Anything else: unpack anywhere and run <code class="f">flagship</code>.</span></li>
+            <li><b>AUR<span class="wait">paused</span></b><span class="d">The package is ready and goes up once AUR registration reopens.</span></li>
+          </ul>
+        </div>
+        <div class="os">
+          <h3>macOS</h3>
+          <p class="caution"><b>Untested.</b> I don’t own a Mac, so nobody has installed or played Flagship on one yet. It’s built and its automated tests pass on GitHub’s Mac machines, but that’s all. If you try it, please <a href="https://github.com/Techrul/flagship/issues" target="_blank" rel="noopener">open an issue</a> saying whether it worked.</p>
+          <ul class="ways">
+            <li><b>Download</b><span class="d">The <code class="f">-mac-universal.dmg</code> file, for Intel and Apple Silicon.</span></li>
+            <li><b>Homebrew</b>
+              <div class="cmdline"><code>brew tap techrul/flagship https://github.com/Techrul/flagship</code><button class="copy" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Copy</span></button></div>
+              <div class="cmdline"><code>brew install --cask techrul/flagship/flagship</code><button class="copy" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Copy</span></button></div>
+              <span class="d">The tap is Flagship’s own repo, not Homebrew’s official list, so you’re trusting that repo.</span></li>
+          </ul>
+          <p class="note"><b>macOS won’t open it?</b> Open it once, then go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>.</p>
+        </div>
+      </div>
+      <p class="sums"><b>Not tested by me:</b> I haven’t personally tested Flagship on a Mac or on an ARM computer, because I don’t own either. Every release also has a <code>SHA256SUMS.txt</code> if you want to check your download.</p>
+    </section>
+
+    <section aria-labelledby="penny-h">
+      <div class="meet">
+        <div>
+          <h2 id="penny-h">Meet Penny 🚩</h2>
+          <p>Flagship’s mascot, a little flag with a face. Penny is short for pennant: a flagship is the ship that flies the admiral’s flag, and Penny is that flag.</p>
+          <p>She waves hello, gives you a quick welcome tour on first launch and keeps you company on empty pages and loading screens.</p>
+        </div>
+        <div class="moods">
+          <figure><svg class="penny penny-wave" viewBox="0 0 80 92" aria-hidden="true" focusable="false"><ellipse class="p-shadow" cx="15" cy="86" rx="11" ry="3.6"/><rect class="p-pole" x="12" y="7" width="6" height="79" rx="3"/><circle class="p-knob" cx="15" cy="6.5" r="4.2"/><g class="p-cloth"><path class="p-flag" d="M18 11 C30 5 44 17 68 10 Q71 9.3 71 12.5 L71 43 Q71 45.8 68 46.5 C44 53 30 41 18 47 Z"/><g class="p-face"><ellipse class="p-cheek" cx="33.5" cy="31.5" rx="2.6" ry="1.6"/><ellipse class="p-cheek" cx="56.5" cy="30" rx="2.6" ry="1.6"/><g class="p-eyes"><ellipse class="p-eye" cx="37.5" cy="25.5" rx="2.7" ry="3.7"/><ellipse class="p-eye" cx="51.5" cy="24.5" rx="2.7" ry="3.7"/><circle class="p-shine" cx="38.4" cy="24.2" r="0.95"/><circle class="p-shine" cx="52.4" cy="23.2" r="0.95"/></g><path class="p-line" d="M40.5 31 Q45 35.5 49.5 30.3"/></g></g></svg><figcaption>hello</figcaption></figure>
+          <figure><svg class="penny penny-cheer" viewBox="0 0 80 92" aria-hidden="true" focusable="false"><ellipse class="p-shadow" cx="15" cy="86" rx="11" ry="3.6"/><rect class="p-pole" x="12" y="7" width="6" height="79" rx="3"/><circle class="p-knob" cx="15" cy="6.5" r="4.2"/><g class="p-cloth"><path class="p-flag" d="M18 11 C30 5 44 17 68 10 Q71 9.3 71 12.5 L71 43 Q71 45.8 68 46.5 C44 53 30 41 18 47 Z"/><g class="p-face"><ellipse class="p-cheek" cx="33.5" cy="31.5" rx="2.6" ry="1.6"/><ellipse class="p-cheek" cx="56.5" cy="30" rx="2.6" ry="1.6"/><g class="p-eyes"><path class="p-line" d="M34.5 27.5 Q37.5 22.5 40.5 27.5"/><path class="p-line" d="M48.5 26.5 Q51.5 21.5 54.5 26.5"/></g><path class="p-mouth" d="M40 31 Q45 30 50 30.2 Q49 36.5 45 36.6 Q41 36.6 40 31 Z"/></g></g><path class="p-spark" style="animation-delay:0s" d="M4 18 L5.2 20.8 L8 22 L5.2 23.2 L4 26 L2.8 23.2 L0 22 L2.8 20.8 Z"/><path class="p-spark" style="animation-delay:0.4s" d="M75 48 L76.2 50.8 L79 52 L76.2 53.2 L75 56 L73.8 53.2 L71 52 L73.8 50.8 Z"/><path class="p-spark" style="animation-delay:0.8s" d="M76 0 L77.2 2.8 L80 4 L77.2 5.2 L76 8 L74.8 5.2 L72 4 L74.8 2.8 Z"/></svg><figcaption>done!</figcaption></figure>
+          <figure><svg class="penny penny-curious" viewBox="0 0 80 92" aria-hidden="true" focusable="false"><ellipse class="p-shadow" cx="15" cy="86" rx="11" ry="3.6"/><rect class="p-pole" x="12" y="7" width="6" height="79" rx="3"/><circle class="p-knob" cx="15" cy="6.5" r="4.2"/><g class="p-cloth"><path class="p-flag" d="M18 11 C30 5 44 17 68 10 Q71 9.3 71 12.5 L71 43 Q71 45.8 68 46.5 C44 53 30 41 18 47 Z"/><g class="p-face"><ellipse class="p-cheek" cx="33.5" cy="31.5" rx="2.6" ry="1.6"/><ellipse class="p-cheek" cx="56.5" cy="30" rx="2.6" ry="1.6"/><g class="p-eyes"><ellipse class="p-eye" cx="38.9" cy="25.5" rx="2.7" ry="3.7"/><ellipse class="p-eye" cx="52.9" cy="24.5" rx="2.7" ry="3.7"/><circle class="p-shine" cx="39.8" cy="24.2" r="0.95"/><circle class="p-shine" cx="53.8" cy="23.2" r="0.95"/></g><ellipse class="p-mouth" cx="45.5" cy="32.5" rx="1.7" ry="2"/></g></g></svg><figcaption>hmm?</figcaption></figure>
+          <figure><svg class="penny penny-sleepy" viewBox="0 -8 80 100" aria-hidden="true" focusable="false"><ellipse class="p-shadow" cx="15" cy="86" rx="11" ry="3.6"/><rect class="p-pole" x="12" y="7" width="6" height="79" rx="3"/><circle class="p-knob" cx="15" cy="6.5" r="4.2"/><g class="p-cloth"><path class="p-flag" d="M18 11 C30 5 44 17 68 10 Q71 9.3 71 12.5 L71 43 Q71 45.8 68 46.5 C44 53 30 41 18 47 Z"/><g class="p-face"><ellipse class="p-cheek" cx="33.5" cy="31.5" rx="2.6" ry="1.6"/><ellipse class="p-cheek" cx="56.5" cy="30" rx="2.6" ry="1.6"/><g class="p-eyes"><path class="p-line" d="M34.5 26 Q37.5 28.5 40.5 26"/><path class="p-line" d="M48.5 25 Q51.5 27.5 54.5 25"/></g><path class="p-line" d="M42.5 32.5 Q45 33.8 47.5 32.2"/></g></g><text class="p-z" x="62" y="6">z</text><text class="p-z p-z2" x="70" y="0">z</text></svg><figcaption>zzz</figcaption></figure>
+          <figure><svg class="penny penny-sad" viewBox="0 0 80 92" aria-hidden="true" focusable="false"><ellipse class="p-shadow" cx="15" cy="86" rx="11" ry="3.6"/><rect class="p-pole" x="12" y="7" width="6" height="79" rx="3"/><circle class="p-knob" cx="15" cy="6.5" r="4.2"/><g class="p-cloth"><path class="p-flag" d="M18 11 C30 5 44 17 68 10 Q71 9.3 71 12.5 L71 43 Q71 45.8 68 46.5 C44 53 30 41 18 47 Z"/><g class="p-face"><ellipse class="p-cheek" cx="33.5" cy="31.5" rx="2.6" ry="1.6"/><ellipse class="p-cheek" cx="56.5" cy="30" rx="2.6" ry="1.6"/><g class="p-eyes"><ellipse class="p-eye" cx="37.5" cy="27" rx="2.5" ry="3.2"/><ellipse class="p-eye" cx="51.5" cy="26" rx="2.5" ry="3.2"/><path class="p-line p-brow" d="M34 21.5 L40 20"/><path class="p-line p-brow" d="M48.5 19 L54.5 20.5"/></g><path class="p-line" d="M40.5 35 Q45 30.8 49.5 34.4"/></g></g></svg><figcaption>oops</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="legal" aria-label="Credits and legal">
+      <p>Games run on the <a href="https://github.com/TurboWarp" target="_blank" rel="noopener">TurboWarp</a> player. Flagship always shows a game’s original author.</p>
+      <p><b>Not affiliated with the Scratch Team or Scratch Foundation. Scratch projects belong to their creators.</b> Scratch is a trademark of the Scratch Foundation.</p>
+      <p>Flagship is free and open source under the <a href="https://github.com/Techrul/flagship/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a>. Penny’s drawing comes from Flagship’s own code.</p>
+    </section>
+  </main>
+  <footer class="foot"><p>Flagship is vibe-coded with Claude and MIT licensed. Early beta: don’t use it for anything important.</p>
+    <p class="ai-note">Made with AI: the code is written with Claude (Anthropic’s AI) and checked by Techrul, who tests code changes on a preview before they go live (new match data publishes automatically). Spotted a mistake? <a href="https://github.com/Techrul/techrul.github.io/issues" rel="noopener">Report it on GitHub</a>.</p></footer>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  function set(t) {
+    root.setAttribute("data-theme", t);
+    document.querySelectorAll(".theme").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.theme === t ? "true" : "false"); });
+  }
+  set(root.getAttribute("data-theme"));
+  document.querySelectorAll(".theme").forEach(function (b) {
+    b.addEventListener("click", function () { set(b.dataset.theme); try { localStorage.setItem("theme", b.dataset.theme); } catch (e) {} });
+  });
+  // copy buttons: copy the command next to them (falls back to selecting it where the clipboard API isn't allowed)
+  document.querySelectorAll(".cmdline .copy").forEach(function (btn) {
+    var code = btn.previousElementSibling, label = btn.querySelector("span");
+    btn.setAttribute("aria-label", "Copy " + code.textContent);
+    btn.onclick = function () {
+      function done(ok) { label.textContent = ok ? "Copied" : "Press Ctrl+C"; btn.classList.toggle("done", ok); setTimeout(function () { label.textContent = "Copy"; btn.classList.remove("done"); }, 1600); }
+      function select() { var r = document.createRange(); r.selectNodeContents(code); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); done(false); }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(code.textContent).then(function () { done(true); }, select); else select();
+    };
+  });
+})();
+</script>
+</body>
+</html>
