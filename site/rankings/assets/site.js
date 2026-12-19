@@ -709,7 +709,9 @@
       var why = el.querySelector("#h2hw-why");
       why.innerHTML = A.id + "|" + B.id !== featuredPair ? "" : f.event ?
         (cs2 ? S.cs2tier(f.tier, "") + " " : "") + "Up next: " + S.esc(f.event) + (f.date ? " · " + S.date(f.date.slice(0, 10)) : "") :
-        OFF + " #1 against #2";
+        S.esc(f.by || OFF) + " #1 against #2";
+      // the default match-up is picked by the system that predicted the last year best (see the Predict page)
+      why.title = A.id + "|" + B.id === featuredPair && f.by && f.by !== OFF ? "Picked using " + f.by + " ranks: the system that predicted the last 12 months best" : "";
       el.querySelector("#h2hw-more").href = "predict.html?a=" + encodeURIComponent(A.id) + "&b=" + encodeURIComponent(B.id);
       var a0 = A, b0 = B;
       Promise.all([load(A), load(B)]).then(function (res) {
