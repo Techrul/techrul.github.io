@@ -62,6 +62,17 @@ section{margin:0 0 34px}
 .feat p{margin:0;color:var(--muted)}
 .feat p + p{margin-top:6px}
 
+/* docs */
+.docsband{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:start}
+.docsband h2{margin:0 0 4px}
+.docsband p{margin:0;color:var(--muted)}
+.docslinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.docslinks a{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink)}
+.docslinks a:hover{border-color:var(--muted)}
+.docslinks span{color:var(--muted);font-size:.86rem}
+.docslinks a.all{border-style:dashed}
+@media (max-width:640px){.docsband{grid-template-columns:1fr}}
+
 /* install */
 .itip{color:var(--muted);margin:0 0 14px;max-width:72ch}
 .oses{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start}
@@ -148,6 +159,9 @@ code,.cmdline code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monosp
         <div class="ctas">
           <a class="btn-dl" href="https://github.com/Techrul/flagship/releases/latest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download<small>latest release</small></a>
           <a class="btn-2" href="https://github.com/Techrul/flagship" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>GitHub</a>
+          <!--docs-->
+          <a class="btn-2" href="docs/"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7.5h6"/></g></svg>Docs</a>
+          <!--/docs-->
           <a class="btn-2" href="https://github.com/Techrul/flagship-store" target="_blank" rel="noopener">Store list</a>
         </div>
         <div class="plat"><span class="badge">Windows</span><span class="badge">macOS</span><span class="badge">Linux</span><span class="badge">x64 and ARM</span><span class="badge">Free, MIT license</span></div>
@@ -195,6 +209,20 @@ code,.cmdline code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monosp
           <p>Want changes early? Switch to the beta channel in Settings.</p></div>
       </div>
     </section>
+
+    <!--docs-->
+    <section aria-labelledby="docs-h">
+      <div class="docsband">
+        <div><h2 id="docs-h">Docs</h2><p>How to use Flagship, beyond the basics.</p></div>
+        <div class="docslinks">
+          <a href="docs/shortcuts/"><b>Keyboard shortcuts</b><span>Every key and mouse trick</span></a>
+          <a href="docs/themes/"><b>Custom themes</b><span>Make your own theme</span></a>
+          <a href="docs/privacy/"><b>Privacy</b><span>What Flagship connects to and keeps</span></a>
+          <a href="docs/" class="all"><b>All docs →</b><span>Settings, troubleshooting, safety and more</span></a>
+        </div>
+      </div>
+    </section>
+    <!--/docs-->
 
     <section aria-labelledby="inst-h" id="install">
       <h2 id="inst-h">Install</h2>
