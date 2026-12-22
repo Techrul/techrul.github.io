@@ -5,10 +5,12 @@
     python3 scripts/check_packages.py winget brew  # just these
 
 apps.json lists, per app, its package name in each manager: Scoop as bucket/name, Homebrew as name or cask:name.
-apt names must exist in Debian stable and in both the 24.04 and newest Ubuntu LTS. Homebrew casks and formulae that
-are disabled count as missing. Exits 1 if anything is missing, so the weekly workflow run fails and GitHub emails.
+For apt and pacman the name is either one string (every distro has it) or an object listing just the distros that do:
+{"ubuntu": "firefox", "debian": "firefox-esr"}. Each distro is checked in its own container (Ubuntu in both 24.04 and
+the newest LTS). Disabled Homebrew packages and discontinued Flatpaks count as missing. Exits 1 if anything is missing, so the weekly workflow run fails and GitHub emails.
 --hints also looks for apps we don't list yet for a manager, under the names they have elsewhere.
 """
+import functools
 import json
 import os
 import subprocess
@@ -88,18 +90,26 @@ def brew(names):
     return {n for n in names if n in have}
 
 
-def apt(names):
-    script = ("apt-get update -qq >/dev/null 2>&1; while read p; do apt-cache policy \"$p\" 2>/dev/null | "
-              "grep -q 'Candidate: [0-9]' && echo \"OK $p\"; done")
-    return docker("debian:stable", script, names) & docker("ubuntu:24.04", script, names) & docker("ubuntu:latest", script, names)
+APT = ("apt-get update -qq >/dev/null 2>&1; while read p; do apt-cache policy \"$p\" 2>/dev/null | "
+       "grep -q 'Candidate: [0-9]' && echo \"OK $p\"; done")
+PACMAN = "pacman -Sy >/dev/null 2>&1; pacman -Ssq | sed 's/^/OK /'"
+# managers whose package names depend on the distro: {manager: (script, {distro: [images that must all have it]})}
+DISTROS = {
+    "apt": (APT, {"ubuntu": ["ubuntu:24.04", "ubuntu:latest"], "debian": ["debian:stable"], "mint": ["linuxmintd/mint22-amd64"]}),
+    "pacman": (PACMAN, {"arch": ["archlinux:latest"], "cachyos": ["cachyos/cachyos:latest"], "manjaro": ["manjarolinux/base:latest"]}),
+}
+
+
+def in_distro(m, distro, names):
+    script, images = DISTROS[m][0], DISTROS[m][1][distro]
+    ok = set(names)
+    for image in images:
+        ok &= docker(image, script, names)
+    return ok
 
 
 def dnf(names):
     return docker("fedora:latest", "xargs dnf -q repoquery --qf 'OK %{name}\\n'", names) & set(names)
-
-
-def pacman(names):
-    return docker("archlinux:latest", "pacman -Sy >/dev/null 2>&1; pacman -Ssq | sed 's/^/OK /'", names) & set(names)
 
 
 def zypper(names):
@@ -123,23 +133,40 @@ def aur(names):
     return {p["Name"] for p in json.loads(get("https://aur.archlinux.org/rpc/v5/info?" + q))["results"]}
 
 
-CHECKS = {f.__name__: f for f in (winget, scoop, choco, brew, apt, dnf, pacman, zypper, flatpak, aur)}
+EXTRA = "firefox-esr steam-installer steam steam-launcher signal-desktop-beta telegram-desktop telegram-desktop-bin yay paru brave-bin brave-browser google-chrome visual-studio-code-bin vscode code vscodium vscodium-bin codium heroic-games-launcher heroic-games-launcher-bin localsend localsend-bin protonup-qt zen-browser zen-browser-bin librewolf librewolf-bin zoom slack-desktop spotify spotify-launcher onlyoffice-bin joplin-desktop joplin joplin-appimage blockbench blockbench-bin losslesscut-bin ventoy ventoy-bin balena-etcher etcher-bin modrinth-app modrinth-app-bin bottles anki anki-bin intellij-idea-community-edition intellij-idea-community-edition-bin intellij-idea-ultimate-edition jetbrains-toolbox github-desktop github-desktop-bin turbowarp-desktop-bin jellyfin-desktop jellyfin-media-player powershell powershell-bin bitwarden bitwarden-bin obsidian dolphin-emu lutris retroarch prismlauncher rpi-imager protonvpn-app proton-vpn-gtk-app tor-browser torbrowser-launcher tor-browser-bin docker-desktop notion-app-electron fastfetch starship zed ghostty openjdk-21-jdk openjdk-25-jdk java-21-openjdk java-25-openjdk-devel chromium mint-meta-codecs tailscale veracrypt handbrake HandBrake-gui handbrake-gtk element-desktop vivaldi discord 7zip".strip()
+
+CHECKS = {f.__name__: f for f in (winget, scoop, choco, brew, dnf, zypper, flatpak, aur)}
+for _m, (_s, _d) in DISTROS.items():
+    for _x in _d:
+        CHECKS[f"{_m}/{_x}"] = functools.partial(in_distro, _m, _x)
+
+
+def name_in(app, check):
+    """The app's package name for a check ("winget", or "apt/ubuntu"), or None."""
+    m, _, distro = check.partition("/")
+    n = app["pkg"].get(m)
+    return n.get(distro) if isinstance(n, dict) else n
 
 
 def main():
     hints = "--hints" in sys.argv
-    only = [a for a in sys.argv[1:] if a in CHECKS] or list(CHECKS)
+    only = [c for c in CHECKS if c in sys.argv or c.split("/")[0] in sys.argv] or list(CHECKS)
     with open(os.path.join(HERE, "..", "site", "onepaste", "apps.json"), encoding="utf-8") as fh:
         apps = json.load(fh)["apps"]
     bad = 0
     for m in only:
-        want = {a["pkg"][m]: a["id"] for a in apps if m in a["pkg"]}
+        want = {name_in(a, m): a["id"] for a in apps if name_in(a, m)}
         guess = {}
         if hints and m not in ("winget", "scoop", "flatpak"):
             for a in apps:
-                if m not in a["pkg"]:
-                    for n in {a["id"], *(v for k, v in a["pkg"].items() if k in ("choco", "apt", "dnf", "pacman", "zypper", "aur"))}:
-                        guess[n.removesuffix("-bin")] = a["id"]
+                if not name_in(a, m):
+                    for k in ("choco", "apt", "dnf", "pacman", "zypper", "aur"):
+                        v = a["pkg"].get(k, a["id"])
+                        for n in v.values() if isinstance(v, dict) else [v]:
+                            guess[n] = guess[n.removesuffix("-bin")] = a["id"]
+        if hints and "/" in m or m in ("dnf", "zypper", "aur"):
+            for n in EXTRA.split():
+                guess.setdefault(n, "extra")
         try:
             ok = CHECKS[m](sorted(set(want) | set(guess)))
         except Exception as e:  # a site being down isn't a wrong name, but it does mean nothing was checked
