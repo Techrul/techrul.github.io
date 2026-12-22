@@ -49,6 +49,12 @@ Like Ninite, but for any OS: tick the apps you want, pick your OS (or Linux dist
 
 The list is `site/onepaste/apps.json`. `scripts/check_packages.py` checks every name in it against the real package managers, whenever the list changes and once a week.
 
+### Weather
+
+**[techrul.github.io/weather](https://techrul.github.io/weather/)**
+
+Just the forecast, no app: a one-line answer to "will it rain", hour by hour, 7 days, saved places. Data from [Open-Meteo](https://open-meteo.com), asked for directly by the visitor's browser (no key, no server). It's free for non-commercial use, so the page can't have ads. `node tests/test_weather.js --live` checks that its answers still look the way the page expects.
+
 ### Links
 
 **[techrul.github.io/links](https://techrul.github.io/links/)**: all my accounts in one place, with search.

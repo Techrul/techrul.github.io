@@ -8,8 +8,8 @@ function fake(o = {}) {
   for (const d of days) for (let h = 0; h < 24; h++) time.push(`${d}T${String(h).padStart(2, "0")}:00`);
   const fill = v => time.map((t, i) => typeof v === "function" ? v(i) : v), d7 = v => days.map((_, i) => typeof v === "function" ? v(i) : v);
   return {current: {time: "2026-12-22T14:15", temperature_2m: 7, apparent_temperature: 4, relative_humidity_2m: 80, is_day: 1, precipitation: 0, weather_code: 3, wind_speed_10m: 20, wind_direction_10m: 225, wind_gusts_10m: 40, ...o.current},
-    hourly: {time, temperature_2m: fill(5), precipitation_probability: fill(o.prob || 0), precipitation: fill(o.mm || 0), weather_code: fill(o.code ?? 3), is_day: fill(i => +(i % 24 > 7 && i % 24 < 16))},
-    daily: {time: days, weather_code: d7(o.dcode ?? 3), temperature_2m_max: d7(o.max || 8), temperature_2m_min: d7(2), precipitation_sum: d7(o.sum || 0), precipitation_probability_max: d7(o.dprob || 0), wind_gusts_10m_max: d7(o.gust || 40), uv_index_max: d7(1),
+    hourly: {time, wind_gusts_10m: fill(o.gust || 40), temperature_2m: fill(5), precipitation_probability: fill(o.prob || 0), precipitation: fill(o.mm || 0), weather_code: fill(o.code ?? 3), is_day: fill(i => +(i % 24 > 7 && i % 24 < 16))},
+    daily: {time: days, weather_code: d7(o.dcode ?? 3), temperature_2m_max: d7(o.max || 8), temperature_2m_min: d7(2), precipitation_sum: d7(o.sum || 0), precipitation_probability_max: d7(o.dprob || 0), uv_index_max: d7(1),
       sunrise: days.map(d => d + "T08:04"), sunset: days.map(d => d + "T15:53"), daylight_duration: d7(28140)}};
 }
 const say = (o, h12) => W.headline(W.model(fake(o)), h12);
@@ -33,8 +33,10 @@ assert.strictEqual(say({mm: 1, prob: 90, current: {weather_code: 95, precipitati
 assert.strictEqual(W.model(fake({dcode: 51, sum: 0.1, dprob: 20, code: 1})).days[1].code, 1);
 assert.strictEqual(W.model(fake({dcode: 63, sum: 6, dprob: 90, code: 3})).days[1].code, 63);
 // extras
-assert.deepStrictEqual(W.extras(W.model(fake({gust: 80, max: i => 8 + 4 * i})), "uk"), ["Gusts up to 50 mph today", "Tomorrow is 4° warmer"]);
+assert.deepStrictEqual(W.extras(W.model(fake({gust: 80, max: i => 8 + 4 * i})), "uk"), ["Gusts up to 50 mph in the next 12 hours", "Tomorrow is 4° warmer"]);
 assert.deepStrictEqual(W.extras(W.model(fake()), "metric"), ["Tomorrow is about the same temperature"]);
+// words
+assert.deepStrictEqual([W.code(0, true).text, W.code(0).text, W.code(1234).text], ["Sunny", "Clear", "Unknown"]);
 // units
 assert.deepStrictEqual([W.temp(-0.3, "metric"), W.temp(20, "us"), W.temp(null, "uk")], ["0°", "68°", "–"]);
 assert.deepStrictEqual([W.wind(100, "metric"), W.wind(100, "uk"), W.rain(0, "us"), W.rain(0.1, "us"), W.rain(25.4, "us"), W.rain(3.24, "uk")], ["100 km/h", "62 mph", "0 in", "<0.01 in", "1.00 in", "3.2 mm"]);
@@ -59,8 +61,8 @@ if (process.argv.includes("--live")) (async () => {
     const at = W.place(s.results[0]), f = await get(W.forecastUrl(at.lat, at.lon)), a = W.air(await get(W.airUrl(at.lat, at.lon))), m = W.model(f);
     assert.strictEqual(m.days.length, 7); assert(m.hours.length > 140, "hours: " + m.hours.length);
     for (const k of ["temp", "feels", "humidity", "code", "wind", "from", "gust"]) assert(Number.isFinite(m.now[k]), `${q}: ${k} is ${m.now[k]}`);
-    for (const h of m.hours.slice(0, 48)) for (const k of ["temp", "prob", "mm", "code"]) assert(Number.isFinite(h[k]), `${q}: ${h.time} ${k} is ${h[k]}`);
-    for (const d of m.days) for (const k of ["max", "min", "mm", "prob", "gust", "uv", "light"]) assert(Number.isFinite(d[k]), `${q}: ${d.date} ${k} is ${d[k]}`);
+    for (const h of m.hours.slice(0, 48)) for (const k of ["temp", "prob", "mm", "code", "gust"]) assert(Number.isFinite(h[k]), `${q}: ${h.time} ${k} is ${h[k]}`);
+    for (const d of m.days) for (const k of ["max", "min", "mm", "prob", "uv", "light"]) assert(Number.isFinite(d[k]), `${q}: ${d.date} ${k} is ${d[k]}`);
     assert(/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(m.days[0].sunrise)); assert(a, q + ": no air quality");
     console.log(`${at.name} (${at.sub}) ${m.now.time}: ${W.temp(m.now.temp)} ${W.code(m.now.code).text}. ${W.headline(m)}. ${W.extras(m, "metric").join(". ")}. Air ${a.value} ${a.word} (${a.scale}) ${a.pollen} Sun ${m.days[0].sunrise.slice(11)}-${m.days[0].sunset.slice(11)} ${m.days[0].light}`);
   }

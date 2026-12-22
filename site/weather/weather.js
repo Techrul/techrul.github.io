@@ -15,13 +15,14 @@
     85: ["Snow showers", "snow"], 86: ["Heavy snow showers", "snow"],
     95: ["Thunderstorm", "storm"], 96: ["Thunderstorm with hail", "storm"], 97: ["Heavy thunderstorm", "storm"], 99: ["Thunderstorm with hail", "storm"]
   };
-  function code(c) { var x = CODES[c]; return x ? {text: x[0], icon: x[1]} : {text: "Unknown", icon: "cloud"}; }
+  var SUNNY = {0: "Sunny", 1: "Mostly sunny"};
+  function code(c, day) { var x = CODES[c]; return x ? {text: day && SUNNY[c] || x[0], icon: x[1]} : {text: "Unknown", icon: "cloud"}; }
 
   function forecastUrl(lat, lon) {
     return "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
       "&current=temperature_2m,apparent_temperature,relative_humidity_2m,is_day,precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m" +
-      "&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,is_day" +
-      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_gusts_10m_max,uv_index_max,sunrise,sunset,daylight_duration" +
+      "&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,is_day,wind_gusts_10m" +
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,uv_index_max,sunrise,sunset,daylight_duration" +
       "&timezone=auto&forecast_days=7";
   }
   function airUrl(lat, lon) {
@@ -58,13 +59,13 @@
     var c = f.current, H = f.hourly, D = f.daily, nowH = c.time.slice(0, 13) + ":00";
     var start = Math.max(0, H.time.indexOf(nowH));
     var hours = H.time.map(function (t, i) {
-      // rain figures cover the hour *before* their time, so the hour that starts now is the next entry
+      // rain and gust figures cover the hour *before* their time, so the hour that starts now is the next entry
       var n = Math.min(i + 1, H.time.length - 1);
-      return {time: t, temp: H.temperature_2m[i], prob: H.precipitation_probability[n], mm: H.precipitation[n], code: H.weather_code[i], day: !!H.is_day[i]};
+      return {time: t, temp: H.temperature_2m[i], prob: H.precipitation_probability[n], mm: H.precipitation[n], gust: H.wind_gusts_10m[n], code: H.weather_code[i], day: !!H.is_day[i]};
     });
     var days = D.time.map(function (d, i) {
       return {date: d, name: i ? dayName(d) : "Today", max: D.temperature_2m_max[i], min: D.temperature_2m_min[i], mm: D.precipitation_sum[i], prob: D.precipitation_probability_max[i],
-        gust: D.wind_gusts_10m_max[i], uv: D.uv_index_max[i], sunrise: D.sunrise[i], sunset: D.sunset[i], light: D.daylight_duration[i], code: dayCode(d, D.weather_code[i], D.precipitation_sum[i], D.precipitation_probability_max[i], hours)};
+        uv: D.uv_index_max[i], sunrise: D.sunrise[i], sunset: D.sunset[i], light: D.daylight_duration[i], code: dayCode(d, D.weather_code[i], D.precipitation_sum[i], D.precipitation_probability_max[i], hours)};
     });
     hours = hours.slice(start);
     return {now: {time: c.time, temp: c.temperature_2m, feels: c.apparent_temperature, humidity: c.relative_humidity_2m, day: !!c.is_day, mm: c.precipitation, code: c.weather_code,
@@ -105,9 +106,9 @@
   }
   // things worth a heads-up, at most two
   function extras(m, u) {
-    var a = m.days[0], b = m.days[1], out = [];
-    if (a.gust >= 60) out.push("Gusts up to " + wind(a.gust, u) + " today");
-    if (a.uv >= 6 && m.now.day) out.push("Strong sun today, UV " + Math.round(a.uv));
+    var a = m.days[0], b = m.days[1], out = [], gust = Math.max.apply(null, m.hours.slice(0, 12).map(function (h) { return h.gust || 0; }));
+    if (gust >= 60) out.push("Gusts up to " + wind(gust, u) + " in the next 12 hours");
+    if (a.uv >= 6 && m.now.day) out.push("Strong sun today, UV up to " + Math.round(a.uv));
     if (b) {
       var f = u === "us" ? 9 / 5 : 1, d = Math.round(b.max * f) - Math.round(a.max * f), big = u === "us" ? 5 : 3;
       out.push(Math.abs(d) >= big ? "Tomorrow is " + Math.abs(d) + "° " + (d > 0 ? "warmer" : "colder") : "Tomorrow is about the same temperature");
