@@ -110,7 +110,9 @@ def zypper(names):
 def flatpak(names):
     ok = set()
     for n in names:
-        if get(f"https://flathub.org/api/v2/summary/{n}"):
+        # discontinued apps stay listed; their repo's flathub.json says so
+        meta = get(f"https://raw.githubusercontent.com/flathub/{n}/HEAD/flathub.json") or b""
+        if b'"end-of-life"' not in meta and get(f"https://flathub.org/api/v2/summary/{n}"):
             ok.add(n)
         time.sleep(0.2)
     return ok
