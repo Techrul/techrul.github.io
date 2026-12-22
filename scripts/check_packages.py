@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Check that every package name in site/onepaste/apps.json still exists in its package manager.
+
+    python3 scripts/check_packages.py            # everything (needs Docker for apt, dnf, pacman and zypper)
+    python3 scripts/check_packages.py winget brew  # just these
+
+apps.json lists, per app, its package name in each manager: Scoop as bucket/name, Homebrew as name or cask:name.
+apt names must exist in Debian stable and in both the 24.04 and newest Ubuntu LTS. Homebrew casks and formulae that
+are disabled count as missing. Exits 1 if anything is missing, so the weekly workflow run fails and GitHub emails.
+--hints also looks for apps we don't list yet for a manager, under the names they have elsewhere.
+"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+UA = "techrul.github.io package-name check (github.com/Techrul/techrul.github.io)"
+BUCKETS = {"main": "ScoopInstaller/Main", "extras": "ScoopInstaller/Extras", "versions": "ScoopInstaller/Versions",
+           "java": "ScoopInstaller/Java", "games": "Calinou/scoop-games"}
+
+
+def get(url, tries=3):
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=90) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            err = e
+        except OSError as e:
+            err = e
+        time.sleep(5 * (i + 1))
+    raise err
+
+
+def repo_files(repo, path):
+    with tempfile.TemporaryDirectory() as d:
+        subprocess.run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout",
+                        f"https://github.com/{repo}.git", d], check=True)
+        return subprocess.run(["git", "-C", d, "ls-tree", "-r", "--name-only", "HEAD", path], check=True,
+                              capture_output=True, text=True).stdout.splitlines()
+
+
+def docker(image, script, names):
+    r = subprocess.run(["docker", "run", "--rm", "-i", image, "sh", "-c", script], input="\n".join(names) + "\n",
+                       capture_output=True, text=True, timeout=900)
+    found = {ln[3:].strip() for ln in r.stdout.splitlines() if ln.startswith("OK ")}
+    if not found:
+        raise RuntimeError(f"{image}: found nothing at all, so the check itself broke: {r.stderr[-600:]}")
+    return found
+
+
+def winget(names):
+    ids = {f.rsplit("/", 1)[-1][:-len(".installer.yaml")] for f in repo_files("microsoft/winget-pkgs", "manifests")
+           if f.endswith(".installer.yaml")}
+    return {n for n in names if n in ids}
+
+
+def scoop(names):
+    have = set()
+    for bucket in {n.split("/")[0] for n in names if "/" in n}:
+        have |= {f"{bucket}/{f[7:-5]}" for f in repo_files(BUCKETS[bucket], "bucket") if f.endswith(".json")}
+    return {n for n in names if n in have}
+
+
+def choco(names):
+    ok = set()
+    for n in names:
+        q = urllib.parse.quote(f"tolower(Id) eq '{n.lower()}' and IsLatestVersion")
+        if b"<entry" in (get(f"https://community.chocolatey.org/api/v2/Packages()?$filter={q}&$top=1") or b""):
+            ok.add(n)
+        time.sleep(0.4)
+    return ok
+
+
+def brew(names):
+    have = {"cask:" + c["token"] for c in json.loads(get("https://formulae.brew.sh/api/cask.json")) if not c.get("disabled")}
+    for f in json.loads(get("https://formulae.brew.sh/api/formula.json")):
+        if not f.get("disabled"):
+            have |= {f["name"], *f.get("aliases", [])}
+    return {n for n in names if n in have}
+
+
+def apt(names):
+    script = ("apt-get update -qq >/dev/null 2>&1; while read p; do apt-cache policy \"$p\" 2>/dev/null | "
+              "grep -q 'Candidate: [0-9]' && echo \"OK $p\"; done")
+    return docker("debian:stable", script, names) & docker("ubuntu:24.04", script, names) & docker("ubuntu:latest", script, names)
+
+
+def dnf(names):
+    return docker("fedora:latest", "xargs dnf -q repoquery --qf 'OK %{name}\\n'", names) & set(names)
+
+
+def pacman(names):
+    return docker("archlinux:latest", "pacman -Sy >/dev/null 2>&1; pacman -Ssq | sed 's/^/OK /'", names) & set(names)
+
+
+def zypper(names):
+    return docker("opensuse/tumbleweed", "zypper -q ref >/dev/null 2>&1; while read p; do zypper -q -n info \"$p\" "
+                  "</dev/null 2>/dev/null | grep -q '^Name *: ' && echo \"OK $p\"; done", names)
+
+
+def flatpak(names):
+    ok = set()
+    for n in names:
+        if get(f"https://flathub.org/api/v2/summary/{n}"):
+            ok.add(n)
+        time.sleep(0.2)
+    return ok
+
+
+def aur(names):
+    q = "&".join("arg[]=" + urllib.parse.quote(n) for n in names)
+    return {p["Name"] for p in json.loads(get("https://aur.archlinux.org/rpc/v5/info?" + q))["results"]}
+
+
+CHECKS = {f.__name__: f for f in (winget, scoop, choco, brew, apt, dnf, pacman, zypper, flatpak, aur)}
+
+
+def main():
+    hints = "--hints" in sys.argv
+    only = [a for a in sys.argv[1:] if a in CHECKS] or list(CHECKS)
+    with open(os.path.join(HERE, "..", "site", "onepaste", "apps.json"), encoding="utf-8") as fh:
+        apps = json.load(fh)["apps"]
+    bad = 0
+    for m in only:
+        want = {a["pkg"][m]: a["id"] for a in apps if m in a["pkg"]}
+        guess = {}
+        if hints and m not in ("winget", "scoop", "flatpak"):
+            for a in apps:
+                if m not in a["pkg"]:
+                    for n in {a["id"], *(v for k, v in a["pkg"].items() if k in ("choco", "apt", "dnf", "pacman", "zypper", "aur"))}:
+                        guess[n.removesuffix("-bin")] = a["id"]
+        try:
+            ok = CHECKS[m](sorted(set(want) | set(guess)))
+        except Exception as e:  # a site being down isn't a wrong name, but it does mean nothing was checked
+            print(f"::error::{m}: couldn't check ({e})")
+            bad += 1
+            continue
+        missing = sorted(set(want) - ok)
+        bad += len(missing)
+        print(f"{m}: {len(want) - len(missing)}/{len(want)} found")
+        for n in missing:
+            print(f"::error::{m}: no package called {n} (app: {want[n]})")
+        for n in sorted((set(guess) & ok) - set(want)):
+            print(f"  hint {m}: {n} exists (app: {guess[n]})")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
