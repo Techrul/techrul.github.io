@@ -3,20 +3,10 @@ refresh: matches since 2026-12-01, events since 2026-10-23
   request 2: match [[finished::1]] AND [[liquipediatiertype::!Showmatch]] AND [[date::>2026-11-30]] AND [[date::<2026-12-23]] offset 1000
   request 3: tournament [[enddate::>2026-10-22]] AND [[enddate::<2029-01-01]] AND [[startdate::<2026-12-23]] offset 0
   request 4: placement [[prizemoney::>0]] AND [[date::>2026-10-22]] AND [[date::<2026-12-23]] offset 0
-  1111 matches, 247 tournaments, 795 prize rows
+  1111 matches, 247 tournaments, 802 prize rows
   request 5: match [[finished::0]] AND [[liquipediatiertype::!Showmatch]] AND [[date::>2026-12-20]] AND [[date::<2026-12-30]] AND offset 0
   scheduled S- and A-tier matches (next week): 0
-  request 6: tournament [[startdate::>2026-12-22]] AND [[liquipediatier::1]] offset 0
-  request 7: tournament [[startdate::>2026-12-22]] AND [[liquipediatier::2]] offset 0
-  upcoming S- and A-tier tournaments: 48
-  request 8: match [[finished::1]] AND [[liquipediatiertype::!Showmatch]] AND [[date::>2026-10-31]] AND [[date::<2026-12-01]] offset 0
-  request 9: match [[finished::1]] AND [[liquipediatiertype::!Showmatch]] AND [[date::>2026-10-31]] AND [[date::<2026-12-01]] offset 1000
-  2026-11 matches: 1676
-  request 10: tournament [[enddate::>2026-10-31]] AND [[enddate::<2026-12-01]] offset 0
-  2026-11 tournaments: 126
-  request 11: placement [[prizemoney::>0]] AND [[date::>2026-10-31]] AND [[date::<2026-12-01]] offset 0
-  2026-11 placements: 393
 finished: everything up to date
-requests used: 11
+requests used: 5
 229567 matches stored, 16569 tournaments, 9842 events with prize money, 74563 players; 132 of 132 months fetched (2016-01 to 2026-12)
-::notice title=CS2 fetch::finished: everything up to date; 11 requests; 229567 matches stored, 16569 tournaments, 9842 events with prize money, 74563 players; 132 of 132 months fetched (2016-01 to 2026-12)
+::notice title=CS2 fetch::finished: everything up to date; 5 requests; 229567 matches stored, 16569 tournaments, 9842 events with prize money, 74563 players; 132 of 132 months fetched (2016-01 to 2026-12)
