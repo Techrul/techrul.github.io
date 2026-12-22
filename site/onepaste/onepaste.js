@@ -1,67 +1,86 @@
 "use strict";
 // OnePaste: turns ticked apps into install commands. Pure functions, used by index.html and tests/test_onepaste.js.
 (function (root) {
-  var OS = {
-    windows: {name: "Windows", managers: ["winget", "scoop", "choco"]},
-    mac: {name: "macOS", managers: ["brew"]},
-    linux: {name: "Linux", managers: ["apt", "dnf", "pacman", "zypper", "flatpak"]}
+  // systems: Windows and macOS are one each, Linux is one per distro. tools: what you can install with, default first
+  var AUR = ["pacman", "yay", "paru", "flatpak"];
+  var SYSTEMS = {
+    windows: {name: "Windows", os: "windows", tools: ["winget", "scoop", "choco"]},
+    mac: {name: "macOS", os: "mac", tools: ["brew"]},
+    ubuntu: {name: "Ubuntu", os: "linux", tools: ["apt", "flatpak"], hint: "Pop!_OS and Zorin should work with this too."},
+    debian: {name: "Debian", os: "linux", tools: ["apt", "flatpak"]},
+    mint: {name: "Mint", os: "linux", tools: ["apt", "flatpak"]},
+    fedora: {name: "Fedora", os: "linux", tools: ["dnf", "flatpak"]},
+    arch: {name: "Arch", os: "linux", tools: AUR, hint: "EndeavourOS works with this too."},
+    cachyos: {name: "CachyOS", os: "linux", tools: AUR},
+    manjaro: {name: "Manjaro", os: "linux", tools: AUR},
+    opensuse: {name: "openSUSE", os: "linux", tools: ["zypper", "flatpak"], hint: "For Tumbleweed."},
+    other: {name: "Steam Deck / other", os: "linux", tools: ["flatpak"]}
   };
-  // then: where to look when an app isn't in this manager, best first
-  var MANAGERS = {
-    winget: {name: "winget", os: "windows", then: ["scoop", "choco"], hint: "Built into Windows 11 and up-to-date Windows 10. Paste into Terminal or PowerShell."},
-    scoop: {name: "Scoop", os: "windows", then: ["winget", "choco"], hint: "Paste into PowerShell, not as admin.", setup: "https://scoop.sh"},
-    choco: {name: "Chocolatey", os: "windows", then: ["winget", "scoop"], hint: "Paste into PowerShell opened as admin.", setup: "https://chocolatey.org/install"},
-    brew: {name: "Homebrew", os: "mac", then: [], hint: "Paste into Terminal.", setup: "https://brew.sh"},
-    apt: {name: "apt", os: "linux", then: ["flatpak"], hint: "Debian, Ubuntu, Mint, Pop!_OS and friends."},
-    dnf: {name: "dnf", os: "linux", then: ["flatpak"], hint: "Fedora."},
-    pacman: {name: "pacman", os: "linux", then: ["flatpak", "aur"], hint: "Arch, CachyOS, EndeavourOS and Manjaro. Updates your system too, because Arch doesn’t support partial upgrades."},
-    zypper: {name: "zypper", os: "linux", then: ["flatpak"], hint: "openSUSE Tumbleweed."},
-    flatpak: {name: "Flatpak", os: "linux", then: [], hint: "Any distro, including Steam Deck. Apps come from Flathub.", setup: "https://flathub.org/setup"},
-    aur: {name: "AUR", os: "linux", then: [], hint: "Uses yay (swap in paru if that’s yours). AUR packages are made by users, so give them a quick look first.", tool: "yay", setup: "https://github.com/Jguer/yay#installation"}
+  // from: the package lists a tool can use, best first. The first one is the tool's own; the rest are fallbacks
+  var TOOLS = {
+    winget: {name: "winget", from: ["winget", "scoop", "choco"], hint: "Built into Windows 11 and up-to-date Windows 10. Paste into Terminal or PowerShell."},
+    scoop: {name: "Scoop", from: ["scoop", "winget", "choco"], hint: "Paste into PowerShell, not as admin.", setup: "https://scoop.sh"},
+    choco: {name: "Chocolatey", from: ["choco", "winget", "scoop"], hint: "Paste into PowerShell opened as admin.", setup: "https://chocolatey.org/install"},
+    brew: {name: "Homebrew", from: ["brew"], hint: "Paste into Terminal.", setup: "https://brew.sh"},
+    apt: {name: "apt", from: ["apt", "flatpak"], hint: ""},
+    dnf: {name: "dnf", from: ["dnf", "flatpak"], hint: ""},
+    zypper: {name: "zypper", from: ["zypper", "flatpak"], hint: ""},
+    pacman: {name: "pacman", from: ["pacman", "flatpak"], hint: "Only official packages. Pick yay or paru to use the AUR too."},
+    yay: {name: "yay", from: ["pacman", "aur", "flatpak"], hint: "Official packages and the AUR in one command. AUR packages are made by users, so give them a quick look first.", setup: "https://github.com/Jguer/yay#installation"},
+    paru: {name: "paru", from: ["pacman", "aur", "flatpak"], hint: "Official packages and the AUR in one command. AUR packages are made by users, so give them a quick look first.", setup: "https://github.com/Morganamilo/paru#installation"},
+    flatpak: {name: "Flatpak", from: ["flatpak"], hint: "Apps come from Flathub.", setup: "https://flathub.org/setup"}
   };
+  var LISTS = {winget: "windows", scoop: "windows", choco: "windows", brew: "mac", apt: "linux", dnf: "linux", pacman: "linux", zypper: "linux", flatpak: "linux", aur: "linux"};
 
-  // where an app comes from for this manager: {via, direct} or {why} when it can't be installed
-  function resolve(app, m) {
-    if (app.pkg[m]) return {via: m, direct: true};
-    var M = MANAGERS[m], alt = M.then.filter(function (x) { return app.pkg[x]; })[0];
-    if (alt) return {via: alt, direct: false};
-    var onOS = Object.keys(app.pkg).some(function (x) { return MANAGERS[x].os === M.os; });
-    return {why: onOS ? "Not in " + M.name : "Not on " + OS[M.os].name};
+  // a package name is one string for every distro, or an object listing only the distros that have it
+  function pkg(app, list, sys) { var v = app.pkg[list]; return v && typeof v === "object" ? v[sys] : v; }
+
+  // where an app comes from on this system with this tool: {list, direct} or {why} when it can't be installed
+  function resolve(app, sys, tool) {
+    var T = TOOLS[tool], hit = T.from.filter(function (l) { return pkg(app, l, sys); })[0];
+    if (hit) return {list: hit, direct: hit === T.from[0]};
+    if (SYSTEMS[sys].tools.indexOf("yay") >= 0 && app.pkg.aur && tool === "pacman") return {why: "Only in the AUR"};
+    var os = SYSTEMS[sys].os, there = Object.keys(app.pkg).some(function (l) { return LISTS[l] === os; });
+    return {why: there ? "Not in " + T.name : "Not on " + (os === "linux" ? "Linux" : SYSTEMS[sys].name)};
   }
 
-  function command(m, names) {
-    if (m === "winget") return "winget install -e " + names.join(" ");
-    if (m === "scoop") {
+  function command(tool, names) {
+    if (tool === "winget") return "winget install -e " + names.join(" ");
+    if (tool === "scoop") {
       var buckets = names.map(function (n) { return n.split("/")[0]; }).filter(function (b, i, a) { return b !== "main" && a.indexOf(b) === i; });
       return buckets.map(function (b) { return "scoop bucket add " + b + "; "; }).join("") + "scoop install " + names.join(" ");
     }
-    if (m === "choco") return "choco install " + names.join(" ");
-    if (m === "brew") {
+    if (tool === "choco") return "choco install " + names.join(" ");
+    if (tool === "brew") {
       var casks = names.filter(function (n) { return n.indexOf("cask:") === 0; }).map(function (n) { return n.slice(5); });
       var formulae = names.filter(function (n) { return n.indexOf("cask:") !== 0; });
       return [formulae.length && "brew install " + formulae.join(" "), casks.length && "brew install --cask " + casks.join(" ")].filter(Boolean).join(" && ");
     }
-    if (m === "apt") return "sudo apt update && sudo apt install " + names.join(" ");
-    if (m === "dnf") return "sudo dnf install " + names.join(" ");
-    if (m === "pacman") return "sudo pacman -Syu --needed " + names.join(" ");
-    if (m === "zypper") return "sudo zypper install " + names.join(" ");
-    if (m === "flatpak") return "flatpak install flathub " + names.join(" ");
-    if (m === "aur") return "yay -S --needed " + names.join(" ");
+    if (tool === "apt") return "sudo apt update && sudo apt install " + names.join(" ");
+    if (tool === "dnf") return "sudo dnf install " + names.join(" ");
+    if (tool === "zypper") return "sudo zypper install " + names.join(" ");
+    if (tool === "pacman") return "sudo pacman -Syu --needed " + names.join(" ");
+    if (tool === "yay" || tool === "paru") return tool + " -Syu --needed " + names.join(" ");
+    if (tool === "flatpak") return "flatpak install flathub " + names.join(" ");
   }
 
-  // ticked apps -> {blocks: [{manager, apps, command}] (your manager first), skipped: [{app, why}]}
-  function build(apps, m) {
-    var by = {}, skipped = [];
+  // ticked apps -> {blocks: [{tool, apps, command}] (your tool first), skipped: [{app, why}]}
+  function build(apps, sys, tool) {
+    var by = {}, order = [], skipped = [];
+    TOOLS[tool].from.forEach(function (l) { var t = runs(l, tool); if (order.indexOf(t) < 0) order.push(t); });
     apps.forEach(function (a) {
-      var r = resolve(a, m);
-      if (r.via) (by[r.via] = by[r.via] || []).push(a); else skipped.push({app: a, why: r.why});
+      var r = resolve(a, sys, tool);
+      if (!r.list) return skipped.push({app: a, why: r.why});
+      var t = runs(r.list, tool);
+      (by[t] = by[t] || []).push({app: a, name: pkg(a, r.list, sys)});
     });
-    var blocks = [m].concat(MANAGERS[m].then).filter(function (x) { return by[x]; }).map(function (x) {
-      return {manager: x, apps: by[x], command: command(x, by[x].map(function (a) { return a.pkg[x]; }))};
-    });
-    return {blocks: blocks, skipped: skipped};
+    return {skipped: skipped, blocks: order.filter(function (t) { return by[t]; }).map(function (t) {
+      return {tool: t, apps: by[t].map(function (x) { return x.app; }), command: command(t, by[t].map(function (x) { return x.name; }))};
+    })};
   }
+  // which tool installs from a list: yay and paru handle both pacman's packages and the AUR
+  function runs(list, tool) { return list === "aur" || (list === "pacman" && (tool === "yay" || tool === "paru")) ? tool : list; }
 
-  var api = {OS: OS, MANAGERS: MANAGERS, resolve: resolve, command: command, build: build};
+  var api = {SYSTEMS: SYSTEMS, TOOLS: TOOLS, LISTS: LISTS, pkg: pkg, resolve: resolve, command: command, build: build};
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.OnePaste = api;
 })(this);

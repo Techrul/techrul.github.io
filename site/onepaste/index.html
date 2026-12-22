@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OnePaste · install all your apps with one command</title>
-<meta name="description" content="Tick the apps you want, pick your package manager, copy one command. Works with winget, Scoop, Chocolatey, Homebrew, apt, dnf, pacman, zypper and Flatpak.">
+<meta name="description" content="Tick the apps you want, pick your package manager, copy one command. Works with winget, Scoop, Chocolatey, Homebrew, apt, dnf, pacman, yay, paru, zypper and Flatpak.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Techrul">
 <meta property="og:title" content="OnePaste · install all your apps with one command">
@@ -99,6 +99,7 @@
     </section>
     <div class="pick">
       <div><span class="lbl" id="osl">I’m on</span><div class="seg" id="os" role="group" aria-labelledby="osl"></div></div>
+      <div id="dbox"><span class="lbl" id="dl">Distro</span><div class="seg" id="distro" role="group" aria-labelledby="dl"></div></div>
       <div><span class="lbl" id="pml">Package manager</span><div class="seg" id="pm" role="group" aria-labelledby="pml"></div></div>
     </div>
     <p class="mhint" id="mhint"></p>
@@ -136,24 +137,28 @@
     "Creator": ["obs", "kdenlive", "gimp", "audacity", "blender", "handbrake", "ffmpeg"],
     "Coding": ["git", "gh", "vscodium", "python", "nodejs", "neovim", "ripgrep"]
   };
-  var apps = [], icons = {}, byId = {}, sel = {}, mgr;
+  var apps = [], icons = {}, byId = {}, sel = {}, sys, tool, prefs = {};
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
   function detect() {
     var u = navigator.userAgent;
-    return /Mac|iPhone|iPad/.test(u) ? "brew" : /Linux|X11|CrOS/.test(u) && !/Android/.test(u) ? (/Fedora/.test(u) ? "dnf" : "apt") : "winget";
+    return /Mac|iPhone|iPad/.test(u) ? "mac" : /Linux|X11|CrOS/.test(u) && !/Android/.test(u) ? (/Fedora/.test(u) ? "fedora" : "ubuntu") : "windows";
   }
-  // the choice lives in the address, so a setup can be shared or bookmarked: #winget=firefox,vlc
+  // picks live in the address (#apps=firefox,vlc) so a setup can be shared. Your system doesn't: whoever opens the link
+  // gets the commands for theirs. System and tool choices are remembered in this browser only.
   function load() {
-    var h = /^#(\w+)=([\w,-]*)$/.exec(location.hash), saved;
-    try { saved = localStorage.getItem("onepaste"); } catch (e) {}
-    mgr = h && P.MANAGERS[h[1]] && h[1] !== "aur" ? h[1] : P.MANAGERS[saved] ? saved : detect();
+    try { prefs = JSON.parse(localStorage.getItem("onepaste")) || {}; } catch (e) { prefs = {}; }
+    sys = P.SYSTEMS[prefs.sys] ? prefs.sys : detect();
+    pickTool();
+    var h = /^#apps=([\w,-]*)$/.exec(location.hash);
     sel = {};
-    if (h) h[2].split(",").forEach(function (i) { if (byId[i]) sel[i] = 1; });
+    if (h) h[1].split(",").forEach(function (i) { if (byId[i]) sel[i] = 1; });
   }
+  function pickTool() { var t = P.SYSTEMS[sys].tools, p = (prefs.tools || {})[sys]; tool = t.indexOf(p) >= 0 ? p : t[0]; }
+  function remember() { prefs.sys = sys; (prefs.tools = prefs.tools || {})[sys] = tool; try { localStorage.setItem("onepaste", JSON.stringify(prefs)); } catch (e) {} }
   function picked() { return apps.filter(function (a) { return sel[a.id]; }); }
   function save() {
     var ids = picked().map(function (a) { return a.id; });
-    history.replaceState(null, "", ids.length ? "#" + mgr + "=" + ids.join(",") : location.pathname + location.search);
+    history.replaceState(null, "", ids.length ? "#apps=" + ids.join(",") : location.pathname + location.search);
   }
 
   function pills(box, keys, cur, name, go) {
@@ -165,12 +170,18 @@
       box.appendChild(b);
     });
   }
-  function setMgr(m) { mgr = m; try { localStorage.setItem("onepaste", m); } catch (e) {} save(); draw(); }
+  function setSys(k) { sys = k; if (P.SYSTEMS[k].os === "linux") prefs.distro = k; pickTool(); remember(); draw(); }
+  function setTool(k) { tool = k; remember(); draw(); }
   function draw() {
-    var M = P.MANAGERS[mgr];
-    pills($("os"), Object.keys(P.OS), M.os, function (k) { return P.OS[k].name; }, function (k) { if (k !== M.os) setMgr(P.OS[k].managers[0]); });
-    pills($("pm"), P.OS[M.os].managers, mgr, function (k) { return P.MANAGERS[k].name; }, setMgr);
-    $("mhint").innerHTML = M.hint + (M.setup ? ' Don’t have it? <a href="' + M.setup + '" target="_blank" rel="noopener">Get ' + M.name + "</a>." : "");
+    var S = P.SYSTEMS[sys], T = P.TOOLS[tool], linux = S.os === "linux";
+    var distros = Object.keys(P.SYSTEMS).filter(function (k) { return P.SYSTEMS[k].os === "linux"; });
+    pills($("os"), ["windows", "mac", "linux"], S.os, function (k) { return k === "linux" ? "Linux" : P.SYSTEMS[k].name; }, function (k) {
+      if (k !== S.os) setSys(k === "linux" ? (P.SYSTEMS[prefs.distro] ? prefs.distro : "ubuntu") : k);
+    });
+    $("dbox").hidden = !linux;
+    if (linux) pills($("distro"), distros, sys, function (k) { return P.SYSTEMS[k].name; }, setSys);
+    pills($("pm"), S.tools, tool, function (k) { return P.TOOLS[k].name; }, setTool);
+    $("mhint").innerHTML = [S.hint, T.hint, T.setup ? 'Don’t have it? <a href="' + T.setup + '" target="_blank" rel="noopener">Get ' + T.name + "</a>." : ""].filter(Boolean).join(" ");
     var cats = [];
     apps.forEach(function (a) { if (cats.indexOf(a.cat) < 0) cats.push(a.cat); });
     $("list").innerHTML = cats.map(function (c) {
@@ -179,12 +190,12 @@
     filter(); out();
   }
   function card(a) {
-    var r = P.resolve(a, mgr), ic = icons[a.id], off = !r.via, like = off && a.like && P.resolve(byId[a.like], mgr).via ? byId[a.like] : null;
-    return '<label class="app' + (off ? " off" : sel[a.id] ? " on" : "") + '" data-id="' + a.id + '"><input type="checkbox"' + (off ? " disabled" : sel[a.id] ? " checked" : "") + ' aria-label="' + esc(a.name + (off ? " (" + r.why + ")" : r.direct ? "" : " (via " + P.MANAGERS[r.via].name + ")")) + '">' +
+    var r = P.resolve(a, sys, tool), ic = icons[a.id], off = !r.list, via = r.list === "aur" ? "AUR" : r.list && P.TOOLS[r.list].name, like = off && a.like && P.resolve(byId[a.like], sys, tool).list ? byId[a.like] : null;
+    return '<label class="app' + (off ? " off" : sel[a.id] ? " on" : "") + '" data-id="' + a.id + '"><input type="checkbox"' + (off ? " disabled" : sel[a.id] ? " checked" : "") + ' aria-label="' + esc(a.name + (off ? " (" + r.why + ")" : r.direct ? "" : " (via " + via + ")")) + '">' +
       '<span class="ic" aria-hidden="true"' + (ic ? ' style="--b:#' + ic[0] + '"><svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="' + ic[1] + '"/></svg>' : ">" + esc(a.name.charAt(0).toUpperCase())) + "</span>" +
       '<span class="tx"><b>' + esc(a.name) + "</b><small>" + (off ? r.why : esc(a.desc)) + "</small>" +
       (like ? '<button type="button" class="try" data-try="' + like.id + '">Try ' + esc(like.name) + " instead</button>" : "") +
-      (!off && !r.direct ? '<span class="via">via ' + P.MANAGERS[r.via].name + "</span>" : "") + "</span>" +
+      (!off && !r.direct ? '<span class="via">via ' + via + "</span>" : "") + "</span>" +
       '<span class="ck" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="m2 6.5 2.7 2.7L10 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></label>';
   }
   function toggle(id, on) {
@@ -194,15 +205,16 @@
     save(); out();
   }
   function out() {
-    var b = P.build(picked(), mgr), n = b.blocks.reduce(function (t, x) { return t + x.apps.length; }, 0);
+    var b = P.build(picked(), sys, tool), n = b.blocks.reduce(function (t, x) { return t + x.apps.length; }, 0);
     $("out").innerHTML = "<h2>" + (n ? n + (n === 1 ? " app" : " apps") : "Your command") + "</h2>" + (n ? "" : '<p class="none">Tick some apps and it shows up here.</p>') +
       b.blocks.map(function (x) {
-        var M = P.MANAGERS[x.manager], main = x.manager === mgr;
-        return '<div class="blk"><h3>' + (main ? M.name : (b.blocks[0].manager === mgr ? "Then with " : "With ") + M.name) + "</h3>" + (main ? "" : "<p>" + esc(x.apps.map(function (a) { return a.name; }).join(", ")) + (x.apps.length === 1 ? " isn’t" : " aren’t") + " in " + P.MANAGERS[mgr].name + ". " + M.hint +
-          (M.setup ? ' <a href="' + M.setup + '" target="_blank" rel="noopener">Get ' + (M.tool || M.name) + "</a> first if you don’t have it." : "") + "</p>") +
+        var M = P.TOOLS[x.tool], main = x.tool === tool, snaps = sys === "ubuntu" && x.tool === "apt" ? x.apps.filter(function (a) { return a.snap; }) : [];
+        return '<div class="blk"><h3>' + (main ? M.name : (b.blocks[0].tool === tool ? "Then with " : "With ") + M.name) + "</h3>" + (main ? "" : "<p>" + esc(x.apps.map(function (a) { return a.name; }).join(", ")) + (x.apps.length === 1 ? " isn’t" : " aren’t") + " in " + (tool === "yay" || tool === "paru" ? "pacman or the AUR" : P.TOOLS[tool].name) + ". " + M.hint +
+          (M.setup ? ' <a href="' + M.setup + '" target="_blank" rel="noopener">Get ' + M.name + "</a> first if you don’t have it." : "") + "</p>") +
+          (snaps.length ? "<p>On Ubuntu, apt gives you the Snap version of " + snaps.map(function (a) { return a.name; }).join(" and ") + ". Pick Flatpak above if you’d rather skip Snap.</p>" : "") +
           "<pre>" + esc(x.command) + '</pre><button type="button" class="cp">Copy' + (b.blocks.length > 1 ? " " + M.name + " command" : "") + "</button></div>";
       }).join("") +
-      (b.skipped.length ? '<p class="skip">Left out: ' + b.skipped.map(function (s) { return esc(s.app.name) + " (" + s.why.toLowerCase().replace(/linux/, "Linux").replace(/macos/, "macOS").replace(/windows/, "Windows").replace(/flatpak/, "Flatpak") + ")"; }).join(", ") + "</p>" : "") +
+      (b.skipped.length ? '<p class="skip">Left out: ' + b.skipped.map(function (s) { return esc(s.app.name) + " (" + s.why.toLowerCase().replace(/linux/, "Linux").replace(/macos/, "macOS").replace(/windows/, "Windows").replace(/flatpak/, "Flatpak").replace(/aur/, "AUR").replace(/homebrew/, "Homebrew").replace(/scoop/, "Scoop").replace(/chocolatey/, "Chocolatey") + ")"; }).join(", ") + "</p>" : "") +
       (n || b.skipped.length ? '<div class="acts"><button type="button" id="link">Copy link to this setup</button><button type="button" id="clear">Clear</button></div>' : "");
     $("jump").hidden = !n; $("jump").textContent = "Get the command (" + n + (n === 1 ? " app)" : " apps)");
   }

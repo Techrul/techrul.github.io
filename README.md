@@ -45,7 +45,7 @@ My own Minecraft PvP tiers, ratings and recent matches from [PVPHQ](https://pvph
 
 **[techrul.github.io/onepaste](https://techrul.github.io/onepaste/)**
 
-Like Ninite, but for any OS: tick the apps you want, pick your package manager, copy the command. If an app isn't in your package manager it uses another one, and if it isn't on your OS it's greyed out. The page only writes the command; it installs nothing and sends nothing anywhere.
+Like Ninite, but for any OS: tick the apps you want, pick your OS (or Linux distro) and package manager, copy the command. If an app isn't in your package manager it uses another one, and if it isn't on your OS it's greyed out. The page only writes the command; it installs nothing and sends nothing anywhere.
 
 The list is `site/onepaste/apps.json`. `scripts/check_packages.py` checks every name in it against the real package managers, whenever the list changes and once a week.
 

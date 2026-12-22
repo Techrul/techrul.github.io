@@ -133,8 +133,6 @@ def aur(names):
     return {p["Name"] for p in json.loads(get("https://aur.archlinux.org/rpc/v5/info?" + q))["results"]}
 
 
-EXTRA = "firefox-esr steam-installer steam steam-launcher signal-desktop-beta telegram-desktop telegram-desktop-bin yay paru brave-bin brave-browser google-chrome visual-studio-code-bin vscode code vscodium vscodium-bin codium heroic-games-launcher heroic-games-launcher-bin localsend localsend-bin protonup-qt zen-browser zen-browser-bin librewolf librewolf-bin zoom slack-desktop spotify spotify-launcher onlyoffice-bin joplin-desktop joplin joplin-appimage blockbench blockbench-bin losslesscut-bin ventoy ventoy-bin balena-etcher etcher-bin modrinth-app modrinth-app-bin bottles anki anki-bin intellij-idea-community-edition intellij-idea-community-edition-bin intellij-idea-ultimate-edition jetbrains-toolbox github-desktop github-desktop-bin turbowarp-desktop-bin jellyfin-desktop jellyfin-media-player powershell powershell-bin bitwarden bitwarden-bin obsidian dolphin-emu lutris retroarch prismlauncher rpi-imager protonvpn-app proton-vpn-gtk-app tor-browser torbrowser-launcher tor-browser-bin docker-desktop notion-app-electron fastfetch starship zed ghostty openjdk-21-jdk openjdk-25-jdk java-21-openjdk java-25-openjdk-devel chromium mint-meta-codecs tailscale veracrypt handbrake HandBrake-gui handbrake-gtk element-desktop vivaldi discord 7zip".strip()
-
 CHECKS = {f.__name__: f for f in (winget, scoop, choco, brew, dnf, zypper, flatpak, aur)}
 for _m, (_s, _d) in DISTROS.items():
     for _x in _d:
@@ -164,9 +162,6 @@ def main():
                         v = a["pkg"].get(k, a["id"])
                         for n in v.values() if isinstance(v, dict) else [v]:
                             guess[n] = guess[n.removesuffix("-bin")] = a["id"]
-        if hints and "/" in m or m in ("dnf", "zypper", "aur"):
-            for n in EXTRA.split():
-                guess.setdefault(n, "extra")
         try:
             ok = CHECKS[m](sorted(set(want) | set(guess)))
         except Exception as e:  # a site being down isn't a wrong name, but it does mean nothing was checked
