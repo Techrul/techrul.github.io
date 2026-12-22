@@ -133,7 +133,11 @@ def aur(names):
     return {p["Name"] for p in json.loads(get("https://aur.archlinux.org/rpc/v5/info?" + q))["results"]}
 
 
-CHECKS = {f.__name__: f for f in (winget, scoop, choco, brew, dnf, zypper, flatpak, aur)}
+def pipx(names):
+    return {n for n in names if get(f"https://pypi.org/pypi/{n}/json")}
+
+
+CHECKS = {f.__name__: f for f in (winget, scoop, choco, brew, dnf, zypper, flatpak, aur, pipx)}
 for _m, (_s, _d) in DISTROS.items():
     for _x in _d:
         CHECKS[f"{_m}/{_x}"] = functools.partial(in_distro, _m, _x)
@@ -155,7 +159,7 @@ def main():
     for m in only:
         want = {name_in(a, m): a["id"] for a in apps if name_in(a, m)}
         guess = {}
-        if hints and m not in ("winget", "scoop", "flatpak"):
+        if hints and m not in ("winget", "scoop", "flatpak", "pipx"):
             for a in apps:
                 if not name_in(a, m):
                     for k in ("choco", "apt", "dnf", "pacman", "zypper", "aur"):

@@ -41,4 +41,12 @@ assert.deepStrictEqual(cmd("debian", "apt", "firefox"), ["sudo apt update && sud
 assert.deepStrictEqual(cmd("arch", "paru", "firefox", "zen"), ["paru -Syu --needed firefox zen-browser-bin"]);
 assert.deepStrictEqual(cmd("arch", "pacman", "firefox", "zen"), ["sudo pacman -Syu --needed firefox", "flatpak install flathub app.zen_browser.zen"]);
 assert.deepStrictEqual(cmd("cachyos", "pacman", "firefox", "zen"), ["sudo pacman -Syu --needed firefox zen-browser-bin"]);
+// pipx is the last fallback everywhere, and some apps need a step afterwards or have their own reason for being left out
+assert.deepStrictEqual(cmd("windows", "winget", "sherlock"), ["pipx install sherlock-project"]);
+assert.deepStrictEqual(cmd("arch", "yay", "kitty", "sherlock"), ["yay -Syu --needed kitty", "pipx install sherlock-project"]);
+const steps = (s, t, id) => P.build(pick(id), s, t).blocks[0].after.join();
+assert(/`rustup-init`/.test(steps("fedora", "dnf", "rust")) && /`rustup default stable`/.test(steps("arch", "paru", "rust")) && /Build Tools/.test(steps("windows", "scoop", "rust")));
+assert.strictEqual(steps("arch", "pacman", "kitty"), "");
+assert.deepStrictEqual(P.resolve(by.konsole, "windows", "winget"), {why: "Only test builds on Windows"});
+assert.deepStrictEqual(P.resolve(by.warp, "ubuntu", "apt"), {why: "Needs its own repo on Linux"});
 console.log(`onepaste: ${apps.length} apps ok`);
