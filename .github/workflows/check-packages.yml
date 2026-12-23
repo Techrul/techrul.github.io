@@ -1,0 +1,25 @@
+name: Check OnePaste package names
+
+# OnePaste (site/onepaste/) builds install commands from the names in apps.json. This checks that every one still
+# exists: when the list changes, and once a week. A missing name fails the run, and GitHub emails about it.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+  push:
+    paths: [site/onepaste/apps.json, scripts/check_packages.py, .github/workflows/check-packages.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-packages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u scripts/check_packages.py --hints

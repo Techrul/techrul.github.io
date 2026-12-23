@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" data-theme="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnePaste · install all your apps with one command</title>
+<meta name="description" content="Tick the apps you want, pick your package manager, copy one command. Works with winget, Scoop, Chocolatey, Homebrew, apt, dnf, pacman, yay, paru, zypper and Flatpak.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Techrul">
+<meta property="og:title" content="OnePaste · install all your apps with one command">
+<meta property="og:description" content="Tick the apps you want, pick your package manager, copy one command. Windows, macOS and Linux.">
+<meta property="og:url" content="https://techrul.github.io/onepaste/">
+<link rel="stylesheet" href="../rankings/assets/site.css">
+<script>
+  // same theme choice as the rest of the site (stored per browser)
+  (function () { var t; try { t = localStorage.getItem("theme"); } catch (e) {}
+    document.documentElement.setAttribute("data-theme", ["black", "light", "mocha"].indexOf(t) >= 0 ? t : "black"); })();
+</script>
+<style>
+.hero{margin:12px 0 20px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.2rem)}
+.crumbs{color:var(--muted);font-size:.9rem;margin:0 0 6px}
+.crumbs a{color:var(--muted)}
+[hidden]{display:none!important}
+.pick{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:flex-end;margin:0 0 6px}
+.pick .lbl{display:block;color:var(--muted);font-size:.82rem;margin:0 0 5px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font:inherit;font-weight:600;font-size:.92rem;padding:7px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.pill:hover{border-color:var(--muted)}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.mhint{color:var(--muted);font-size:.88rem;margin:8px 0 18px;min-height:1.4em}
+/* pinned while you scroll; on phones only the search box is, so it doesn't eat the screen */
+.opfind{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 -8px 8px;padding:10px 8px;background:var(--paper)}
+.opq{flex:1 1 220px;min-width:0}
+.opfind input{font:inherit;box-sizing:border-box;width:100%;padding:9px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.opfind input:focus-visible{outline:none;border-color:var(--muted)}
+.packs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--muted);font-size:.86rem}
+.packs button{font:inherit;padding:5px 11px;border-radius:99px;border:1px dashed var(--muted);background:none;color:var(--ink);cursor:pointer}
+.packs button:hover{border-style:solid}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:26px;align-items:start}
+.cat{margin:0 0 22px}
+.cat h2{font-size:1.05rem;margin:0 0 8px}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}
+.app{position:relative;display:flex;align-items:center;gap:10px;padding:9px 11px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;min-width:0}
+.app:hover{border-color:var(--muted)}
+.app input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.app:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.app.on{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,var(--card))}
+.app .ic{--b:var(--muted);flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:800;color:color-mix(in srgb,var(--b) 68%,var(--ink));background:color-mix(in srgb,var(--b) 18%,transparent)}
+.app .tx{min-width:0;flex:1}
+.app b{display:block;font-size:.94rem;line-height:1.25;overflow-wrap:anywhere}
+.app small{display:block;color:var(--muted);font-size:.78rem;line-height:1.3}
+.app .via{display:inline-block;margin-top:3px;font-size:.7rem;font-weight:700;border-radius:99px;padding:1px 7px;color:color-mix(in srgb,#f59e0b 65%,var(--ink));background:color-mix(in srgb,#f59e0b 15%,transparent)}
+.app .ck{flex:none;width:19px;height:19px;border-radius:6px;border:1.5px solid var(--muted);display:grid;place-items:center;color:transparent}
+.app.on .ck{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.app.off{cursor:default;border-style:dashed;background:none}
+.app.off:hover{border-color:var(--line)}
+.app.off .ic,.app.off b{opacity:.45}
+.app.off .ck{visibility:hidden}
+.app.off input{pointer-events:none}
+.app .try{position:relative;font:inherit;font-size:.76rem;font-weight:600;padding:0;border:0;background:none;color:var(--ink);text-align:left;text-decoration:underline;cursor:pointer}
+.opout{position:sticky;top:calc(var(--find,64px) + 6px);border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:16px;max-height:calc(100vh - var(--find,64px) - 22px);overflow-y:auto}
+.opout h2{margin:0 0 2px;font-size:1.15rem}
+.opout .none{color:var(--muted);margin:6px 0 0}
+.blk{margin:14px 0 0}
+.blk h3{margin:0 0 6px;font-size:.95rem}
+.blk p{margin:-2px 0 8px;color:var(--muted);font-size:.8rem}
+.blk pre{margin:0 0 8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);white-space:pre-wrap;overflow-wrap:anywhere;font:.82rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.cp{display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;width:100%;padding:9px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--on-ink);cursor:pointer}
+.blk + .blk .cp{background:none;color:var(--ink)}
+.cp.done{background:var(--up)!important;border-color:var(--up);color:var(--on-ink)!important}
+.cp .ok,.cp.done .cpi{display:none}
+.cp.done .ok{display:block}
+.blk .after{margin:8px 0 0}
+.after code{color:var(--ink);font:.95em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.skip{margin:14px 0 0;color:var(--muted);font-size:.84rem}
+.acts{display:flex;gap:16px;margin:14px 0 0;font-size:.86rem}
+.acts button{font:inherit;border:0;background:none;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer}
+.acts button:hover{color:var(--ink)}
+.jump{display:none}
+@media (max-width:860px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .opfind{display:contents}
+  .opq{position:sticky;top:0;z-index:10;margin:0 -8px;padding:10px 8px;background:var(--paper)}
+  .packs{margin:0 0 16px}
+  .opout{position:static;max-height:none;scroll-margin-top:calc(var(--find,64px) + 6px)}
+  .jump{display:block;position:fixed;left:16px;right:16px;bottom:14px;z-index:20;font:inherit;font-weight:700;padding:13px;border-radius:14px;border:0;background:var(--ink);color:var(--on-ink);box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer}
+  .apps{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+  .foot{margin-bottom:70px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="../">Techrul</a>
+    <span class="spacer"></span>
+    <div class="themes" role="group" aria-label="Theme">
+      <button class="theme" type="button" data-theme="black">Black</button><button class="theme" type="button" data-theme="light">Light</button><button class="theme" type="button" data-theme="mocha">Mocha</button>
+    </div>
+    <a class="ghlink" href="https://github.com/Techrul/techrul.github.io" target="_blank" rel="noopener" title="This site on GitHub" aria-label="This site on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg></a>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="crumbs"><a href="../">Techrul</a> /</p>
+      <h1>OnePaste</h1>
+      <p class="lede">Tick the apps you want, copy one command, paste it in your terminal. Works on any OS.</p>
+    </section>
+    <div class="pick">
+      <div><span class="lbl" id="osl">I’m on</span><div class="seg" id="os" role="group" aria-labelledby="osl"></div></div>
+      <div id="dbox"><span class="lbl" id="dl">Distro</span><div class="seg" id="distro" role="group" aria-labelledby="dl"></div></div>
+      <div><span class="lbl" id="pml">Package manager</span><div class="seg" id="pm" role="group" aria-labelledby="pml"></div></div>
+    </div>
+    <p class="mhint" id="mhint"></p>
+    <div class="opfind" id="find">
+      <div class="opq" id="opq"><input type="search" id="q" placeholder="Search apps" aria-label="Search apps" autocomplete="off"></div>
+      <div class="packs" id="packs"><span>Quick picks:</span></div>
+    </div>
+    <div class="cols">
+      <div id="list"><p>Loading…</p></div>
+      <aside class="opout" id="out" aria-label="Your install command" aria-live="polite"></aside>
+    </div>
+    <button class="jump" id="jump" type="button" hidden></button>
+  </main>
+  <footer class="foot">
+    <p>Nothing is installed or uploaded by this page: it only writes the command, using each package manager’s own names. Package names last checked <span id="chk"></span>. App icons from <a href="https://simpleicons.org" target="_blank" rel="noopener">Simple Icons</a>; names and logos belong to their owners.</p>
+    <p class="ai-note">Made with AI: the code is written with Claude (Anthropic’s AI) and checked by Techrul, who tests code changes on a preview before they go live (new match data publishes automatically). Spotted a mistake? <a href="https://github.com/Techrul/techrul.github.io/issues" rel="noopener">Report it on GitHub</a>.</p>
+  </footer>
+</div>
+<script src="onepaste.js"></script>
+<script>
+(function () {
+  var root = document.documentElement, P = window.OnePaste, $ = function (id) { return document.getElementById(id); };
+  function setTheme(t) {
+    root.setAttribute("data-theme", t);
+    document.querySelectorAll(".theme").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.theme === t ? "true" : "false"); });
+  }
+  setTheme(root.getAttribute("data-theme"));
+  document.querySelectorAll(".theme").forEach(function (b) {
+    b.addEventListener("click", function () { setTheme(b.dataset.theme); try { localStorage.setItem("theme", b.dataset.theme); } catch (e) {} });
+  });
+
+  var PACKS = {
+    "Fresh PC": ["firefox", "discord", "vlc", "7zip", "bitwarden", "localsend"],
+    "Gaming": ["steam", "heroic", "discord", "prism", "obs"],
+    "Creator": ["obs", "kdenlive", "gimp", "audacity", "blender", "handbrake", "ffmpeg"],
+    "Coding": ["git", "gh", "vscodium", "python", "nodejs", "neovim", "ripgrep"]
+  };
+  var apps = [], icons = {}, byId = {}, sel = {}, sys, tool, prefs = {};
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+  function detect() {
+    var u = navigator.userAgent;
+    return /Mac|iPhone|iPad/.test(u) ? "mac" : /Linux|X11|CrOS/.test(u) && !/Android/.test(u) ? (/Fedora/.test(u) ? "fedora" : "ubuntu") : "windows";
+  }
+  // picks live in the address (#apps=firefox,vlc) so a setup can be shared. Your system doesn't: whoever opens the link
+  // gets the commands for theirs. System and tool choices are remembered in this browser only.
+  function load() {
+    try { prefs = JSON.parse(localStorage.getItem("onepaste")) || {}; } catch (e) { prefs = {}; }
+    sys = P.SYSTEMS[prefs.sys] ? prefs.sys : detect();
+    pickTool();
+    var h = /^#apps=([\w,-]*)$/.exec(location.hash);
+    sel = {};
+    if (h) h[1].split(",").forEach(function (i) { if (byId[i]) sel[i] = 1; });
+  }
+  function pickTool() { var t = P.SYSTEMS[sys].tools, p = (prefs.tools || {})[sys]; tool = t.indexOf(p) >= 0 ? p : t[0]; }
+  function remember() { prefs.sys = sys; (prefs.tools = prefs.tools || {})[sys] = tool; try { localStorage.setItem("onepaste", JSON.stringify(prefs)); } catch (e) {} }
+  function picked() { return apps.filter(function (a) { return sel[a.id]; }); }
+  function save() {
+    var ids = picked().map(function (a) { return a.id; });
+    history.replaceState(null, "", ids.length ? "#apps=" + ids.join(",") : location.pathname + location.search);
+  }
+
+  function pills(box, keys, cur, name, go) {
+    box.innerHTML = "";
+    keys.forEach(function (k) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "pill"; b.textContent = name(k); b.setAttribute("aria-pressed", k === cur);
+      b.onclick = function () { go(k); box.querySelector('[aria-pressed="true"]').focus(); };
+      box.appendChild(b);
+    });
+  }
+  function setSys(k) { sys = k; if (P.SYSTEMS[k].os === "linux") prefs.distro = k; pickTool(); remember(); draw(); }
+  function setTool(k) { tool = k; remember(); draw(); }
+  function draw() {
+    var S = P.SYSTEMS[sys], T = P.TOOLS[tool], linux = S.os === "linux";
+    var distros = Object.keys(P.SYSTEMS).filter(function (k) { return P.SYSTEMS[k].os === "linux"; });
+    pills($("os"), ["windows", "mac", "linux"], S.os, function (k) { return k === "linux" ? "Linux" : P.SYSTEMS[k].name; }, function (k) {
+      if (k !== S.os) setSys(k === "linux" ? (P.SYSTEMS[prefs.distro] ? prefs.distro : "ubuntu") : k);
+    });
+    $("dbox").hidden = !linux;
+    if (linux) pills($("distro"), distros, sys, function (k) { return P.SYSTEMS[k].name; }, setSys);
+    pills($("pm"), S.tools, tool, function (k) { return P.TOOLS[k].name; }, setTool);
+    $("mhint").innerHTML = [S.hint, T.hint, T.setup ? 'Don’t have it? <a href="' + T.setup + '" target="_blank" rel="noopener">Get ' + T.name + "</a>." : ""].filter(Boolean).join(" ");
+    var cats = [];
+    apps.forEach(function (a) { if (cats.indexOf(a.cat) < 0) cats.push(a.cat); });
+    $("list").innerHTML = cats.map(function (c) {
+      return '<section class="cat"><h2>' + esc(c) + '</h2><div class="apps">' + apps.filter(function (a) { return a.cat === c; }).map(card).join("") + "</div></section>";
+    }).join("") + '<p id="nohit" hidden>No app by that name yet.</p>';
+    filter(); out();
+  }
+  // near-black logos would vanish on the dark themes, so those use the theme's grey
+  function dark(h) { return Math.max(parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4), 16)) < 70; }
+  function card(a) {
+    var r = P.resolve(a, sys, tool), ic = icons[a.id], off = !r.list, via = r.list === "aur" ? "AUR" : r.list && P.TOOLS[r.list].name, like = off && a.like && P.resolve(byId[a.like], sys, tool).list ? byId[a.like] : null;
+    return '<label class="app' + (off ? " off" : sel[a.id] ? " on" : "") + '" data-id="' + a.id + '"><input type="checkbox"' + (off ? " disabled" : sel[a.id] ? " checked" : "") + ' aria-label="' + esc(a.name + (off ? " (" + r.why + ")" : r.direct ? "" : " (via " + via + ")")) + '">' +
+      '<span class="ic" aria-hidden="true"' + (ic ? (dark(ic[0]) ? "" : ' style="--b:#' + ic[0] + '"') + '><svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="' + ic[1] + '"/></svg>' : ">" + esc(a.name.charAt(0).toUpperCase())) + "</span>" +
+      '<span class="tx"><b>' + esc(a.name) + "</b><small>" + (off ? r.why : esc(a.desc)) + "</small>" +
+      (like ? '<button type="button" class="try" data-try="' + like.id + '">Try ' + esc(like.name) + " instead</button>" : "") +
+      (!off && !r.direct ? '<span class="via">via ' + via + "</span>" : "") + "</span>" +
+      '<span class="ck" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="m2 6.5 2.7 2.7L10 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></label>';
+  }
+  function toggle(id, on) {
+    if (on) sel[id] = 1; else delete sel[id];
+    var el = document.querySelector('.app[data-id="' + id + '"]');
+    if (el && !el.classList.contains("off")) { el.classList.toggle("on", on); el.querySelector("input").checked = on; }
+    save(); out();
+  }
+  var COPY = '<svg class="cpi" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="1.8"/><path d="M10.5 5.5V3.8A1.8 1.8 0 0 0 8.7 2H3.8A1.8 1.8 0 0 0 2 3.8v4.9a1.8 1.8 0 0 0 1.8 1.8h1.7"/></svg>' +
+    '<svg class="ok" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="m3 8.5 3.4 3.4L13 4.8"/></svg>';
+  // `code` in a note from apps.json
+  function note(t) { return esc(t).replace(/`([^`]+)`/g, "<code>$1</code>"); }
+  function out() {
+    var b = P.build(picked(), sys, tool), n = b.blocks.reduce(function (t, x) { return t + x.apps.length; }, 0);
+    $("out").innerHTML = "<h2>" + (n ? n + (n === 1 ? " app" : " apps") : "Your command") + "</h2>" + (n ? "" : '<p class="none">Tick some apps and it shows up here.</p>') +
+      b.blocks.map(function (x) {
+        var M = P.TOOLS[x.tool], main = x.tool === tool, snaps = sys === "ubuntu" && x.tool === "apt" ? x.apps.filter(function (a) { return a.snap; }) : [];
+        return '<div class="blk"><h3>' + (main ? M.name : (b.blocks[0].tool === tool ? "Then with " : "With ") + M.name) + "</h3>" + (main ? "" : "<p>" + esc(x.apps.map(function (a) { return a.name; }).join(", ")) + (x.apps.length === 1 ? " isn’t" : " aren’t") + " in " + (tool === "yay" || tool === "paru" ? "pacman or the AUR" : P.TOOLS[tool].name) + ". " + M.hint +
+          (M.setup ? ' <a href="' + M.setup + '" target="_blank" rel="noopener">Get ' + M.name + "</a> first if you don’t have it." : "") + "</p>") +
+          (snaps.length ? "<p>On Ubuntu, apt gives you the Snap version of " + snaps.map(function (a) { return a.name; }).join(" and ") + ". Pick Flatpak above if you’d rather skip Snap.</p>" : "") +
+          "<pre>" + esc(x.command) + '</pre><button type="button" class="cp">' + COPY + "<span>Copy" + (b.blocks.length > 1 ? " " + M.name + " command" : "") + "</span></button>" +
+          x.after.map(function (t) { return '<p class="after">' + note(t) + "</p>"; }).join("") + "</div>";
+      }).join("") +
+      (b.skipped.length ? '<p class="skip">Left out: ' + b.skipped.map(function (s) { return esc(s.app.name) + " (" + s.why.toLowerCase().replace(/linux/, "Linux").replace(/macos/, "macOS").replace(/windows/, "Windows").replace(/flatpak/, "Flatpak").replace(/aur/, "AUR").replace(/homebrew/, "Homebrew").replace(/scoop/, "Scoop").replace(/chocolatey/, "Chocolatey") + ")"; }).join(", ") + "</p>" : "") +
+      (n || b.skipped.length ? '<div class="acts"><button type="button" id="link">Copy link to this setup</button><button type="button" id="clear">Clear</button></div>' : "");
+    $("jump").hidden = !n; $("jump").textContent = "Get the command (" + n + (n === 1 ? " app)" : " apps)");
+  }
+  function filter() {
+    var q = $("q").value.trim().toLowerCase(), hits = 0;
+    document.querySelectorAll(".cat").forEach(function (c) {
+      var any = false;
+      c.querySelectorAll(".app").forEach(function (el) {
+        var a = byId[el.dataset.id], ok = !q || (a.name + " " + a.desc + " " + a.cat).toLowerCase().indexOf(q) >= 0;
+        el.hidden = !ok; if (ok) { any = true; hits++; }
+      });
+      c.hidden = !any;
+    });
+    $("nohit").hidden = hits > 0;
+  }
+  function copy(btn, text, sel) {
+    var lab = btn.querySelector("span") || btn, old = btn.dataset.t || (btn.dataset.t = lab.textContent);
+    function say(t, ok) { lab.textContent = t; btn.classList.toggle("done", ok); clearTimeout(btn._t); btn._t = setTimeout(function () { lab.textContent = old; btn.classList.remove("done"); }, 1600); }
+    function fallback() {  // no clipboard access: select the text instead
+      if (sel) { var r = document.createRange(); r.selectNodeContents(sel); var s = getSelection(); s.removeAllRanges(); s.addRange(r); say("Selected, press Ctrl+C", false); }
+      else say("Copy it from the address bar", false);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { say("Copied", true); }, fallback); else fallback();
+  }
+
+  $("list").addEventListener("change", function (e) { var l = e.target.closest(".app"); if (l) toggle(l.dataset.id, e.target.checked); });
+  $("list").addEventListener("click", function (e) {
+    var t = e.target.closest("[data-try]"); if (!t) return;
+    e.preventDefault(); $("q").value = ""; filter(); toggle(t.dataset.try, true);
+    var el = document.querySelector('.app[data-id="' + t.dataset.try + '"]'); el.scrollIntoView({block: "center"}); el.querySelector("input").focus();
+  });
+  $("out").addEventListener("click", function (e) {
+    var cp = e.target.closest(".cp");
+    if (cp) { var pre = cp.previousElementSibling; copy(cp, pre.textContent, pre); }
+    else if (e.target.id === "link") copy(e.target, location.href);
+    else if (e.target.id === "clear") { sel = {}; save(); draw(); }
+  });
+  // searching from far down the page: go back up to the first result
+  $("q").addEventListener("input", function () {
+    filter();
+    var over = barHeight() + 6 - $("list").getBoundingClientRect().top;
+    if (over > 0) window.scrollBy(0, -over);
+  });
+  // the command panel sits right under the pinned bar, whatever height that is
+  function barHeight() { return ($("find").offsetHeight || $("opq").offsetHeight); }
+  function measure() { root.style.setProperty("--find", barHeight() + "px"); }
+  window.addEventListener("resize", measure);
+  // the floating button is only for getting to the command, so it leaves once the command is on screen
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { $("jump").style.visibility = e[0].isIntersecting ? "hidden" : ""; }).observe($("out"));
+  $("jump").addEventListener("click", function () { $("out").scrollIntoView({block: "start"}); });
+  Object.keys(PACKS).forEach(function (k) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = k;
+    b.onclick = function () { PACKS[k].forEach(function (i) { sel[i] = 1; }); save(); draw(); };
+    $("packs").appendChild(b);
+  });
+  measure();
+  window.addEventListener("hashchange", function () { load(); draw(); });
+  Promise.all(["apps.json", "icons.json"].map(function (f) { return fetch(f, {cache: "no-cache"}).then(function (r) { return r.json(); }); })).then(function (d) {
+    apps = d[0].apps; icons = d[1]; apps.forEach(function (a) { byId[a.id] = a; });
+    $("chk").textContent = new Date(d[0].checked + "T12:00:00Z").toLocaleDateString(undefined, {day: "numeric", month: "short", year: "numeric"});
+    load(); draw();
+  }).catch(function () { $("list").innerHTML = "<p>Couldn’t load the app list. Try refreshing.</p>"; });
+})();
+</script>
+</body>
+</html>

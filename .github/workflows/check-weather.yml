@@ -1,0 +1,21 @@
+name: Check the weather page's data
+
+# The weather page (site/weather/) asks Open-Meteo directly from the visitor's browser. This asks it the same
+# questions for a few places, to notice if the answers ever change shape.
+on:
+  push:
+    paths: [site/weather/weather.js, tests/test_weather.js, .github/workflows/check-weather.yml]
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: node tests/test_weather.js --live

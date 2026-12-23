@@ -41,6 +41,20 @@ It updates itself every 3 hours. Technical details are in [HOW_IT_WORKS.md](HOW_
 
 My own Minecraft PvP tiers, ratings and recent matches from [PVPHQ](https://pvphq.com) and [mcpvp](https://www.mcpvp.com), one widget per platform. Neither site has a public API, so the update job reads the same data their own pages show (about ten requests per update) and keeps the last good copy if either site is down.
 
+### OnePaste
+
+**[techrul.github.io/onepaste](https://techrul.github.io/onepaste/)**
+
+Like Ninite, but for any OS: tick the apps you want, pick your OS (or Linux distro) and package manager, copy the command. If an app isn't in your package manager it uses another one, and if it isn't on your OS it's greyed out. The page only writes the command; it installs nothing and sends nothing anywhere.
+
+The list is `site/onepaste/apps.json`. `scripts/check_packages.py` checks every name in it against the real package managers, whenever the list changes and once a week.
+
+### Weather
+
+**[techrul.github.io/weather](https://techrul.github.io/weather/)**
+
+Just the forecast, no app: a one-line answer to "will it rain", hour by hour, 7 days, saved places. Data from [Open-Meteo](https://open-meteo.com), asked for directly by the visitor's browser (no key, no server). It's free for non-commercial use, so the page can't have ads. `node tests/test_weather.js --live` checks that its answers still look the way the page expects.
+
 ### Links
 
 **[techrul.github.io/links](https://techrul.github.io/links/)**: all my accounts in one place, with search.
