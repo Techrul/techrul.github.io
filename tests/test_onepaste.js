@@ -18,6 +18,13 @@ for (const a of apps) {
   }
   if (a.like) assert(by[a.like], `${a.id}: like → ${a.like} doesn't exist`);
 }
+// every icon belongs to an app, and every picture the page asks for exists
+const icons = JSON.parse(fs.readFileSync(path.join(__dirname, "../site/onepaste/icons.json"), "utf8")), from = JSON.parse(fs.readFileSync(path.join(__dirname, "../scripts/onepaste_icons.json"), "utf8"));
+for (const [id, v] of Object.entries(icons)) {
+  assert(by[id], "icon for an app that isn't listed: " + id);
+  assert(v !== 1 || fs.existsSync(path.join(__dirname, `../site/onepaste/icons/${id}.webp`)), "missing icon: " + id);
+}
+assert.deepStrictEqual(Object.keys(from).filter(i => icons[i] !== 1), [], "run scripts/onepaste_icons.py");
 // every system and tool works for every app
 for (const [s, S] of Object.entries(P.SYSTEMS)) for (const t of S.tools) {
   const r = P.build(apps, s, t);

@@ -99,7 +99,7 @@ The short version of where the numbers come from and the choices behind them. Th
 
 - No analytics, ads, cookies, accounts or tracking. The site doesn't collect anything about you.
 - A few settings (theme, chosen systems, the inactivity toggle) are saved in your own browser's local storage and never leave it.
-- Two pages load something from another site: the homepage asks PyPI for the latest snackutils version, and the PvP page loads my skin picture from mc-heads.net. Those sites see your IP address like any website would. Everything else (fonts, logos, photos, data) is served from this site.
+- Three pages load something from another site: the weather page asks Open-Meteo for the forecast and place names, the homepage asks PyPI for the latest snackutils version, and the PvP page loads my skin picture from mc-heads.net. Those sites see your IP address like any website would. Everything else (fonts, logos, photos, data) is served from this site.
 - The site is hosted on GitHub Pages, which keeps its own server logs ([GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)).
 
 ## How this site is made (AI disclosure)
@@ -133,7 +133,7 @@ The short version of where the numbers come from and the choices behind them. Th
 | CS2 rankings, records and stats | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), like the Liquipedia data they're built from (credited on every CS2 page) |
 | Prize money (Wikipedia) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), credited on the pages that show it |
 | Trophy photos (Wikimedia Commons) | Each photo's own license, credited on its tournament page |
-| Team logos, PVPHQ and mcpvp logos | Their owners' trademarks, shown small to identify them. Not licensed by me |
+| Team logos, PVPHQ and mcpvp logos, app icons on OnePaste (sources in `scripts/onepaste_icons.json`) | Their owners' trademarks, shown small to identify them. Not licensed by me |
 | Official ATP ranking (ESPN), my PvP stats (PVPHQ, mcpvp) | Shown for reference with credit. Not licensed by me |
 
 Not affiliated with the ATP, TennisMyLife, ESPN, Valve, Liquipedia, HLTV, PVPHQ or mcpvp.
