@@ -8,7 +8,8 @@ const by = Object.fromEntries(apps.map(a => [a.id, a])), pick = (...ids) => ids.
 // the list itself
 assert.strictEqual(new Set(apps.map(a => a.id)).size, apps.length, "duplicate id");
 for (const a of apps) {
-  assert(Object.keys(a.pkg).length, a.id + " has no packages");
+  assert(Object.keys(a.pkg).length || a.site, a.id + " has no packages");
+  if (a.site) assert(/^https:\/\//.test(a.site) && a.why, a.id + ": a site needs https and a reason");
   for (const [l, v] of Object.entries(a.pkg)) {
     assert(P.LISTS[l], `${a.id}: unknown list ${l}`);
     if (typeof v === "object") for (const d of Object.keys(v)) assert(P.SYSTEMS[d] && P.SYSTEMS[d].tools.includes(l), `${a.id}: ${l} on ${d}?`);
@@ -17,6 +18,13 @@ for (const a of apps) {
   }
   if (a.like) assert(by[a.like], `${a.id}: like → ${a.like} doesn't exist`);
 }
+// every icon belongs to an app, and every picture the page asks for exists
+const icons = JSON.parse(fs.readFileSync(path.join(__dirname, "../site/onepaste/icons.json"), "utf8")), from = JSON.parse(fs.readFileSync(path.join(__dirname, "../scripts/onepaste_icons.json"), "utf8"));
+for (const [id, v] of Object.entries(icons)) {
+  assert(by[id], "icon for an app that isn't listed: " + id);
+  assert(v !== 1 || fs.existsSync(path.join(__dirname, `../site/onepaste/icons/${id}.webp`)), "missing icon: " + id);
+}
+assert.deepStrictEqual(Object.keys(from).filter(i => icons[i] !== 1), [], "run scripts/onepaste_icons.py");
 // every system and tool works for every app
 for (const [s, S] of Object.entries(P.SYSTEMS)) for (const t of S.tools) {
   const r = P.build(apps, s, t);
@@ -49,4 +57,9 @@ assert(/`rustup-init`/.test(steps("fedora", "dnf", "rust")) && /`rustup default 
 assert.strictEqual(steps("arch", "pacman", "kitty"), "");
 assert.deepStrictEqual(P.resolve(by.konsole, "windows", "winget"), {why: "Only test builds on Windows"});
 assert.deepStrictEqual(P.resolve(by.warp, "ubuntu", "apt"), {why: "Needs its own repo on Linux"});
+// only on its own site, except where a distro packages it
+assert.deepStrictEqual(P.resolve(by.resolve, "windows", "winget"), {why: "Only on Blackmagic’s site"});
+assert.deepStrictEqual(P.resolve(by.resolve, "arch", "paru"), {why: "Only on Blackmagic’s site"});
+assert.deepStrictEqual(cmd("cachyos", "pacman", "resolve", "godot"), ["sudo pacman -Syu --needed davinci-resolve godot"]);
+assert.deepStrictEqual(cmd("arch", "pacman", "blip"), ["flatpak install flathub net.blip.Blip"]);
 console.log(`onepaste: ${apps.length} apps ok`);
