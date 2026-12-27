@@ -8,7 +8,8 @@ const by = Object.fromEntries(apps.map(a => [a.id, a])), pick = (...ids) => ids.
 // the list itself
 assert.strictEqual(new Set(apps.map(a => a.id)).size, apps.length, "duplicate id");
 for (const a of apps) {
-  assert(Object.keys(a.pkg).length, a.id + " has no packages");
+  assert(Object.keys(a.pkg).length || a.site, a.id + " has no packages");
+  if (a.site) assert(/^https:\/\//.test(a.site) && a.why, a.id + ": a site needs https and a reason");
   for (const [l, v] of Object.entries(a.pkg)) {
     assert(P.LISTS[l], `${a.id}: unknown list ${l}`);
     if (typeof v === "object") for (const d of Object.keys(v)) assert(P.SYSTEMS[d] && P.SYSTEMS[d].tools.includes(l), `${a.id}: ${l} on ${d}?`);
@@ -49,4 +50,8 @@ assert(/`rustup-init`/.test(steps("fedora", "dnf", "rust")) && /`rustup default 
 assert.strictEqual(steps("arch", "pacman", "kitty"), "");
 assert.deepStrictEqual(P.resolve(by.konsole, "windows", "winget"), {why: "Only test builds on Windows"});
 assert.deepStrictEqual(P.resolve(by.warp, "ubuntu", "apt"), {why: "Needs its own repo on Linux"});
+// only on its own site, except where a distro packages it
+assert.deepStrictEqual(P.resolve(by.resolve, "windows", "winget"), {why: "Only on Blackmagic’s site"});
+assert.deepStrictEqual(P.resolve(by.resolve, "arch", "paru"), {why: "Only on Blackmagic’s site"});
+assert.deepStrictEqual(cmd("cachyos", "pacman", "resolve", "godot"), ["sudo pacman -Syu --needed davinci-resolve godot"]);
 console.log(`onepaste: ${apps.length} apps ok`);

@@ -205,6 +205,7 @@
     return '<label class="app' + (off ? " off" : sel[a.id] ? " on" : "") + '" data-id="' + a.id + '"><input type="checkbox"' + (off ? " disabled" : sel[a.id] ? " checked" : "") + ' aria-label="' + esc(a.name + (off ? " (" + r.why + ")" : r.direct ? "" : " (via " + via + ")")) + '">' +
       '<span class="ic" aria-hidden="true"' + (ic ? (dark(ic[0]) ? "" : ' style="--b:#' + ic[0] + '"') + '><svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="' + ic[1] + '"/></svg>' : ">" + esc(a.name.charAt(0).toUpperCase())) + "</span>" +
       '<span class="tx"><b>' + esc(a.name) + "</b><small>" + (off ? r.why : esc(a.desc)) + "</small>" +
+      (off && a.site ? '<a class="try" href="' + esc(a.site) + '" target="_blank" rel="noopener">Get it there ↗</a>' : "") +
       (like ? '<button type="button" class="try" data-try="' + like.id + '">Try ' + esc(like.name) + " instead</button>" : "") +
       (!off && !r.direct ? '<span class="via">via ' + via + "</span>" : "") + "</span>" +
       '<span class="ck" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="m2 6.5 2.7 2.7L10 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></label>';
@@ -230,7 +231,7 @@
           "<pre>" + esc(x.command) + '</pre><button type="button" class="cp">' + COPY + "<span>Copy" + (b.blocks.length > 1 ? " " + M.name + " command" : "") + "</span></button>" +
           x.after.map(function (t) { return '<p class="after">' + note(t) + "</p>"; }).join("") + "</div>";
       }).join("") +
-      (b.skipped.length ? '<p class="skip">Left out: ' + b.skipped.map(function (s) { return esc(s.app.name) + " (" + s.why.toLowerCase().replace(/linux/, "Linux").replace(/macos/, "macOS").replace(/windows/, "Windows").replace(/flatpak/, "Flatpak").replace(/aur/, "AUR").replace(/homebrew/, "Homebrew").replace(/scoop/, "Scoop").replace(/chocolatey/, "Chocolatey") + ")"; }).join(", ") + "</p>" : "") +
+      (b.skipped.length ? '<p class="skip">Left out: ' + b.skipped.map(function (s) { return esc(s.app.name) + " (" + s.why.charAt(0).toLowerCase() + s.why.slice(1) + ")"; }).join(", ") + "</p>" : "") +
       (n || b.skipped.length ? '<div class="acts"><button type="button" id="link">Copy link to this setup</button><button type="button" id="clear">Clear</button></div>' : "");
     $("jump").hidden = !n; $("jump").textContent = "Get the command (" + n + (n === 1 ? " app)" : " apps)");
   }
