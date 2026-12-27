@@ -57,8 +57,10 @@ assert(/`rustup-init`/.test(steps("fedora", "dnf", "rust")) && /`rustup default 
 assert.strictEqual(steps("arch", "pacman", "kitty"), "");
 assert.deepStrictEqual(P.resolve(by.konsole, "windows", "winget"), {why: "Only test builds on Windows"});
 assert.deepStrictEqual(P.resolve(by.warp, "ubuntu", "apt"), {why: "Needs its own repo on Linux"});
-// only on its own site, except where a distro packages it
+// only on its own site, except where a distro packages it (the page hides it everywhere else)
 assert.deepStrictEqual(P.resolve(by.resolve, "windows", "winget"), {why: "Only on Blackmagic’s site"});
 assert.deepStrictEqual(P.resolve(by.resolve, "arch", "paru"), {why: "Only on Blackmagic’s site"});
 assert.deepStrictEqual(cmd("cachyos", "pacman", "resolve", "godot"), ["sudo pacman -Syu --needed davinci-resolve godot"]);
+assert(by.resolve.hide);
+assert.deepStrictEqual(cmd("arch", "pacman", "blip"), ["flatpak install flathub net.blip.Blip"]);
 console.log(`onepaste: ${apps.length} apps ok`);

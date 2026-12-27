@@ -192,10 +192,11 @@
     if (linux) pills($("distro"), distros, sys, function (k) { return P.SYSTEMS[k].name; }, setSys);
     pills($("pm"), S.tools, tool, function (k) { return P.TOOLS[k].name; }, setTool);
     $("mhint").innerHTML = [S.hint, T.hint, T.setup ? 'Don’t have it? <a href="' + T.setup + '" target="_blank" rel="noopener">Get ' + T.name + "</a>." : ""].filter(Boolean).join(" ");
-    var cats = [];
-    apps.forEach(function (a) { if (cats.indexOf(a.cat) < 0) cats.push(a.cat); });
+    // "hide" apps only show up where they can be installed, instead of greyed out everywhere else
+    var cats = [], shown = apps.filter(function (a) { return !a.hide || P.resolve(a, sys, tool).list; });
+    shown.forEach(function (a) { if (cats.indexOf(a.cat) < 0) cats.push(a.cat); });
     $("list").innerHTML = cats.map(function (c) {
-      return '<section class="cat"><h2>' + esc(c) + '</h2><div class="apps">' + apps.filter(function (a) { return a.cat === c; }).map(card).join("") + "</div></section>";
+      return '<section class="cat"><h2>' + esc(c) + '</h2><div class="apps">' + shown.filter(function (a) { return a.cat === c; }).map(card).join("") + "</div></section>";
     }).join("") + '<p id="nohit" hidden>No app by that name yet.</p>';
     filter(); out();
   }
@@ -275,6 +276,12 @@
     filter();
     var over = barHeight() + 6 - $("list").getBoundingClientRect().top;
     if (over > 0) window.scrollBy(0, -over);
+  });
+  // Ctrl+F goes to the search box. Pressing it again there opens the browser's own search
+  document.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "f" && document.activeElement !== $("q")) {
+      e.preventDefault(); $("q").focus(); $("q").select();
+    }
   });
   // the command panel sits right under the pinned bar, whatever height that is
   function barHeight() { return ($("find").offsetHeight || $("opq").offsetHeight); }

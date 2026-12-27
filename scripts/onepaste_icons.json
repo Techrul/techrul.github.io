@@ -43,7 +43,6 @@
   "godot": ["homarr-labs/dashboard-icons", "svg/godot.svg"],
   "orcaslicer": ["homarr-labs/dashboard-icons", "png/orcaslicer.png"],
   "blockbench": ["JannisX11/blockbench", "icon.png"],
-  "artcraft": ["storytold/artcraft", "crates/desktop/artcraft/icons/icon.png"],
   "craftlauncher": ["storytold/craft-launcher", "assets/app-icon/artcraft-launcher.svg"],
   "sharex": ["ShareX/ShareX", "ShareX/ShareX_Icon.ico"],
   "flameshot": ["flameshot-org/flameshot", "data/img/app/flameshot.svg"],
