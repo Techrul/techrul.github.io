@@ -5076,6 +5076,10 @@
 "src_dark": "https://liquipedia.net/commons/images/thumb/9/9a/Redemption_eSports_POA_allmode.png/304px-Redemption_eSports_POA_allmode.png"
 },
 "rejected": {
+"checked": "2026-12-27",
+"dark": null,
+"got": "https://liquipedia.net/commons/images/thumb/a/ae/Rejected_allmode.png/400px-Rejected_allmode.png|https://liquipedia.net/commons/images/thumb/a/ae/Rejected_allmode.png/400px-Rejected_allmode.png",
+"light": "rejected.png",
 "name": "Rejected",
 "src": "https://liquipedia.net/commons/images/thumb/a/ae/Rejected_allmode.png/400px-Rejected_allmode.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/a/ae/Rejected_allmode.png/400px-Rejected_allmode.png"
