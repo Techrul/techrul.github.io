@@ -5,7 +5,7 @@
     python3 scripts/onepaste_icons.py vlc obs    # these again
 
 onepaste_icons.json says where each icon comes from, as [GitHub repo, file]: the app's own repo where possible, otherwise
-an icon collection. The icons are only cropped and resized. Logos that are a single dark colour would vanish on the dark
+an icon collection, or [null, file] for one saved in this repo. The icons are only cropped and resized. Logos that are a single dark colour would vanish on the dark
 themes, so those are shapes in site/onepaste/icons.json (from Simple Icons) instead. Apps in neither show a letter.
 """
 import base64
@@ -25,6 +25,8 @@ SIZE = 84  # shown at 30 px, so this stays sharp on phones
 
 
 def fetch(repo, path, tmp):
+    if repo is None:
+        return (ROOT / path).read_bytes()
     d = pathlib.Path(tmp) / repo.replace("/", "__")
     if not d.exists():  # file names only; the icon itself is downloaded by "git show"
         subprocess.run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout", f"https://github.com/{repo}.git", str(d)], check=True)

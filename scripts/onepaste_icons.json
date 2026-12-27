@@ -60,6 +60,7 @@
   "protonvpn": ["homarr-labs/dashboard-icons", "svg/proton-vpn.svg"],
   "wireguard": ["homarr-labs/dashboard-icons", "svg/wireguard.svg"],
   "sherlock": ["sherlock-project/sherlock", "docs/images/sherlock-logo.png"],
+  "blip": [null, "scripts/onepaste_icons/blip.png"],
   "localsend": ["selfhst/icons", "svg/localsend.svg"],
   "syncthing": ["homarr-labs/dashboard-icons", "svg/syncthing.svg"],
   "qbittorrent": ["homarr-labs/dashboard-icons", "svg/qbittorrent.svg"],
