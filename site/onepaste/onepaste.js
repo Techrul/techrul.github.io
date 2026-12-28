@@ -25,9 +25,9 @@
     apt: {name: "apt", from: ["apt", "flatpak", "pipx"], hint: ""},
     dnf: {name: "dnf", from: ["dnf", "flatpak", "pipx"], hint: ""},
     zypper: {name: "zypper", from: ["zypper", "flatpak", "pipx"], hint: ""},
-    pacman: {name: "pacman", from: ["pacman", "flatpak", "pipx"], hint: "Only official packages. Pick yay or paru to use the AUR too."},
-    yay: {name: "yay", from: ["pacman", "aur", "flatpak", "pipx"], hint: "Official packages and the AUR in one command. AUR packages are made by users, so give them a quick look first.", setup: "https://github.com/Jguer/yay#installation"},
-    paru: {name: "paru", from: ["pacman", "aur", "flatpak", "pipx"], hint: "Official packages and the AUR in one command. AUR packages are made by users, so give them a quick look first.", setup: "https://github.com/Morganamilo/paru#installation"},
+    pacman: {name: "pacman", from: ["pacman", "flatpak", "pipx"], hint: "Official packages only, unless an app needs something else. Pick yay or paru to use the AUR for everything."},
+    yay: {name: "yay", from: ["pacman", "aur", "flatpak", "pipx"], hint: "Official packages and the AUR in one command. AUR packages are made by users, so give them a quick look first.", also: "It installs from the AUR. Packages there can be made by anyone, so give them a quick look first.", setup: "https://github.com/Jguer/yay#installation"},
+    paru: {name: "paru", from: ["pacman", "aur", "flatpak", "pipx"], hint: "Official packages and the AUR in one command. AUR packages are made by users, so give them a quick look first.", also: "It installs from the AUR. Packages there can be made by anyone, so give them a quick look first.", setup: "https://github.com/Morganamilo/paru#installation"},
     flatpak: {name: "Flatpak", from: ["flatpak", "pipx"], hint: "Apps come from Flathub.", setup: "https://flathub.org/setup"},
     pipx: {name: "pipx", from: ["pipx"], hint: "It installs Python tools.", setup: "https://pipx.pypa.io/"}
   };
@@ -36,9 +36,20 @@
   // a package name is one string for every distro, or an object listing only the distros that have it
   function pkg(app, list, sys) { var v = app.pkg[list]; return v && typeof v === "object" ? v[sys] : v; }
 
-  // where an app comes from on this system with this tool: {list, direct} or {why} when it can't be installed
-  function resolve(app, sys, tool) {
-    var T = TOOLS[tool], hit = T.from.filter(function (l) { return pkg(app, l, sys); })[0];
+  // every package list that has this app on this system
+  function ways(app, sys) {
+    var all = [];
+    SYSTEMS[sys].tools.forEach(function (t) { TOOLS[t].from.forEach(function (l) { if (all.indexOf(l) < 0 && pkg(app, l, sys)) all.push(l); }); });
+    return all;
+  }
+
+  // where an app comes from on this system with this tool: {list, direct} or {why} when it can't be installed.
+  // want: a list picked for this app by hand. app.prefer: a list to use before the fallbacks, for when the app's own
+  // makers publish it there (Blip in the AUR) and you haven't asked for Flatpak
+  function resolve(app, sys, tool, want) {
+    var T = TOOLS[tool], can = ways(app, sys), hit = T.from.filter(function (l) { return pkg(app, l, sys); })[0];
+    if (hit !== T.from[0] && tool !== "flatpak" && can.indexOf(app.prefer) >= 0) hit = app.prefer;
+    if (can.indexOf(want) >= 0) hit = want;
     if (hit) return {list: hit, direct: hit === T.from[0]};
     if (SYSTEMS[sys].tools.indexOf("yay") >= 0 && app.pkg.aur && tool === "pacman") return {why: "Only in the AUR"};
     var os = SYSTEMS[sys].os;
@@ -68,23 +79,29 @@
     if (tool === "flatpak") return "flatpak install flathub " + names.join(" ");
   }
 
-  // ticked apps -> {blocks: [{tool, apps, command, after}] (your tool first; after: steps to do once it's installed), skipped: [{app, why}]}
-  function build(apps, sys, tool) {
+  // ticked apps -> {blocks: [{tool, apps, command, after, missing}], skipped: [{app, why}]}. Your tool's block comes first.
+  // after: steps to do once it's installed. missing: your tool has none of these apps (so they weren't moved by choice).
+  // want: {app id: list} picked by hand. helper: what installs from the AUR when your tool can't
+  function build(apps, sys, tool, want, helper) {
     var by = {}, order = [], skipped = [];
-    TOOLS[tool].from.forEach(function (l) { var t = runs(l, tool); if (order.indexOf(t) < 0) order.push(t); });
+    TOOLS[tool].from.concat(Object.keys(LISTS)).forEach(function (l) { var t = runs(l, tool, helper); if (order.indexOf(t) < 0) order.push(t); });
     apps.forEach(function (a) {
-      var r = resolve(a, sys, tool);
+      var r = resolve(a, sys, tool, want && want[a.id]);
       if (!r.list) return skipped.push({app: a, why: r.why});
-      var t = runs(r.list, tool);
+      var t = runs(r.list, tool, helper);
       (by[t] = by[t] || []).push({app: a, name: pkg(a, r.list, sys), after: a.after && (a.after[r.list] || a.after[SYSTEMS[sys].os])});
     });
     return {skipped: skipped, blocks: order.filter(function (t) { return by[t]; }).map(function (t) {
-      return {tool: t, apps: by[t].map(function (x) { return x.app; }), command: command(t, by[t].map(function (x) { return x.name; })), after: by[t].map(function (x) { return x.after; }).filter(Boolean)};
+      return {tool: t, apps: by[t].map(function (x) { return x.app; }), command: command(t, by[t].map(function (x) { return x.name; })), after: by[t].map(function (x) { return x.after; }).filter(Boolean),
+        missing: by[t].every(function (x) { return !ways(x.app, sys).some(function (l) { return runs(l, tool, helper) === tool; }); })};
     })};
   }
   // which tool installs from a list: yay and paru handle both pacman's packages and the AUR
-  function runs(list, tool) { return list === "aur" || (list === "pacman" && (tool === "yay" || tool === "paru")) ? tool : list; }
+  function runs(list, tool, helper) {
+    var h = tool === "yay" || tool === "paru";
+    return list === "aur" ? (h ? tool : helper || "yay") : list === "pacman" && h ? tool : list;
+  }
 
-  var api = {SYSTEMS: SYSTEMS, TOOLS: TOOLS, LISTS: LISTS, pkg: pkg, resolve: resolve, command: command, build: build};
+  var api = {SYSTEMS: SYSTEMS, TOOLS: TOOLS, LISTS: LISTS, pkg: pkg, ways: ways, runs: runs, resolve: resolve, command: command, build: build};
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.OnePaste = api;
 })(this);

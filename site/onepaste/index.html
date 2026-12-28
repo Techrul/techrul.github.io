@@ -60,6 +60,16 @@
 .app.off .ck{visibility:hidden}
 .app.off input{pointer-events:none}
 .app .try{position:relative;font:inherit;font-size:.76rem;font-weight:600;padding:0;border:0;background:none;color:var(--ink);text-align:left;text-decoration:underline;cursor:pointer}
+.app button.via{position:relative;font-family:inherit;border:0;cursor:pointer}
+.more{position:relative;flex:none;width:26px;height:30px;margin:0 -8px 0 -6px;padding:0;border:0;border-radius:8px;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.more:hover,.more[aria-expanded="true"]{color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.ways{position:absolute;z-index:30;box-sizing:border-box;width:320px;max-width:calc(100vw - 24px);padding:6px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.ways p{margin:4px 8px 6px;color:var(--muted);font-size:.8rem}
+.ways button,.ways a{display:block;box-sizing:border-box;width:100%;padding:8px 10px;border:0;border-radius:9px;background:none;color:var(--ink);font:inherit;font-size:.9rem;font-weight:700;text-align:left;text-decoration:none;cursor:pointer}
+.ways button:hover,.ways a:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.ways button[aria-pressed="true"]{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.ways i{float:right;font-style:normal;font-weight:500;font-size:.76rem;color:var(--muted)}
+.ways code{display:block;margin-top:2px;color:var(--muted);font:.76rem/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 .opout{position:sticky;top:calc(var(--find,64px) + 6px);border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:16px;max-height:calc(100vh - var(--find,64px) - 22px);overflow-y:auto}
 .opout h2{margin:0 0 2px;font-size:1.15rem}
 .opout .none{color:var(--muted);margin:6px 0 0}
@@ -181,7 +191,11 @@
     });
   }
   function setSys(k) { sys = k; if (P.SYSTEMS[k].os === "linux") prefs.distro = k; pickTool(); remember(); draw(); }
-  function setTool(k) { tool = k; remember(); draw(); }
+  function setTool(k) { tool = k; if (k === "yay" || k === "paru") prefs.helper = k; remember(); draw(); }
+  // install methods picked by hand, for this system: {app id: list}
+  function mine() { return (prefs.via || {})[sys] || {}; }
+  function helper() { return prefs.helper === "paru" ? "paru" : "yay"; }
+  function listName(l) { return l === "aur" ? "AUR" : P.TOOLS[l].name; }
   function draw() {
     var S = P.SYSTEMS[sys], T = P.TOOLS[tool], linux = S.os === "linux";
     var distros = Object.keys(P.SYSTEMS).filter(function (k) { return P.SYSTEMS[k].os === "linux"; });
@@ -191,7 +205,8 @@
     $("dbox").hidden = !linux;
     if (linux) pills($("distro"), distros, sys, function (k) { return P.SYSTEMS[k].name; }, setSys);
     pills($("pm"), S.tools, tool, function (k) { return P.TOOLS[k].name; }, setTool);
-    $("mhint").innerHTML = [S.hint, T.hint, T.setup ? 'Don’t have it? <a href="' + T.setup + '" target="_blank" rel="noopener">Get ' + T.name + "</a>." : ""].filter(Boolean).join(" ");
+    $("mhint").innerHTML = [S.hint, T.hint, T.setup ? 'Don’t have it? <a href="' + T.setup + '" target="_blank" rel="noopener">Get ' + T.name + "</a>." : "", S.tools.length > 1 ? "The arrow on an app shows other ways to install it." : ""].filter(Boolean).join(" ");
+    closeWays();
     var cats = [];
     apps.forEach(function (a) { if (cats.indexOf(a.cat) < 0) cats.push(a.cat); });
     $("list").innerHTML = cats.map(function (c) {
@@ -202,13 +217,15 @@
   // near-black logos would vanish on the dark themes, so those use the theme's grey
   function dark(h) { return Math.max(parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4), 16)) < 70; }
   function card(a) {
-    var r = P.resolve(a, sys, tool), ic = icons[a.id], off = !r.list, via = r.list === "aur" ? "AUR" : r.list && P.TOOLS[r.list].name, like = off && a.like && P.resolve(byId[a.like], sys, tool).list ? byId[a.like] : null;
+    var r = P.resolve(a, sys, tool, mine()[a.id]), ic = icons[a.id], off = !r.list, via = r.list && listName(r.list), ways = P.ways(a, sys).length, many = ways > 1 || (off && ways), like = off && a.like && P.resolve(byId[a.like], sys, tool).list ? byId[a.like] : null;
     return '<label class="app' + (off ? " off" : sel[a.id] ? " on" : "") + '" data-id="' + a.id + '"><input type="checkbox"' + (off ? " disabled" : sel[a.id] ? " checked" : "") + ' aria-label="' + esc(a.name + (off ? " (" + r.why + ")" : r.direct ? "" : " (via " + via + ")")) + '">' +
       (ic === 1 ? '<img class="pic" src="icons/' + a.id + '.webp" width="30" height="30" alt="" loading="lazy">' : '<span class="ic" aria-hidden="true"' + (ic ? (dark(ic[0]) ? "" : ' style="--b:#' + ic[0] + '"') + '><svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="' + ic[1] + '"/></svg>' : ">" + esc(a.name.charAt(0).toUpperCase())) + "</span>") +
       '<span class="tx"><b>' + esc(a.name) + "</b><small>" + (off ? r.why : esc(a.desc)) + "</small>" +
       (off && a.site ? '<a class="try" href="' + esc(a.site) + '" target="_blank" rel="noopener">Get it there ↗</a>' : "") +
       (like ? '<button type="button" class="try" data-try="' + like.id + '">Try ' + esc(like.name) + " instead</button>" : "") +
-      (!off && !r.direct ? '<span class="via">via ' + via + "</span>" : "") + "</span>" +
+      (off && ways ? '<button type="button" class="try" data-ways>' + (ways > 1 ? "Other ways to install" : P.ways(a, sys)[0] === "aur" ? "Install from the AUR" : "Install with " + listName(P.ways(a, sys)[0])) + "</button>" : "") +
+      (!off && !r.direct ? many ? '<button type="button" class="via" data-ways aria-label="' + esc(a.name + " installs via " + via + ". See other ways") + '">via ' + via + "</button>" : '<span class="via">via ' + via + "</span>" : "") + "</span>" +
+      (many && !off ? '<button type="button" class="more" data-ways aria-expanded="false" title="Other ways to install" aria-label="Other ways to install ' + esc(a.name) + '"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m2.500 4.500 3.500 3.500 3.500-3.500" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : "") +
       '<span class="ck" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="m2 6.5 2.7 2.7L10 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></label>';
   }
   function toggle(id, on) {
@@ -222,13 +239,13 @@
   // `code` in a note from apps.json
   function note(t) { return esc(t).replace(/`([^`]+)`/g, "<code>$1</code>"); }
   function out() {
-    var b = P.build(picked(), sys, tool), n = b.blocks.reduce(function (t, x) { return t + x.apps.length; }, 0);
+    var b = P.build(picked(), sys, tool, mine(), helper()), n = b.blocks.reduce(function (t, x) { return t + x.apps.length; }, 0);
     $("out").innerHTML = "<h2>" + (n ? n + (n === 1 ? " app" : " apps") : "Your command") + "</h2>" + (n ? "" : '<p class="none">Tick some apps and it shows up here.</p>') +
       b.blocks.map(function (x) {
         var M = P.TOOLS[x.tool], main = x.tool === tool, snaps = sys === "ubuntu" && x.tool === "apt" ? x.apps.filter(function (a) { return a.snap; }) : [];
-        return '<div class="blk"><h3>' + (main ? M.name : (b.blocks[0].tool === tool ? "Then with " : "With ") + M.name) + "</h3>" + (main ? "" : "<p>" + esc(x.apps.map(function (a) { return a.name; }).join(", ")) + (x.apps.length === 1 ? " isn’t" : " aren’t") + " in " + (tool === "yay" || tool === "paru" ? "pacman or the AUR" : P.TOOLS[tool].name) + ". " + M.hint +
+        return '<div class="blk"><h3>' + (main ? M.name : (b.blocks[0].tool === tool ? "Then with " : "With ") + M.name) + "</h3>" + (main ? "" : "<p>" + (x.missing ? "" : "For ") + esc(x.apps.map(function (a) { return a.name; }).join(", ")) + (x.missing ? (x.apps.length === 1 ? " isn’t" : " aren’t") + " in " + (tool === "yay" || tool === "paru" ? "pacman or the AUR" : P.TOOLS[tool].name) : "") + ". " + (M.also || M.hint) +
           (M.setup ? ' <a href="' + M.setup + '" target="_blank" rel="noopener">Get ' + M.name + "</a> first if you don’t have it." : "") + "</p>") +
-          (snaps.length ? "<p>On Ubuntu, apt gives you the Snap version of " + snaps.map(function (a) { return a.name; }).join(" and ") + ". Pick Flatpak above if you’d rather skip Snap.</p>" : "") +
+          (snaps.length ? "<p>On Ubuntu, apt gives you the Snap version of " + snaps.map(function (a) { return a.name; }).join(" and ") + ". If you’d rather skip Snap, switch to Flatpak with the arrow on the app.</p>" : "") +
           "<pre>" + esc(x.command) + '</pre><button type="button" class="cp">' + COPY + "<span>Copy" + (b.blocks.length > 1 ? " " + M.name + " command" : "") + "</span></button>" +
           x.after.map(function (t) { return '<p class="after">' + note(t) + "</p>"; }).join("") + "</div>";
       }).join("") +
@@ -260,10 +277,41 @@
 
   $("list").addEventListener("change", function (e) { var l = e.target.closest(".app"); if (l) toggle(l.dataset.id, e.target.checked); });
   $("list").addEventListener("click", function (e) {
-    var t = e.target.closest("[data-try]"); if (!t) return;
+    var w = e.target.closest("[data-ways]"), t = e.target.closest("[data-try]");
+    if (w) { e.preventDefault(); e.stopPropagation(); return openWays(w); }
+    if (!t) return;
     e.preventDefault(); $("q").value = ""; filter(); toggle(t.dataset.try, true);
     var el = document.querySelector('.app[data-id="' + t.dataset.try + '"]'); el.scrollIntoView({block: "center"}); el.querySelector("input").focus();
   });
+  // the little menu with every way to install one app
+  var menu = null, from = null;
+  function closeWays(back) { if (!menu) return; menu.remove(); menu = null; if (from.hasAttribute("aria-expanded")) from.setAttribute("aria-expanded", "false"); if (back) from.focus(); }
+  function openWays(btn) {
+    var again = menu && from === btn;
+    closeWays(); if (again) return;
+    var id = btn.closest(".app").dataset.id, a = byId[id], auto = P.resolve(a, sys, tool).list, now = P.resolve(a, sys, tool, mine()[id]).list;
+    from = btn; menu = document.createElement("div"); menu.className = "ways"; menu.setAttribute("role", "group"); menu.setAttribute("aria-label", "Ways to install " + a.name);
+    menu.innerHTML = "<p>Ways to install " + esc(a.name) + "</p>" + P.ways(a, sys).map(function (l) {
+      var t = P.runs(l, tool, helper());
+      return '<button type="button" data-l="' + l + '" aria-pressed="' + (l === now) + '">' + (l === auto ? "<i>Picked for you</i>" : "") + listName(l) + (l === "aur" ? " with " + t : "") + "<code>" + esc(P.command(t, [P.pkg(a, l, sys)])) + "</code></button>";
+    }).join("") + (a.site ? '<a href="' + esc(a.site) + '" target="_blank" rel="noopener">Their website ↗</a>' : "");
+    document.body.appendChild(menu);
+    var b = btn.getBoundingClientRect(), wide = document.documentElement.clientWidth, h = menu.offsetHeight, up = b.bottom + h + 12 > window.innerHeight && b.top - h - 6 > barHeight();
+    menu.style.left = Math.max(12, Math.min(b.right - menu.offsetWidth, wide - menu.offsetWidth - 12)) + window.scrollX + "px";
+    menu.style.top = (up ? b.top - h - 6 : b.bottom + 6) + window.scrollY + "px";
+    if (btn.hasAttribute("aria-expanded")) btn.setAttribute("aria-expanded", "true");
+    menu.addEventListener("click", function (e) {
+      var c = e.target.closest("[data-l]"); if (!c) return;
+      prefs.via = prefs.via || {}; var m = prefs.via[sys] = prefs.via[sys] || {};
+      if (c.dataset.l === auto) delete m[id]; else m[id] = c.dataset.l;
+      closeWays(); sel[id] = 1; remember(); save(); draw();
+      var el = document.querySelector('.app[data-id="' + id + '"] [data-ways]'); if (el) el.focus({preventScroll: true});
+    });
+    (menu.querySelector('[aria-pressed="true"]') || menu.querySelector("button")).focus({preventScroll: true});
+  }
+  document.addEventListener("click", function (e) { if (menu && !menu.contains(e.target)) closeWays(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeWays(true); });
+  window.addEventListener("resize", function () { closeWays(); });
   $("out").addEventListener("click", function (e) {
     var cp = e.target.closest(".cp");
     if (cp) { var pre = cp.previousElementSibling; copy(cp, pre.textContent, pre); }

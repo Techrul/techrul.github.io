@@ -16,6 +16,7 @@ for (const a of apps) {
     for (const n of typeof v === "object" ? Object.values(v) : [v])
       assert(/^[A-Za-z0-9@._+:\/-]+$/.test(n), `${a.id}: ${n} isn't safe to put in a command`);  // pasted into a shell
   }
+  if (a.prefer) assert(a.pkg[a.prefer], a.id + ": prefers a list it isn't in");
   if (a.like) assert(by[a.like], `${a.id}: like → ${a.like} doesn't exist`);
 }
 // every icon belongs to an app, and every picture the page asks for exists
@@ -61,6 +62,17 @@ assert.deepStrictEqual(P.resolve(by.warp, "ubuntu", "apt"), {why: "Needs its own
 assert.deepStrictEqual(P.resolve(by.resolve, "windows", "winget"), {why: "Only on Blackmagic’s site"});
 assert.deepStrictEqual(P.resolve(by.resolve, "arch", "paru"), {why: "Only on Blackmagic’s site"});
 assert.deepStrictEqual(cmd("cachyos", "pacman", "resolve", "godot"), ["sudo pacman -Syu --needed davinci-resolve godot"]);
-assert.deepStrictEqual(cmd("arch", "pacman", "blip"), ["flatpak install flathub net.blip.Blip"]);
+// Blip's makers publish it in the AUR, so Arch uses that even with pacman picked; other distros and Flatpak users don't
+assert.deepStrictEqual(cmd("arch", "pacman", "blip", "git"), ["sudo pacman -Syu --needed git", "yay -Syu --needed blipnet"]);
+assert.deepStrictEqual(cmd("arch", "flatpak", "blip"), ["flatpak install flathub net.blip.Blip"]);
+assert.deepStrictEqual(cmd("fedora", "dnf", "blip"), ["flatpak install flathub net.blip.Blip"]);
+// picking a method for one app by hand
+const by_hand = (s, t, want, helper, ...ids) => P.build(pick(...ids), s, t, want, helper).blocks;
+assert.deepStrictEqual(by_hand("arch", "pacman", {blip: "flatpak"}, "", "blip").map(b => b.command), ["flatpak install flathub net.blip.Blip"]);
+assert.deepStrictEqual(by_hand("arch", "pacman", {chrome: "aur"}, "paru", "chrome").map(b => b.command), ["paru -Syu --needed google-chrome"]);
+assert.deepStrictEqual(by_hand("windows", "winget", {vlc: "scoop"}, "", "firefox", "vlc").map(b => [b.tool, b.missing]), [["winget", false], ["scoop", false]]);
+assert.deepStrictEqual(by_hand("ubuntu", "flatpak", {git: "apt"}, "", "git").map(b => b.command), ["sudo apt update && sudo apt install git"]);
+assert.deepStrictEqual(P.resolve(by.git, "ubuntu", "apt", "scoop"), {list: "apt", direct: true});  // a choice that isn't possible here
+assert.deepStrictEqual(P.ways(by.blip, "arch"), ["flatpak", "aur"]);
 assert.deepStrictEqual(cmd("arch", "yay", "blip", "git"), ["yay -Syu --needed blipnet git"]);
 console.log(`onepaste: ${apps.length} apps ok`);
