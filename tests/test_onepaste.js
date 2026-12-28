@@ -62,4 +62,5 @@ assert.deepStrictEqual(P.resolve(by.resolve, "windows", "winget"), {why: "Only o
 assert.deepStrictEqual(P.resolve(by.resolve, "arch", "paru"), {why: "Only on Blackmagic’s site"});
 assert.deepStrictEqual(cmd("cachyos", "pacman", "resolve", "godot"), ["sudo pacman -Syu --needed davinci-resolve godot"]);
 assert.deepStrictEqual(cmd("arch", "pacman", "blip"), ["flatpak install flathub net.blip.Blip"]);
+assert.deepStrictEqual(cmd("arch", "yay", "blip", "git"), ["yay -Syu --needed blipnet git"]);
 console.log(`onepaste: ${apps.length} apps ok`);
