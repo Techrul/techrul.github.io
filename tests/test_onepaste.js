@@ -14,7 +14,7 @@ for (const a of apps) {
   for (const u of [a.web, a.src]) assert(!u || /^https:\/\/[^\s"<>]+$/.test(u), `${a.id}: ${u}`);
   for (const [l, v] of Object.entries(a.pkg)) {
     assert(P.LISTS[l], `${a.id}: unknown list ${l}`);
-    if (typeof v === "object") for (const d of Object.keys(v)) assert(P.SYSTEMS[d] && P.SYSTEMS[d].tools.includes(l), `${a.id}: ${l} on ${d}?`);
+    if (typeof v === "object") for (const d of Object.keys(v)) assert(P.SYSTEMS[d] && P.SYSTEMS[d].tools.some(t => P.TOOLS[t].from.includes(l)), `${a.id}: ${l} on ${d}?`);
     for (const n of typeof v === "object" ? Object.values(v) : [v])
       assert(/^[A-Za-z0-9@._+:\/-]+$/.test(n), `${a.id}: ${n} isn't safe to put in a command`);  // pasted into a shell
   }
@@ -57,6 +57,12 @@ assert.deepStrictEqual(cmd("debian", "apt", "firefox"), ["sudo apt update && sud
 assert.deepStrictEqual(cmd("arch", "paru", "firefox", "zen"), ["paru -Syu --needed firefox zen-browser-bin"]);
 assert.deepStrictEqual(cmd("arch", "pacman", "firefox", "zen"), ["sudo pacman -Syu --needed firefox", "flatpak install flathub app.zen_browser.zen"]);
 assert.deepStrictEqual(cmd("cachyos", "pacman", "firefox", "zen"), ["sudo pacman -Syu --needed firefox zen-browser-bin"]);
+// in Ubuntu 26.04's apt but not 24.04's: its own command, so it can't break the main one, and Flatpak comes first
+assert.deepStrictEqual(cmd("ubuntu", "apt", "starship", "git"), ["sudo apt update && sudo apt install git", "sudo apt update && sudo apt install starship"]);
+assert.deepStrictEqual(cmd("debian", "apt", "starship", "git"), ["sudo apt update && sudo apt install starship git"].map(c => c.replace("starship git", pick("starship", "git").map(a => P.pkg(a, "apt", "debian")).join(" "))));
+assert.deepStrictEqual(P.resolve(by.prism, "ubuntu", "apt"), {list: "flatpak", direct: false});
+assert.deepStrictEqual(P.resolve(by.starship, "mint", "apt"), {why: "Not in apt"});
+for (const a of apps) assert(!(P.pkg(a, "aptnew", "ubuntu") && P.pkg(a, "apt", "ubuntu")), a.id + ": in both apt and aptnew");
 // pipx is the last fallback everywhere, and some apps need a step afterwards or have their own reason for being left out
 assert.deepStrictEqual(cmd("windows", "winget", "sherlock"), ["pipx install sherlock-project"]);
 assert.deepStrictEqual(cmd("arch", "yay", "kitty", "sherlock"), ["yay -Syu --needed kitty", "pipx install sherlock-project"]);

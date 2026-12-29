@@ -230,7 +230,7 @@
       (off && a.site ? '<a class="try" href="' + esc(a.web) + '" target="_blank" rel="noopener">Get it there ↗</a>' : "") +
       (like ? '<button type="button" class="try" data-try="' + like.id + '">Try ' + esc(like.name) + " instead</button>" : "") +
       (off && ways ? '<button type="button" class="try" data-ways>' + (ways > 1 ? "Other ways to install" : P.ways(a, sys)[0] === "aur" ? "Install from the AUR" : "Install with " + listName(P.ways(a, sys)[0])) + "</button>" : "") +
-      (!off && !r.direct ? '<button type="button" class="via" data-ways aria-label="' + esc(a.name + " installs via " + via + ". See other ways") + '">via ' + via + "</button>" : "") + "</span>" +
+      (!off && !r.direct ? '<button type="button" class="via" data-ways aria-label="' + esc(a.name + " installs via " + via + ". See other ways") + '">' + (P.TOOLS[r.list] && P.TOOLS[r.list].needs ? "Ubuntu 26.04+" : "via " + via) + "</button>" : "") + "</span>" +
       ('<button type="button" class="more" data-ways aria-expanded="false" title="Install options and links" aria-label="Install options and links for ' + esc(a.name) + '"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m2.500 4.500 3.500 3.500 3.500-3.500" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button>') +
       '<span class="ck" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="m2 6.5 2.7 2.7L10 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></label>';
   }
@@ -249,10 +249,10 @@
     $("out").innerHTML = "<h2>" + (n ? n + (n === 1 ? " app" : " apps") : "Your command") + "</h2>" + (n ? "" : '<p class="none">Tick some apps and it shows up here.</p>') +
       b.blocks.map(function (x) {
         var M = P.TOOLS[x.tool], main = x.tool === tool, snaps = sys === "ubuntu" && x.tool === "apt" ? x.apps.filter(function (a) { return a.snap; }) : [];
-        return '<div class="blk"><h3>' + (main ? M.name : (b.blocks[0].tool === tool ? "Then with " : "With ") + M.name) + "</h3>" + (main ? "" : "<p>" + (x.missing ? "" : "For ") + esc(x.apps.map(function (a) { return a.name; }).join(", ")) + (x.missing ? (x.apps.length === 1 ? " isn’t" : " aren’t") + " in " + (tool === "yay" || tool === "paru" ? "pacman or the AUR" : P.TOOLS[tool].name) : "") + ". " + (M.also || M.hint) +
+        return '<div class="blk"><h3>' + (main ? M.name : (b.blocks[0].tool === tool ? "Then with " : "With ") + M.name) + "</h3>" + (main ? "" : M.needs ? "<p>" + esc(x.apps.map(function (a) { return a.name; }).join(", ")) + (x.apps.length === 1 ? " needs " : " need ") + M.needs + ". Ubuntu 24.04’s apt doesn’t have " + (x.apps.length === 1 ? "it" : "them") + ".</p>" : "<p>" + (x.missing ? "" : "For ") + esc(x.apps.map(function (a) { return a.name; }).join(", ")) + (x.missing ? (x.apps.length === 1 ? " isn’t" : " aren’t") + " in " + (tool === "yay" || tool === "paru" ? "pacman or the AUR" : sys === "ubuntu" && tool === "apt" ? "Ubuntu 24.04’s apt" : P.TOOLS[tool].name) : "") + ". " + (M.also || M.hint) +
           (M.setup ? ' <a href="' + M.setup + '" target="_blank" rel="noopener">Get ' + M.name + "</a> first if you don’t have it." : "") + "</p>") +
           (snaps.length ? "<p>On Ubuntu, apt gives you the Snap version of " + snaps.map(function (a) { return a.name; }).join(" and ") + ". If you’d rather skip Snap, switch to Flatpak with the arrow on the app.</p>" : "") +
-          "<pre>" + esc(x.command) + '</pre><button type="button" class="cp">' + COPY + "<span>Copy" + (b.blocks.length > 1 ? " " + M.name + " command" : "") + "</span></button>" +
+          "<pre>" + esc(x.command) + '</pre><button type="button" class="cp">' + COPY + "<span>Copy" + (b.blocks.length > 1 ? " " + (M.needs ? "26.04+" : M.name) + " command" : "") + "</span></button>" +
           x.after.map(function (t) { return '<p class="after">' + note(t) + "</p>"; }).join("") + "</div>";
       }).join("") +
       (b.skipped.length ? '<p class="skip">Left out: ' + b.skipped.map(function (s) { return esc(s.app.name) + " (" + s.why.charAt(0).toLowerCase() + s.why.slice(1) + ")"; }).join(", ") + "</p>" : "") +
