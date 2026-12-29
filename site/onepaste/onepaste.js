@@ -6,8 +6,8 @@
   var SYSTEMS = {
     windows: {name: "Windows", os: "windows", tools: ["winget", "scoop", "choco"]},
     mac: {name: "macOS", os: "mac", tools: ["brew"]},
-    ubuntu: {name: "Ubuntu", os: "linux", tools: ["apt", "flatpak"], hint: "Pop!_OS and Zorin should work with this too."},
-    debian: {name: "Debian", os: "linux", tools: ["apt", "flatpak"]},
+    ubuntu: {name: "Ubuntu", os: "linux", tools: ["apt", "flatpak"], hint: "For 24.04 and newer. Pop!_OS and Zorin should work with this too."},
+    debian: {name: "Debian", os: "linux", tools: ["apt", "flatpak"], hint: "For Debian 13."},
     mint: {name: "Mint", os: "linux", tools: ["apt", "flatpak"]},
     fedora: {name: "Fedora", os: "linux", tools: ["dnf", "flatpak"]},
     arch: {name: "Arch", os: "linux", tools: AUR, hint: "EndeavourOS works with this too."},
@@ -22,7 +22,8 @@
     scoop: {name: "Scoop", from: ["scoop", "winget", "choco", "pipx"], hint: "Paste into PowerShell, not as admin.", setup: "https://scoop.sh"},
     choco: {name: "Chocolatey", from: ["choco", "winget", "scoop", "pipx"], hint: "Paste into PowerShell opened as admin.", setup: "https://chocolatey.org/install"},
     brew: {name: "Homebrew", from: ["brew", "pipx"], hint: "Paste into Terminal.", setup: "https://brew.sh"},
-    apt: {name: "apt", from: ["apt", "flatpak", "pipx"], hint: ""},
+    apt: {name: "apt", from: ["apt", "flatpak", "aptnew", "pipx"], hint: ""},
+    aptnew: {name: "apt on Ubuntu 26.04+", from: ["aptnew"], needs: "Ubuntu 26.04 or newer", hint: ""},
     dnf: {name: "dnf", from: ["dnf", "flatpak", "pipx"], hint: ""},
     zypper: {name: "zypper", from: ["zypper", "flatpak", "pipx"], hint: ""},
     pacman: {name: "pacman", from: ["pacman", "flatpak", "pipx"], hint: "Official packages only, unless an app needs something else. Pick yay or paru to use the AUR for everything."},
@@ -31,7 +32,7 @@
     flatpak: {name: "Flatpak", from: ["flatpak", "pipx"], hint: "Apps come from Flathub.", setup: "https://flathub.org/setup"},
     pipx: {name: "pipx", from: ["pipx"], hint: "It installs Python tools.", setup: "https://pipx.pypa.io/"}
   };
-  var LISTS = {winget: "windows", scoop: "windows", choco: "windows", brew: "mac", apt: "linux", dnf: "linux", pacman: "linux", zypper: "linux", flatpak: "linux", aur: "linux", pipx: "any"};
+  var LISTS = {winget: "windows", scoop: "windows", choco: "windows", brew: "mac", apt: "linux", aptnew: "linux", dnf: "linux", pacman: "linux", zypper: "linux", flatpak: "linux", aur: "linux", pipx: "any"};
 
   // a package name is one string for every distro, or an object listing only the distros that have it
   function pkg(app, list, sys) { var v = app.pkg[list]; return v && typeof v === "object" ? v[sys] : v; }
@@ -57,7 +58,7 @@
     if (list === "dnf") return "https://packages.fedoraproject.org/search?query=" + encodeURIComponent(n);
     if (list === "zypper") return "https://software.opensuse.org/package/" + n;
     if (list === "apt" && sys === "debian") return "https://packages.debian.org/stable/" + n;
-    if (list === "apt" && sys === "ubuntu") return "https://packages.ubuntu.com/search?searchon=names&exact=1&suite=all&keywords=" + encodeURIComponent(n);
+    if ((list === "apt" || list === "aptnew") && sys === "ubuntu") return "https://packages.ubuntu.com/search?searchon=names&exact=1&suite=all&keywords=" + encodeURIComponent(n);
     if (list === "pacman" && typeof app.pkg.pacman === "string") return "https://archlinux.org/packages/?name=" + encodeURIComponent(n);  // not for packages only CachyOS or Manjaro have
   }
 
@@ -88,7 +89,7 @@
       var formulae = names.filter(function (n) { return n.indexOf("cask:") !== 0; });
       return [formulae.length && "brew install " + formulae.join(" "), casks.length && "brew install --cask " + casks.join(" ")].filter(Boolean).join(" && ");
     }
-    if (tool === "apt") return "sudo apt update && sudo apt install " + names.join(" ");
+    if (tool === "apt" || tool === "aptnew") return "sudo apt update && sudo apt install " + names.join(" ");
     if (tool === "dnf") return "sudo dnf install " + names.join(" ");
     if (tool === "zypper") return "sudo zypper install " + names.join(" ");
     if (tool === "pacman") return "sudo pacman -Syu --needed " + names.join(" ");
