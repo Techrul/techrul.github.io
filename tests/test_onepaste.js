@@ -54,18 +54,20 @@ assert.deepStrictEqual(cmd("windows", "scoop", "git", "vlc", "java21", "obs"),
 assert.deepStrictEqual(cmd("mac", "brew", "vlc", "git"), ["brew install git && brew install --cask vlc"]);
 assert.deepStrictEqual(cmd("ubuntu", "apt", "firefox", "discord"), ["sudo apt update && sudo apt install firefox", "flatpak install flathub com.discordapp.Discord"]);
 assert.deepStrictEqual(cmd("debian", "apt", "firefox"), ["sudo apt update && sudo apt install firefox-esr"]);
-assert.deepStrictEqual(cmd("arch", "paru", "firefox", "zen"), ["paru -Syu --needed firefox zen-browser-bin"]);
-assert.deepStrictEqual(cmd("arch", "pacman", "firefox", "zen"), ["sudo pacman -Syu --needed firefox", "flatpak install flathub app.zen_browser.zen"]);
-assert.deepStrictEqual(cmd("cachyos", "pacman", "firefox", "zen"), ["sudo pacman -Syu --needed firefox zen-browser-bin"]);
+assert.deepStrictEqual(cmd("arch", "paru", "firefox", "zen"), ["paru -S --needed firefox zen-browser-bin"]);
+assert.deepStrictEqual(cmd("arch", "pacman", "firefox", "zen"), ["sudo pacman -S --needed firefox", "flatpak install flathub app.zen_browser.zen"]);
+assert.deepStrictEqual(cmd("cachyos", "pacman", "firefox", "zen"), ["sudo pacman -S --needed firefox zen-browser-bin"]);
 // in Ubuntu 26.04's apt but not 24.04's: its own command, so it can't break the main one, and Flatpak comes first
 assert.deepStrictEqual(cmd("ubuntu", "apt", "starship", "git"), ["sudo apt update && sudo apt install git", "sudo apt update && sudo apt install starship"]);
 assert.deepStrictEqual(cmd("debian", "apt", "starship", "git"), ["sudo apt update && sudo apt install starship git"].map(c => c.replace("starship git", pick("starship", "git").map(a => P.pkg(a, "apt", "debian")).join(" "))));
 assert.deepStrictEqual(P.resolve(by.prism, "ubuntu", "apt"), {list: "flatpak", direct: false});
 assert.deepStrictEqual(P.resolve(by.starship, "mint", "apt"), {why: "Not in apt"});
 for (const a of apps) assert(!(P.pkg(a, "aptnew", "ubuntu") && P.pkg(a, "apt", "ubuntu")), a.id + ": in both apt and aptnew");
+// installing never updates everything else, and never does a partial upgrade
+for (const [s, S] of Object.entries(P.SYSTEMS)) for (const t of S.tools) for (const b of P.build(apps, s, t).blocks) assert(!/ -Sy|upgrade/.test(b.command), b.command);
 // pipx is the last fallback everywhere, and some apps need a step afterwards or have their own reason for being left out
 assert.deepStrictEqual(cmd("windows", "winget", "sherlock"), ["pipx install sherlock-project"]);
-assert.deepStrictEqual(cmd("arch", "yay", "kitty", "sherlock"), ["yay -Syu --needed kitty", "pipx install sherlock-project"]);
+assert.deepStrictEqual(cmd("arch", "yay", "kitty", "sherlock"), ["yay -S --needed kitty", "pipx install sherlock-project"]);
 const steps = (s, t, id) => P.build(pick(id), s, t).blocks[0].after.join();
 assert(/`rustup-init`/.test(steps("fedora", "dnf", "rust")) && /`rustup default stable`/.test(steps("arch", "paru", "rust")) && /Build Tools/.test(steps("windows", "scoop", "rust")));
 assert.strictEqual(steps("arch", "pacman", "kitty"), "");
@@ -74,18 +76,18 @@ assert.deepStrictEqual(P.resolve(by.warp, "ubuntu", "apt"), {why: "Needs its own
 // only on its own site, except where a distro packages it
 assert.deepStrictEqual(P.resolve(by.resolve, "windows", "winget"), {why: "Only on Blackmagic’s site"});
 assert.deepStrictEqual(P.resolve(by.resolve, "arch", "paru"), {why: "Only on Blackmagic’s site"});
-assert.deepStrictEqual(cmd("cachyos", "pacman", "resolve", "godot"), ["sudo pacman -Syu --needed davinci-resolve godot"]);
+assert.deepStrictEqual(cmd("cachyos", "pacman", "resolve", "godot"), ["sudo pacman -S --needed davinci-resolve godot"]);
 // Blip's makers publish it in the AUR, so Arch uses that even with pacman picked; other distros and Flatpak users don't
-assert.deepStrictEqual(cmd("arch", "pacman", "blip", "git"), ["sudo pacman -Syu --needed git", "yay -Syu --needed blipnet"]);
+assert.deepStrictEqual(cmd("arch", "pacman", "blip", "git"), ["sudo pacman -S --needed git", "yay -S --needed blipnet"]);
 assert.deepStrictEqual(cmd("arch", "flatpak", "blip"), ["flatpak install flathub net.blip.Blip"]);
 assert.deepStrictEqual(cmd("fedora", "dnf", "blip"), ["flatpak install flathub net.blip.Blip"]);
 // picking a method for one app by hand
 const by_hand = (s, t, want, helper, ...ids) => P.build(pick(...ids), s, t, want, helper).blocks;
 assert.deepStrictEqual(by_hand("arch", "pacman", {blip: "flatpak"}, "", "blip").map(b => b.command), ["flatpak install flathub net.blip.Blip"]);
-assert.deepStrictEqual(by_hand("arch", "pacman", {chrome: "aur"}, "paru", "chrome").map(b => b.command), ["paru -Syu --needed google-chrome"]);
+assert.deepStrictEqual(by_hand("arch", "pacman", {chrome: "aur"}, "paru", "chrome").map(b => b.command), ["paru -S --needed google-chrome"]);
 assert.deepStrictEqual(by_hand("windows", "winget", {vlc: "scoop"}, "", "firefox", "vlc").map(b => [b.tool, b.missing]), [["winget", false], ["scoop", false]]);
 assert.deepStrictEqual(by_hand("ubuntu", "flatpak", {git: "apt"}, "", "git").map(b => b.command), ["sudo apt update && sudo apt install git"]);
 assert.deepStrictEqual(P.resolve(by.git, "ubuntu", "apt", "scoop"), {list: "apt", direct: true});  // a choice that isn't possible here
 assert.deepStrictEqual(P.ways(by.blip, "arch"), ["flatpak", "aur"]);
-assert.deepStrictEqual(cmd("arch", "yay", "blip", "git"), ["yay -Syu --needed blipnet git"]);
+assert.deepStrictEqual(cmd("arch", "yay", "blip", "git"), ["yay -S --needed blipnet git"]);
 console.log(`onepaste: ${apps.length} apps ok`);

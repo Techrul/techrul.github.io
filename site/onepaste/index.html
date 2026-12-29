@@ -253,7 +253,7 @@
           (M.setup ? ' <a href="' + M.setup + '" target="_blank" rel="noopener">Get ' + M.name + "</a> first if you don’t have it." : "") + "</p>") +
           (snaps.length ? "<p>On Ubuntu, apt gives you the Snap version of " + snaps.map(function (a) { return a.name; }).join(" and ") + ". If you’d rather skip Snap, switch to Flatpak with the arrow on the app.</p>" : "") +
           "<pre>" + esc(x.command) + '</pre><button type="button" class="cp">' + COPY + "<span>Copy" + (b.blocks.length > 1 ? " " + (M.needs ? "26.04+" : M.name) + " command" : "") + "</span></button>" +
-          x.after.map(function (t) { return '<p class="after">' + note(t) + "</p>"; }).join("") + "</div>";
+          x.after.map(function (t) { return '<p class="after">' + note(t) + "</p>"; }).join("") + (M.stale && x === b.blocks.filter(function (y) { return P.TOOLS[y.tool].stale; })[0] ? '<p class="after">' + note("Only installs what you ticked. If you get a 404 or “target not found”, your package list is old: run `" + M.stale + "` to update everything, then try again.") + "</p>" : "") + "</div>";
       }).join("") +
       (b.skipped.length ? '<p class="skip">Left out: ' + b.skipped.map(function (s) { return esc(s.app.name) + " (" + s.why.charAt(0).toLowerCase() + s.why.slice(1) + ")"; }).join(", ") + "</p>" : "") +
       (n || b.skipped.length ? '<div class="acts"><button type="button" id="link">Copy link to this setup</button><button type="button" id="clear">Clear</button></div>' : "");

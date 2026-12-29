@@ -26,9 +26,9 @@
     aptnew: {name: "apt on Ubuntu 26.04+", from: ["aptnew"], needs: "Ubuntu 26.04 or newer", hint: ""},
     dnf: {name: "dnf", from: ["dnf", "flatpak", "pipx"], hint: ""},
     zypper: {name: "zypper", from: ["zypper", "flatpak", "pipx"], hint: ""},
-    pacman: {name: "pacman", from: ["pacman", "flatpak", "pipx"], hint: "Official packages only, unless an app needs something else. Pick yay or paru to use the AUR for everything."},
-    yay: {name: "yay", from: ["pacman", "aur", "flatpak", "pipx"], hint: "Official packages and the AUR in one command. AUR packages are made by users, so give them a quick look first.", also: "It installs from the AUR. Packages there can be made by anyone, so give them a quick look first.", setup: "https://github.com/Jguer/yay#installation"},
-    paru: {name: "paru", from: ["pacman", "aur", "flatpak", "pipx"], hint: "Official packages and the AUR in one command. AUR packages are made by users, so give them a quick look first.", also: "It installs from the AUR. Packages there can be made by anyone, so give them a quick look first.", setup: "https://github.com/Morganamilo/paru#installation"},
+    pacman: {name: "pacman", stale: "sudo pacman -Syu", from: ["pacman", "flatpak", "pipx"], hint: "Official packages only, unless an app needs something else. Pick yay or paru to use the AUR for everything."},
+    yay: {name: "yay", stale: "yay -Syu", from: ["pacman", "aur", "flatpak", "pipx"], hint: "Official packages and the AUR in one command. AUR packages are made by users, so give them a quick look first.", also: "It installs from the AUR. Packages there can be made by anyone, so give them a quick look first.", setup: "https://github.com/Jguer/yay#installation"},
+    paru: {name: "paru", stale: "paru -Syu", from: ["pacman", "aur", "flatpak", "pipx"], hint: "Official packages and the AUR in one command. AUR packages are made by users, so give them a quick look first.", also: "It installs from the AUR. Packages there can be made by anyone, so give them a quick look first.", setup: "https://github.com/Morganamilo/paru#installation"},
     flatpak: {name: "Flatpak", from: ["flatpak", "pipx"], hint: "Apps come from Flathub.", setup: "https://flathub.org/setup"},
     pipx: {name: "pipx", from: ["pipx"], hint: "It installs Python tools.", setup: "https://pipx.pypa.io/"}
   };
@@ -92,8 +92,9 @@
     if (tool === "apt" || tool === "aptnew") return "sudo apt update && sudo apt install " + names.join(" ");
     if (tool === "dnf") return "sudo dnf install " + names.join(" ");
     if (tool === "zypper") return "sudo zypper install " + names.join(" ");
-    if (tool === "pacman") return "sudo pacman -Syu --needed " + names.join(" ");
-    if (tool === "yay" || tool === "paru") return tool + " -Syu --needed " + names.join(" ");
+    // no -u, so nothing else gets updated. Never -Sy alone: Arch doesn't support that, it can break other packages
+    if (tool === "pacman") return "sudo pacman -S --needed " + names.join(" ");
+    if (tool === "yay" || tool === "paru") return tool + " -S --needed " + names.join(" ");
     if (tool === "pipx") return names.map(function (n) { return "pipx install " + n; }).join(" && ");
     if (tool === "flatpak") return "flatpak install flathub " + names.join(" ");
   }
