@@ -1,13 +1,13 @@
 name: Check OnePaste package names
 
 # OnePaste (site/onepaste/) builds install commands from the names in apps.json. This checks that every one still
-# exists: when the list changes, and once a week. A missing name fails the run, and GitHub emails about it.
+# exists, and that the website and source links still work: when the list changes, and once a week. A miss fails the run, and GitHub emails about it.
 on:
   workflow_dispatch:
   schedule:
     - cron: "17 5 * * 1"
   push:
-    paths: [site/onepaste/apps.json, scripts/check_packages.py, .github/workflows/check-packages.yml]
+    paths: [site/onepaste/apps.json, scripts/check_packages.py, scripts/check_links.js, site/onepaste/onepaste.js, .github/workflows/check-packages.yml]
 
 permissions:
   contents: read
@@ -23,3 +23,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -u scripts/check_packages.py --hints
+
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/check_links.js

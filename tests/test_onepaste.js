@@ -9,7 +9,9 @@ const by = Object.fromEntries(apps.map(a => [a.id, a])), pick = (...ids) => ids.
 assert.strictEqual(new Set(apps.map(a => a.id)).size, apps.length, "duplicate id");
 for (const a of apps) {
   assert(Object.keys(a.pkg).length || a.site, a.id + " has no packages");
-  if (a.site) assert(/^https:\/\//.test(a.site) && a.why, a.id + ": a site needs https and a reason");
+  if (a.site) assert(a.web && a.why, a.id + ": site needs a website and a reason");
+  assert(a.web || a.src, a.id + " has no website or source");
+  for (const u of [a.web, a.src]) assert(!u || /^https:\/\/[^\s"<>]+$/.test(u), `${a.id}: ${u}`);
   for (const [l, v] of Object.entries(a.pkg)) {
     assert(P.LISTS[l], `${a.id}: unknown list ${l}`);
     if (typeof v === "object") for (const d of Object.keys(v)) assert(P.SYSTEMS[d] && P.SYSTEMS[d].tools.includes(l), `${a.id}: ${l} on ${d}?`);
@@ -39,6 +41,11 @@ assert.deepStrictEqual(P.resolve(by.discord, "ubuntu", "apt"), {list: "flatpak",
 assert.deepStrictEqual(P.resolve(by.powertoys, "debian", "apt"), {why: "Not on Linux"});
 assert.deepStrictEqual(P.resolve(by.git, "other", "flatpak"), {why: "Not in Flatpak"});
 assert.deepStrictEqual(P.resolve(by.docker, "arch", "pacman"), {why: "Only in the AUR"});
+// package pages
+for (const a of apps) for (const s of Object.keys(P.SYSTEMS)) for (const l of P.ways(a, s)) { const u = P.page(a, l, s); assert(u === undefined || /^https:\/\/[^\s"<>]+$/.test(u) && !/undefined|object/.test(u), `${a.id} ${l}: ${u}`); }
+assert.strictEqual(P.page(by.vlc, "winget", "windows"), "https://github.com/microsoft/winget-pkgs/tree/master/manifests/v/VideoLAN/VLC");
+assert.strictEqual(P.page(by.vlc, "brew", "mac"), "https://formulae.brew.sh/cask/vlc");
+assert.strictEqual(P.page(by.resolve, "pacman", "cachyos"), undefined);
 // commands
 const cmd = (s, t, ...ids) => P.build(pick(...ids), s, t).blocks.map(b => b.command);
 assert.deepStrictEqual(cmd("windows", "winget", "firefox", "vlc"), ["winget install -e Mozilla.Firefox VideoLAN.VLC"]);

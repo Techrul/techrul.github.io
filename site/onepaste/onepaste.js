@@ -43,6 +43,24 @@
     return all;
   }
 
+  // where to read about a package before installing it, or nothing if that list has no such page
+  var BUCKETS = {main: "ScoopInstaller/Main", extras: "ScoopInstaller/Extras", java: "ScoopInstaller/Java", versions: "ScoopInstaller/Versions"};
+  function page(app, list, sys) {
+    var n = pkg(app, list, sys), b;
+    if (list === "winget") return "https://github.com/microsoft/winget-pkgs/tree/master/manifests/" + n.charAt(0).toLowerCase() + "/" + n.split(".").join("/");
+    if (list === "scoop") { b = n.split("/"); return BUCKETS[b[0]] && "https://github.com/" + BUCKETS[b[0]] + "/blob/master/bucket/" + b[1] + ".json"; }
+    if (list === "choco") return "https://community.chocolatey.org/packages/" + n;
+    if (list === "brew") return "https://formulae.brew.sh/" + (n.indexOf("cask:") ? "formula/" + n : "cask/" + n.slice(5));
+    if (list === "flatpak") return "https://flathub.org/apps/" + n;
+    if (list === "aur") return "https://aur.archlinux.org/packages/" + n;
+    if (list === "pipx") return "https://pypi.org/project/" + n + "/";
+    if (list === "dnf") return "https://packages.fedoraproject.org/search?query=" + encodeURIComponent(n);
+    if (list === "zypper") return "https://software.opensuse.org/package/" + n;
+    if (list === "apt" && sys === "debian") return "https://packages.debian.org/stable/" + n;
+    if (list === "apt" && sys === "ubuntu") return "https://packages.ubuntu.com/search?searchon=names&exact=1&suite=all&keywords=" + encodeURIComponent(n);
+    if (list === "pacman" && typeof app.pkg.pacman === "string") return "https://archlinux.org/packages/?name=" + encodeURIComponent(n);  // not for packages only CachyOS or Manjaro have
+  }
+
   // where an app comes from on this system with this tool: {list, direct} or {why} when it can't be installed.
   // want: a list picked for this app by hand. app.prefer: a list to use before the fallbacks, for when the app's own
   // makers publish it there (Blip in the AUR) and you haven't asked for Flatpak
@@ -102,6 +120,6 @@
     return list === "aur" ? (h ? tool : helper || "yay") : list === "pacman" && h ? tool : list;
   }
 
-  var api = {SYSTEMS: SYSTEMS, TOOLS: TOOLS, LISTS: LISTS, pkg: pkg, ways: ways, runs: runs, resolve: resolve, command: command, build: build};
+  var api = {SYSTEMS: SYSTEMS, TOOLS: TOOLS, LISTS: LISTS, pkg: pkg, ways: ways, page: page, runs: runs, resolve: resolve, command: command, build: build};
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.OnePaste = api;
 })(this);
