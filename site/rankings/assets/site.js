@@ -688,6 +688,14 @@
     S.autocomplete(ib, choices, function (it) { B = byId[it.id]; draw(); }, { selectOnFocus: true, empty: "Nobody by that name" });
     // each name box hugs its text (a chip, not a full-width field), and widens a little while typing
     var ctx = document.createElement("canvas").getContext("2d");
+    // on narrow screens a player's full name can be too wide for its half: "A. Zverev" then (the full name while typing)
+    function show(inp) {
+      if (document.activeElement === inp) return;
+      var full = nm(inp === ia ? A : B), side = inp.closest(".h2hw-side");
+      inp.value = full; fit(inp);
+      if (!cs2 && parseFloat(inp.style.width) > side.clientWidth && / /.test(full)) { inp.value = full.replace(/^(\S)\S* /, "$1. "); fit(inp); }
+      inp.title = "Pick another " + (cs2 ? "team" : "player") + " (" + full + ")";
+    }
     function fit(inp) {
       var cs = getComputedStyle(inp);
       ctx.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
@@ -696,16 +704,15 @@
       inp.style.width = (document.activeElement === inp ? Math.max(w, 170) : w) + "px";
     }
     [ia, ib].forEach(function (inp) {
-      inp.title = "Pick another " + (cs2 ? "team" : "player");
       ["input", "focus"].forEach(function (ev) { inp.addEventListener(ev, function () { fit(inp); }); });
-      inp.addEventListener("blur", function () { setTimeout(function () { inp.value = nm(inp === ia ? A : B); fit(inp); }, 150); });
+      inp.addEventListener("blur", function () { setTimeout(function () { show(inp); }, 150); });
     });
-    window.addEventListener("resize", function () { fit(ia); fit(ib); });
+    window.addEventListener("resize", function () { show(ia); show(ib); });
 
     function draw() {
-      ia.value = nm(A); ib.value = nm(B); fit(ia); fit(ib);
       el.querySelector("#h2hw-la").innerHTML = cs2 ? S.logo(A, "md") : "";
       el.querySelector("#h2hw-lb").innerHTML = cs2 ? S.logo(B, "md") : "";
+      ia.value = nm(A); ib.value = nm(B); fit(ia); fit(ib); show(ia); show(ib);
       var why = el.querySelector("#h2hw-why");
       why.innerHTML = A.id + "|" + B.id !== featuredPair ? "" : f.event ?
         (cs2 ? S.cs2tier(f.tier, "") + " " : "") + "Up next: " + S.esc(f.event) + (f.date ? " · " + S.date(f.date.slice(0, 10)) : "") :
@@ -722,6 +729,7 @@
         var wa = ms ? ms.filter(won).length : 0;
         var wb = ms ? ms.length - wa : 0;
         el.querySelector("#h2hw-score").innerHTML = ms ? '<b class="' + (wa > wb ? "lead" : "") + '">' + wa + '</b><i>–</i><b class="' + (wb > wa ? "lead" : "") + '">' + wb + "</b>" : "–";
+        show(ia); show(ib);  // the score's width decides how much room the names have
         var last = ms && ms.length ? ms[ms.length - 1] : null, evs = (res[0][1] || {}).events || {};
         el.querySelector("#h2hw-last").innerHTML = (ms ? (ms.length ? "Last 2 years" + (cs2 ? ", every lineup" : "") : "No meetings in the last 2 years") : "") +
 
@@ -732,7 +740,7 @@
       });
     }
     function side(e, p) {
-      if (cs2) return (e.players || []).map(function (n, i) { return S.flag(e.flags && e.flags[i] !== "world" ? e.flags[i] : "") + S.esc(S.pname(n)); }).join(" ");
+      if (cs2) return (e.players || []).map(function (n, i) { return '<span class="h2hw-p">' + S.flag(e.flags && e.flags[i] !== "world" ? e.flags[i] : "") + S.esc(S.pname(n)) + "</span>"; }).join(" ");
       return S.flag(e.iso) + [p.age ? Math.floor(p.age) + " yrs" : null, p.height ? p.height + " cm" : null, p.hand === "L" ? "Left-handed" : p.hand === "R" ? "Right-handed" : null].filter(Boolean).join(" · ");
     }
     function rows(pa, pb, ms) { el.querySelector("#h2hw-rows").innerHTML = S.h2hRows(o.sport, A, B, pa, pb, ms && ms.length ? { totals: S.h2hTotals(o.sport, ms), label: "last 2 years" } : null, true); }
