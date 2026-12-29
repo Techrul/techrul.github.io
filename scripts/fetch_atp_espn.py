@@ -42,7 +42,7 @@ def latest_saved(folder):
     files = sorted(glob.glob(os.path.join(folder, "*.csv")))
     if not files:
         return None, None
-    with open(files[-1], newline="", encoding="utf-8") as fh:
+    with open(files[-1], newline="", encoding="utf-8-sig") as fh:
         rows = [(int(r["rank"]), r["name"], r["espn_id"], r["ioc"], int(r["points"])) for r in csv.DictReader(fh)]
     return os.path.basename(files[-1])[:10], rows
 

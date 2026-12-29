@@ -358,7 +358,7 @@ def schedule_candidates(schedule, ev):
 def load_events(raw_dir, years):
     events = {}
     for path in sorted(glob.glob(os.path.join(raw_dir, "*.csv"))):
-        with open(path, newline="", encoding="utf-8") as fh:
+        with open(path, newline="", encoding="utf-8-sig") as fh:
             for r in csv.DictReader(fh):
                 lvl = r.get("tourney_level")
                 d = r.get("tourney_date") or ""
