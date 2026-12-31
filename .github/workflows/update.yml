@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  VALVE_COMMIT: eec4853d7bcf0f1f7efe7f0d901234bef7e98b75   # review Valve's changes before moving this
+  VALVE_COMMIT: 5b543948dac4603bf1609cdf3c3a99ae45b438a2   # review Valve's changes before moving this
 
 # Action versions run on Node 24 (GitHub removed Node 20 from its runners on 23 Sep 2026).
 # Optional steps (prize money, VRS, trophy photos) are allowed to fail: the site still updates

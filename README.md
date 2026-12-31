@@ -23,7 +23,7 @@ I wanted to see what would happen if I ranked the same matches with different ra
 | [Glicko-2](https://www.glicko.net/glicko.html) | Elo with a confidence range, by Mark Glickman ([paper](https://www.glicko.net/glicko/glicko2.pdf)). |
 | [OpenSkill](https://openskill.me/en/stable/) | A Bayesian rating built for teams, used here one-on-one ([library](https://github.com/vivekjoshy/openskill.py)). |
 | [VRS](https://github.com/ValveSoftware/counter-strike_regional_standings) | Valve's CS2 Regional Standings, adjusted to work for tennis. It runs Valve's own code unchanged. A little goofy, probably don't use this as an actual representation of skill.|
-| Points | Officially used in the [ATP Rankings](https://www.atptour.com/en/rankings/singles) and [WTA Rankings](https://www.wtatennis.com/rankings/singles), categorizes different events into how many points it's worth (in tennis it goes 125, 250, 500, 1000, 2000). You get the total amount of points for winning the event (so if you win a event worth 1000 points you gain 1000 points), the points last till the next year. You do not gain a different amount of points based on your opponent.|
+| Points | How the [ATP](https://www.atptour.com/en/rankings/singles) ranks players: bigger events pay more (250, 500, 1000 or 2000 for the winner), and going further earns more. Points last 52 weeks, only your best results count, and it doesn't matter who you beat. The CS2 version here is my own, based on the same idea. |
 
 All of them sit next to the [official ATP rankings](https://www.atptour.com/en/rankings/singles) for tennis and [Valve's own standings](https://github.com/ValveSoftware/counter-strike_regional_standings) for CS2, where a team is a roster under Valve's three-of-five rule. Glicko-2 and OpenSkill also have a toggle for players who aren't playing: the textbook versions barely move someone who's out injured, so by default they slowly sink instead.
 
@@ -34,7 +34,13 @@ On the site:
 - **Records:** weeks at #1, most dominant #1s, highest peaks, biggest upsets and more, for any time period.
 - **Player and team pages:** rank history charts, titles, season stats and results.
 
-It updates itself every 3 hours. Technical details are in [HOW_IT_WORKS.md](HOW_IT_WORKS.md).
+It updates itself several times a day. Technical details are in [HOW_IT_WORKS.md](HOW_IT_WORKS.md).
+
+### Flagship
+
+**[techrul.github.io/flagship](https://techrul.github.io/flagship/)**
+
+A desktop game launcher for Scratch games, in early beta. Paste a Scratch link and it downloads the game, keeps a local copy and plays it with TurboWarp's fast player. The code is in [its own repo](https://github.com/Techrul/flagship); this one only has its page and builds its docs.
 
 ### Minecraft PvP stats
 
@@ -73,12 +79,13 @@ The short version of where the numbers come from and the choices behind them. Th
 
 | Data | Where it comes from | Updated |
 |---|---|---|
-| Tennis match results | [TennisMyLife](https://stats.tennismylife.org/), built on [Jeff Sackmann's tennis data](https://github.com/JeffSackmann/tennis_atp) | every 3 hours |
-| Official ATP ranking, upcoming tennis matches | ESPN's public feeds | every 3 hours |
+| Tennis match results | [TennisMyLife](https://stats.tennismylife.org/), built on [Jeff Sackmann's tennis data](https://github.com/JeffSackmann/tennis_atp) | several times a day |
+| Official ATP ranking, upcoming tennis matches | ESPN's public feeds | several times a day |
 | Tennis prize money | Wikipedia | new events only |
-| CS2 matches, events, placings, team logos | [Liquipedia](https://liquipedia.net/counterstrike/) API (back to 2016) | every 3 hours, within Liquipedia's request limit |
-| VRS code and Valve's CS2 standings | [Valve's public repository](https://github.com/ValveSoftware/counter-strike_regional_standings) | every update |
-| Minecraft PvP stats (my own) | PVPHQ and mcpvp | every 3 hours |
+| Trophy photos | Wikimedia Commons, credited on each tournament page | when chosen |
+| CS2 matches, events, placings, team logos | [Liquipedia](https://liquipedia.net/counterstrike/) API (back to 2016) | several times a day, within Liquipedia's request limit |
+| VRS code and Valve's CS2 standings | [Valve's public repository](https://github.com/ValveSoftware/counter-strike_regional_standings) | by hand, after checking what Valve changed |
+| Minecraft PvP stats (my own) | PVPHQ and mcpvp | several times a day |
 | Weather forecast | [Open-Meteo](https://open-meteo.com/) | As requested |
 
 **How the rankings are made**
@@ -99,7 +106,7 @@ The short version of where the numbers come from and the choices behind them. Th
 ## Privacy
 
 - No analytics, ads, cookies, accounts or tracking. The site doesn't collect anything about you.
-- A few settings (theme, chosen systems, the inactivity toggle) are saved in your own browser's local storage and never leave it.
+- A few settings (theme, chosen systems, the inactivity toggle, your system on OnePaste) are saved in your own browser's local storage and never leave it. Saved weather places are kept there too, and are only sent to Open-Meteo to get their forecast.
 - Three pages load something from another site: the weather page asks Open-Meteo for the forecast and place names, the homepage asks PyPI for the latest snackutils version, and the PvP page loads my skin picture from mc-heads.net. Those sites see your IP address like any website would. Everything else (fonts, logos, photos, data) is served from this site.
 - The site is hosted on GitHub Pages, which keeps its own server logs ([GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)).
 
@@ -107,7 +114,7 @@ The short version of where the numbers come from and the choices behind them. Th
 
 - **Who writes the code:** Claude, Anthropic's AI, writes the code from my requests. I decide what gets built, test it, report the bugs and decide what goes live. Most fixes so far came from bugs I found using the site myself.
 - **How changes go live:** code changes go to the `dev` branch first, get built as a preview at [techrul.github.io/preview](https://techrul.github.io/preview/), and only reach the live site after I've looked at the preview and said "merge".
-- **The exceptions:** the automatic data updates (new match results every 3 hours) publish straight to the live site, since they're new data rather than new code. A few changes to the preview setup itself also had to go straight to `main`, because the preview is deployed from there.
+- **The exceptions:** the automatic data updates (new match results several times a day) publish straight to the live site, since they're new data rather than new code. A few changes to the preview setup itself also had to go straight to `main`, because the preview is deployed from there.
 - **What AI doesn't do:** it doesn't make up the rankings. They're computed by code from real match data, and VRS runs Valve's own code unchanged.
 - **Commits:** I'm listed as the author and Claude as the committer, with a "Co-Authored-By: Claude" line, so every AI-written change is labelled in the history.
 - **Mistakes:** every page says this in its footer too. If you spot one, [open an issue](https://github.com/Techrul/techrul.github.io/issues).
@@ -119,10 +126,11 @@ The short version of where the numbers come from and the choices behind them. Th
 | `site/index.html` | The homepage |
 | `site/rankings/` | The rankings site's pages |
 | `site/pvp/`, `site/links/`, `site/slopware/` | The PvP stats page, the links page and the slopware pages |
+| `site/flagship/`, `site/onepaste/`, `site/weather/` | The Flagship, OnePaste and Weather pages |
 | `scripts/` | The data pipeline that fetches results and builds the rankings and stats |
 | `data/` | Saved data: CS2 matches from Liquipedia, ATP rankings from ESPN, my PvP stats |
 | `tests/` | Tests for the pipeline and a check that every page's script runs |
-| `.github/workflows/update.yml` | Rebuilds and deploys the whole site every 3 hours with GitHub Actions |
+| `.github/workflows/update.yml` | Rebuilds and deploys the whole site several times a day with GitHub Actions |
 | `.github/workflows/preview.yml` | Publishes the `dev` build at /preview/ |
 
 ## License
@@ -133,6 +141,7 @@ The short version of where the numbers come from and the choices behind them. Th
 | Tennis rankings, records and stats | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), like the TennisMyLife and Jeff Sackmann data they're built from |
 | CS2 rankings, records and stats | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), like the Liquipedia data they're built from (credited on every CS2 page) |
 | Prize money (Wikipedia) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), credited on the pages that show it |
+| Weather forecasts (Open-Meteo) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), credited on the weather page |
 | Trophy photos (Wikimedia Commons) | Each photo's own license, credited on its tournament page |
 | Team logos, PVPHQ and mcpvp logos, app icons on OnePaste (sources in `scripts/onepaste_icons.json`) | Their owners' trademarks, shown small to identify them. Not licensed by me |
 | Official ATP ranking (ESPN), my PvP stats (PVPHQ, mcpvp) | Shown for reference with credit. Not licensed by me |
