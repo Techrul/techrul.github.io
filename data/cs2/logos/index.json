@@ -5076,6 +5076,10 @@
 "src_dark": "https://liquipedia.net/commons/images/thumb/9/9a/Redemption_eSports_POA_allmode.png/304px-Redemption_eSports_POA_allmode.png"
 },
 "rejected": {
+"checked": "2026-12-27",
+"dark": null,
+"got": "https://liquipedia.net/commons/images/thumb/a/ae/Rejected_allmode.png/400px-Rejected_allmode.png|https://liquipedia.net/commons/images/thumb/a/ae/Rejected_allmode.png/400px-Rejected_allmode.png",
+"light": "rejected.png",
 "name": "Rejected",
 "src": "https://liquipedia.net/commons/images/thumb/a/ae/Rejected_allmode.png/400px-Rejected_allmode.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/a/ae/Rejected_allmode.png/400px-Rejected_allmode.png"
@@ -7060,6 +7064,10 @@
 "src_dark": "https://liquipedia.net/commons/images/thumb/d/d6/Verdant_2023_allmode.png/319px-Verdant_2023_allmode.png"
 },
 "vertex_esports_club": {
+"checked": "2026-12-30",
+"dark": "vertex_esports_club-dark.png",
+"got": "https://liquipedia.net/commons/images/thumb/3/3f/VERTEX_Esports_Club_lightmode.png/380px-VERTEX_Esports_Club_lightmode.png|https://liquipedia.net/commons/images/thumb/1/1e/VERTEX_Esports_Club_darkmode.png/380px-VERTEX_Esports_Club_darkmode.png",
+"light": "vertex_esports_club.png",
 "name": "VERTEX Esports Club",
 "src": "https://liquipedia.net/commons/images/thumb/3/3f/VERTEX_Esports_Club_lightmode.png/380px-VERTEX_Esports_Club_lightmode.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/1/1e/VERTEX_Esports_Club_darkmode.png/380px-VERTEX_Esports_Club_darkmode.png"
