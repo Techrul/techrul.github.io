@@ -166,7 +166,9 @@ tr[data-href]:hover>td,.row[data-href]:hover,.ev[data-href]:hover{background:var
 .region{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.03em;line-height:1;padding:3px 6px;border-radius:5px;border:1px solid var(--line);color:var(--muted);margin-left:8px;vertical-align:2px;white-space:nowrap}
 .roster{color:var(--muted);font-size:.8rem}
 .roster .flag{margin-right:3px}
-.roster span+span::before{content:" \00b7\00a0"}
+/* a player and their flag stay together; lines break between players */
+.roster > span{display:inline-block;white-space:nowrap}
+.roster > span:not(:last-child)::after{content:"\00a0\00b7";margin-right:.3em}
 
 /* rating change from one match */
 .dlt{font-variant-numeric:tabular-nums;font-size:.82rem;font-weight:600;color:var(--muted);white-space:nowrap}
@@ -186,6 +188,13 @@ tr[data-href]:hover>td,.row[data-href]:hover,.ev[data-href]:hover{background:var
 .h2hw-sub{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;color:var(--muted);font-size:.82rem;padding:0 8px}
 .h2hw-sub > span:nth-child(2){text-align:center} .h2hw-sub > span:last-child{text-align:right}
 .h2hw-sub small{font-size:.78rem}
+.h2hw-p{white-space:nowrap}
+/* narrow screens: the middle text gets its own line, with the two sides under it (one player per line) */
+@media (max-width:720px){
+  .h2hw-sub{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px}
+  .h2hw-sub > span:nth-child(2){grid-row:1;grid-column:1/-1}
+  .h2hw-p{display:block;overflow:hidden;text-overflow:ellipsis;line-height:1.7}
+}
 .h2hw-rows{margin-top:12px;border-top:1px solid var(--line)}
 .h2hw-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:10px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--line);font-size:.92rem}
 .h2hw-row > span{text-align:center;color:var(--muted);font-size:.84rem}
@@ -216,6 +225,7 @@ tr[data-href]:hover>td,.row[data-href]:hover,.ev[data-href]:hover{background:var
 .h2hw-side.b{justify-content:flex-end}
 .h2hw-side > span{display:flex;flex:none}
 .h2hw-side.b .tlogo{margin:0 0 0 8px}
+.h2hw-side > :not(span){min-width:0}
 .h2hw-side input{min-width:0;flex:0 1 auto}
 .sub-h{font-size:1rem;margin:22px 0 8px}
 .t th.num,.t td.num{text-align:right;font-variant-numeric:tabular-nums}

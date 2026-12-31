@@ -7,7 +7,7 @@
 apps.json lists, per app, its package name in each manager: Scoop as bucket/name, Homebrew as name or cask:name.
 For apt and pacman the name is either one string (every distro has it) or an object listing just the distros that do:
 {"ubuntu": "firefox", "debian": "firefox-esr"}. Each distro is checked in its own container (Ubuntu in both 24.04 and
-the newest LTS). Disabled Homebrew packages and discontinued Flatpaks count as missing. Exits 1 if anything is missing, so the weekly workflow run fails and GitHub emails.
+the newest LTS). "aptnew" is for apps that Ubuntu 26.04 has and 24.04 doesn't. Disabled Homebrew packages and discontinued Flatpaks count as missing. Exits 1 if anything is missing, so the weekly workflow run fails and GitHub emails.
 --hints also looks for apps we don't list yet for a manager, under the names they have elsewhere.
 """
 import functools
@@ -96,6 +96,7 @@ PACMAN = "pacman -Sy >/dev/null 2>&1; pacman -Ssq | sed 's/^/OK /'"
 # managers whose package names depend on the distro: {manager: (script, {distro: [images that must all have it]})}
 DISTROS = {
     "apt": (APT, {"ubuntu": ["ubuntu:24.04", "ubuntu:latest"], "debian": ["debian:stable"], "mint": ["linuxmintd/mint22-amd64"]}),
+    "aptnew": (APT, {"ubuntu": ["ubuntu:26.04", "ubuntu:latest"]}),  # not in 24.04, so it gets its own command
     "pacman": (PACMAN, {"arch": ["archlinux:latest"], "cachyos": ["cachyos/cachyos:latest"], "manjaro": ["manjarolinux/base:latest"]}),
 }
 
@@ -161,7 +162,7 @@ def main():
         guess = {}
         if hints and m not in ("winget", "scoop", "flatpak", "pipx"):
             for a in apps:
-                if not name_in(a, m):
+                if not name_in(a, m) and not (m == "aptnew/ubuntu" and name_in(a, "apt/ubuntu")):
                     for k in ("choco", "apt", "dnf", "pacman", "zypper", "aur"):
                         v = a["pkg"].get(k, a["id"])
                         for n in v.values() if isinstance(v, dict) else [v]:

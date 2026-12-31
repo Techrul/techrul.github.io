@@ -65,7 +65,7 @@ def load(raw_dir, start_year):
         y = year_of(path)
         if y is not None and y < start_year:
             continue
-        with open(path, newline="", encoding="utf-8") as fh:
+        with open(path, newline="", encoding="utf-8-sig") as fh:
             for r in csv.DictReader(fh):
                 # match_num is blank for some events, so identify a match by who played whom in which round
                 key = (r.get("tourney_id"), r.get("round"), r.get("winner_id"), r.get("loser_id"))
@@ -181,7 +181,7 @@ def load_espn_rankings(folder, all_rows):
             by_words[pid] = set(parts)
     out = defaultdict(list)
     for path in sorted(glob.glob(os.path.join(folder, "*.csv"))):
-        with open(path, newline="", encoding="utf-8") as fh:
+        with open(path, newline="", encoding="utf-8-sig") as fh:
             for r in csv.DictReader(fh):
                 n = _norm_name(r["name"])
                 pid = by_name.get(n)
