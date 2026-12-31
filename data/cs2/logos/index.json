@@ -2245,6 +2245,10 @@
 "src_dark": "https://liquipedia.net/commons/images/0/0d/Findictus.png"
 },
 "fire_dragoon_esports": {
+"checked": "2026-12-31",
+"dark": null,
+"got": "https://liquipedia.net/commons/images/thumb/d/d7/Fire_Dragoon_2017_allmode.png/393px-Fire_Dragoon_2017_allmode.png|https://liquipedia.net/commons/images/thumb/d/d7/Fire_Dragoon_2017_allmode.png/393px-Fire_Dragoon_2017_allmode.png",
+"light": "fire_dragoon_esports.png",
 "name": "Fire Dragoon Esports",
 "src": "https://liquipedia.net/commons/images/thumb/d/d7/Fire_Dragoon_2017_allmode.png/393px-Fire_Dragoon_2017_allmode.png",
 "src_dark": "https://liquipedia.net/commons/images/thumb/d/d7/Fire_Dragoon_2017_allmode.png/393px-Fire_Dragoon_2017_allmode.png"

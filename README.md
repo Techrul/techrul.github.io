@@ -23,6 +23,7 @@ I wanted to see what would happen if I ranked the same matches with different ra
 | [Glicko-2](https://www.glicko.net/glicko.html) | Elo with a confidence range, by Mark Glickman ([paper](https://www.glicko.net/glicko/glicko2.pdf)). |
 | [OpenSkill](https://openskill.me/en/stable/) | A Bayesian rating built for teams, used here one-on-one ([library](https://github.com/vivekjoshy/openskill.py)). |
 | [VRS](https://github.com/ValveSoftware/counter-strike_regional_standings) | Valve's CS2 Regional Standings, adjusted to work for tennis. It runs Valve's own code unchanged. A little goofy, probably don't use this as an actual representation of skill.|
+| Points | Officially used in the [ATP Rankings](https://www.atptour.com/en/rankings/singles) and [WTA Rankings](https://www.wtatennis.com/rankings/singles), categorizes different events into how many points it's worth (in tennis it goes 125, 250, 500, 1000, 2000). You get the total amount of points for winning the event (so if you win a event worth 1000 points you gain 1000 points), the points last till the next year. You do not gain a different amount of points based on your opponent.|
 
 All of them sit next to the [official ATP rankings](https://www.atptour.com/en/rankings/singles) for tennis and [Valve's own standings](https://github.com/ValveSoftware/counter-strike_regional_standings) for CS2, where a team is a roster under Valve's three-of-five rule. Glicko-2 and OpenSkill also have a toggle for players who aren't playing: the textbook versions barely move someone who's out injured, so by default they slowly sink instead.
 
@@ -53,7 +54,7 @@ The list is `site/onepaste/apps.json`. `scripts/check_packages.py` checks every 
 
 **[techrul.github.io/weather](https://techrul.github.io/weather/)**
 
-Just the forecast, no app: a one-line answer to "will it rain", hour by hour, 7 days, saved places. Data from [Open-Meteo](https://open-meteo.com), asked for directly by the visitor's browser (no key, no server). It's free for non-commercial use, so the page can't have ads. `node tests/test_weather.js --live` checks that its answers still look the way the page expects.
+Just the forecast, no app: a one-line answer to "will it rain", hour by hour, 7 days, saved places. Data from [Open-Meteo](https://open-meteo.com), asked for directly by the visitor's browser (no key, no server).
 
 ### Links
 
@@ -75,10 +76,10 @@ The short version of where the numbers come from and the choices behind them. Th
 | Tennis match results | [TennisMyLife](https://stats.tennismylife.org/), built on [Jeff Sackmann's tennis data](https://github.com/JeffSackmann/tennis_atp) | every 3 hours |
 | Official ATP ranking, upcoming tennis matches | ESPN's public feeds | every 3 hours |
 | Tennis prize money | Wikipedia | new events only |
-| Trophy photos | Wikimedia Commons, credited on each tournament page | when chosen |
 | CS2 matches, events, placings, team logos | [Liquipedia](https://liquipedia.net/counterstrike/) API (back to 2016) | every 3 hours, within Liquipedia's request limit |
 | VRS code and Valve's CS2 standings | [Valve's public repository](https://github.com/ValveSoftware/counter-strike_regional_standings) | every update |
 | Minecraft PvP stats (my own) | PVPHQ and mcpvp | every 3 hours |
+| Weather forecast | [Open-Meteo](https://open-meteo.com/) | As requested |
 
 **How the rankings are made**
 
@@ -142,4 +143,4 @@ Not affiliated with the ATP, TennisMyLife, ESPN, Valve, Liquipedia, HLTV, PVPHQ 
 
 ## Q: Why is there a Mocha theme?
 
-A: Cause [Catppuccin Mocha](https://catppuccin.com/) is my favorite theme.
+A: Cause [Catppuccin Mocha](https://catppuccin.com/) is my favorite theme!
