@@ -25,7 +25,6 @@ scripts/prize_money.py   Wikipedia prize money per event -> data/prize_money.jso
 scripts/vrs_tennis.py    runs Valve's VRS code on tennis -> docs/rankings/tennis/data/vrs.json
 scripts/ratings.py       Elo, Glicko-2, OpenSkill, official -> docs/rankings/tennis/data/rankings.json
 scripts/site_data.py     weekly history, profiles, records, tournaments -> docs/rankings/tennis/data/
-scripts/trophies.py      trophy photos from Wikimedia Commons (choices in data/trophies.json) -> docs/rankings/tennis/trophies/
 scripts/build_site.py    copies site/ pages and assets into docs/
 .github/workflows/       runs all of it every 3 hours and deploys docs/ to GitHub Pages
 ```
@@ -74,7 +73,7 @@ Checked on 2020-2026 data: all 178 internal links on the main pages load; rank-s
 After that it runs by itself every day at 06:15 UTC (`.github/workflows/update.yml`):
 
 - **Required steps** (match data, ratings, pages, deploy) must succeed. If one fails, the site keeps the last good version and GitHub emails you about the failed run.
-- **Optional steps** (prize money, VRS, trophy photos) may fail without stopping the update. Without VRS the site hides the VRS tab and compares the other methods. If a data source is down, the scripts keep their last good copy.
+- **Optional steps** (prize money, VRS) may fail without stopping the update. Without VRS the site hides the VRS tab and compares the other methods. If a data source is down, the scripts keep their last good copy.
 - **60-day rule:** GitHub pauses scheduled workflows in public repos after 60 days without activity. When the repo has been quiet for 45 days, the workflow commits a one-line date file (`.github/keepalive`) so the schedule keeps running.
 - **Action versions:** the workflow uses Node 24 versions of GitHub's actions (Node 20 was removed from runners on 23 Sep 2026). When GitHub announces the next change, bump the `@v` numbers.
 - **Things that would need you:** a data source changing its file format (fetch_tml.py then keeps the old data and prints a warning), or a new year where TennisMyLife names its files differently.
@@ -182,18 +181,6 @@ For each event and each system (Elo, Glicko-2 and OpenSkill in both inactivity v
 ### Head-to-head (`h2h.json`)
 
 Every tour-level meeting between players listed in `rankings.json`, compact form (pair -> date, event id, round, winner, score). About 550 KB, about 95 KB gzipped (GitHub Pages compresses it).
-
-### Trophy photos (`scripts/trophies.py`)
-
-Real photos appear only on the tournament page, in a "The real trophy" panel with the photographer's credit.
-
-Freely licensed photos from Wikimedia Commons, credited to their photographers (tooltip on small photos; full credit on each tournament page and at the bottom of the Cards view). The build downloads each photo once (cached in `data/trophy_images/`) and re-checks its licence every time; only public domain, CC0, CC BY and CC BY-SA are used.
-
-Which photo belongs to which tournament is a short list in `data/trophies.json`, checked by eye: Roland Garros (Coupe des Mousquetaires), Wimbledon (Gentlemen's Singles Trophy) and Madrid. Every other event shows its tier label. An automatic search was tried and dropped: Commons file names cannot tell a tennis trophy from a football cup, a war trophy or a flower in the same city, and most automatic picks were wrong (even for the US Open and the ATP Finals).
-
-To look for more: `env CONTACT_EMAIL=you@yourmail.com python3 scripts/trophies.py --find` prints candidates under a strict filter, with links. It changes nothing; add a good one to `data/trophies.json` (`"key": {"name": "...", "file": "File:..."}`; keys are in the page links, `tournament.html?key=540`).
-
-Downloads use Wikimedia's standard thumbnail widths (500, then 330 and 250 px) because other widths can be refused (HTTP 403). If a download still fails, the log names the file and URL, and the rest of the build carries on.
 
 ### Calendar
 

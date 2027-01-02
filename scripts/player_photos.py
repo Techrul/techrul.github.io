@@ -16,19 +16,63 @@ Never fails the build: on any error the previous photos stay as they were.
 NOTE: written without access to Wikidata/Commons from the build sandbox; check the first run's log.
 """
 import argparse
+import html
 import json
 import os
+import re
 import shutil
 import sys
 import time
 import urllib.parse
 import urllib.request
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from trophies import Commons, free_licence  # noqa: E402  same Commons client and licence rules
-
+API = "https://commons.wikimedia.org/w/api.php"
 SPARQL = "https://query.wikidata.org/sparql"
 QUERY = "SELECT ?atp ?image WHERE { ?item wdt:P536 ?atp ; wdt:P18 ?image . }"
+
+
+def free_licence(short):
+    s = (short or "").strip().lower()
+    if not s or "nc" in s.replace("-", " ").split() or "nd" in s.replace("-", " ").split():
+        return False
+    return s.startswith(("cc0", "public domain", "pd", "cc by", "cc-by", "attribution"))
+
+
+def plain(text):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", text or ""))).strip()
+
+
+class Commons:
+    def __init__(self, contact, delay=1.0):
+        self.ua = f"tennis-rankings-site/0.1 (non-commercial, open source; contact: {contact})"
+        self.delay = delay
+
+    def get(self, **params):
+        params.update({"format": "json", "formatversion": "2", "maxlag": "5"})
+        req = urllib.request.Request(API + "?" + urllib.parse.urlencode(params), headers={"User-Agent": self.ua})
+        time.sleep(self.delay)
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
+    def info(self, titles, width=500):
+        """File title -> {url, thumb, page, licence, licence_url, author, width}; files that do not exist are left out."""
+        out = {}
+        for i in range(0, len(titles), 40):
+            data = self.get(action="query", titles="|".join(titles[i:i + 40]), prop="imageinfo",
+                            iiprop="url|extmetadata|size|mime", iiurlwidth=str(width))
+            for page in data.get("query", {}).get("pages", []):
+                ii = (page.get("imageinfo") or [None])[0]
+                if not ii:
+                    continue
+                meta = ii.get("extmetadata", {})
+                out[page["title"]] = {
+                    "url": ii.get("url"), "thumb": ii.get("thumburl") or ii.get("url"), "page": ii.get("descriptionurl"),
+                    "mime": ii.get("mime"), "width": ii.get("width", 0), "bytes": ii.get("size", 0),
+                    "licence": plain(meta.get("LicenseShortName", {}).get("value")),
+                    "licence_url": meta.get("LicenseUrl", {}).get("value"),
+                    "author": plain(meta.get("Artist", {}).get("value")) or plain(meta.get("Credit", {}).get("value")) or "Unknown author",
+                }
+        return out
 
 
 def wikidata_photos(ua):

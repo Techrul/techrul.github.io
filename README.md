@@ -82,7 +82,6 @@ The short version of where the numbers come from and the choices behind them. Th
 | Tennis match results | [TennisMyLife](https://stats.tennismylife.org/), built on [Jeff Sackmann's tennis data](https://github.com/JeffSackmann/tennis_atp) | several times a day |
 | Official ATP ranking, upcoming tennis matches | ESPN's public feeds | several times a day |
 | Tennis prize money | Wikipedia | new events only |
-| Trophy photos | Wikimedia Commons, credited on each tournament page | when chosen |
 | CS2 matches, events, placings, team logos | [Liquipedia](https://liquipedia.net/counterstrike/) API (back to 2016) | several times a day, within Liquipedia's request limit |
 | VRS code and Valve's CS2 standings | [Valve's public repository](https://github.com/ValveSoftware/counter-strike_regional_standings) | by hand, after checking what Valve changed |
 | Minecraft PvP stats (my own) | PVPHQ and mcpvp | several times a day |
@@ -91,7 +90,7 @@ The short version of where the numbers come from and the choices behind them. Th
 **How the rankings are made**
 
 - Every system is fed the same matches in date order. Elo, Glicko-2 and OpenSkill use their standard formulas; VRS runs Valve's own code unchanged (for tennis, tennis results are passed in the shape Valve's code expects).
-- No rating or result is adjusted by hand. When a result looks odd, the fix goes into the code as a rule that applies to everyone, and the rule is written on the page that uses it. The only hand-kept lists match names between sources (for example prize money tables) and pick trophy photos.
+- No rating or result is adjusted by hand. When a result looks odd, the fix goes into the code as a rule that applies to everyone, and the rule is written on the page that uses it. The only hand-kept lists match names between sources (for example prize money tables).
 - **Inactive players:** by default Glicko-2 and OpenSkill let players who stop playing slowly sink; a toggle shows the textbook version.
 - **Official ATP ranking:** ESPN sometimes skips a week, so the last official ranking is kept for up to 21 days before a gap is estimated from match results. Estimated weeks are marked.
 - **CS2 teams** are rosters under Valve's three-of-five rule, named as they were at the time.
@@ -107,7 +106,7 @@ The short version of where the numbers come from and the choices behind them. Th
 
 - No analytics, ads, cookies, accounts or tracking. The site doesn't collect anything about you.
 - A few settings (theme, chosen systems, the inactivity toggle, your system on OnePaste) are saved in your own browser's local storage and never leave it. Saved weather places are kept there too, and are only sent to Open-Meteo to get their forecast.
-- Three pages load something from another site: the weather page asks Open-Meteo for the forecast and place names, the homepage asks PyPI for the latest snackutils version, and the PvP page loads my skin picture from mc-heads.net. Those sites see your IP address like any website would. Everything else (fonts, logos, photos, data) is served from this site.
+- Two pages load something from another site: the weather page asks Open-Meteo for the forecast and place names, and the PvP page loads my skin picture from mc-heads.net. Those sites see your IP address like any website would. Everything else (fonts, logos, photos, data) is served from this site.
 - The site is hosted on GitHub Pages, which keeps its own server logs ([GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)).
 
 ## How this site is made (AI disclosure)
@@ -142,7 +141,6 @@ The short version of where the numbers come from and the choices behind them. Th
 | CS2 rankings, records and stats | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), like the Liquipedia data they're built from (credited on every CS2 page) |
 | Prize money (Wikipedia) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), credited on the pages that show it |
 | Weather forecasts (Open-Meteo) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), credited on the weather page |
-| Trophy photos (Wikimedia Commons) | Each photo's own license, credited on its tournament page |
 | Team logos, PVPHQ and mcpvp logos, app icons on OnePaste (sources in `scripts/onepaste_icons.json`) | Their owners' trademarks, shown small to identify them. Not licensed by me |
 | Official ATP ranking (ESPN), my PvP stats (PVPHQ, mcpvp) | Shown for reference with credit. Not licensed by me |
 

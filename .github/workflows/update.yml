@@ -18,7 +18,7 @@ env:
   VALVE_COMMIT: 5b543948dac4603bf1609cdf3c3a99ae45b438a2   # review Valve's changes before moving this
 
 # Action versions run on Node 24 (GitHub removed Node 20 from its runners on 23 Sep 2026).
-# Optional steps (prize money, VRS, trophy photos) are allowed to fail: the site still updates
+# Optional steps (prize money, VRS) are allowed to fail: the site still updates
 # without them. Only the match data, ratings, pages and deploy must succeed.
 jobs:
   build:
@@ -61,6 +61,7 @@ jobs:
 
       # Raw match files and the prize money cache are kept privately between runs, never committed or
       # uploaded. data/prize_money.json in the repo is the starting copy; a cached newer one replaces it.
+      # data/trophy_images is no longer used, but changing this list would drop the whole cache.
       - uses: actions/cache@v5
         with:
           path: |
@@ -108,13 +109,6 @@ jobs:
 
       - name: Build history, profiles, records and tournaments
         run: python scripts/site_data.py --raw data/raw --rankings data/rankings --espn data/atp_rankings --scheduled data/atp_scheduled.json --prize data/prize_money.json --valve vendor/vrs --current docs/rankings/tennis/data/rankings.json --out docs/rankings/tennis/data --start-year 2015
-
-      # Photos listed in data/trophies.json (Wikimedia Commons), downloaded once and credited.
-      - name: Trophy photos
-        continue-on-error: true
-        env:
-          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
-        run: python scripts/trophies.py --out docs/rankings/tennis
 
       # ---------------------------------------------------------------- CS2 (all optional: CS2 trouble never stops tennis)
       # Liquipedia's API: recent weeks every run (about 4-5 requests), plus any month not fetched yet; at most 30 requests (their limit is
